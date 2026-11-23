@@ -22,3 +22,10 @@ saturn
   - use ffmpeg (https://www.ffmpeg.org) for the original sound effect wav files
     - this cmd worked
       - ffmpeg.exe -i jump_14kHz.wav -f s16be -ar 44100 J.PCM
+
+todo
+----
+- fix p2
+- play jump sfx
+- overlay background sprite
+- figure out what objects do

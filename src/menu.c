@@ -198,311 +198,394 @@ void process_text_fade()
     ((jo_color *)JO_VDP2_CRAM)[1] = faded_color;
 }
 
-unsigned short menu_frame() {
+unsigned short menu_frame() 
+{
 
-    // update_player_actions();
+    update_player_actions();
 
-    // for (s32 c1 = 0; c1 < JNB_MAX_PLAYERS; c1++) {
-    //     if (new_game_flag == 1) {
-    //         if ((player[c1].x >> 16) > (165 + c1 * 2)) {
-    //             if (player[c1].x_add < 0)
-    //                 player[c1].x_add += 16384;
-    //             else
-    //                 player[c1].x_add += 12288;
-    //             if (player[c1].x_add > 98304L)
-    //                 player[c1].x_add = 98304L;
-    //             player[c1].direction = 0;
-    //             if (player[c1].anim == 0) {
-    //                 player[c1].anim = 1;
-    //                 player[c1].frame = 0;
-    //                 player[c1].frame_tick = 0;
-    //                 player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
-    //             }
-    //             player[c1].enabled = 1;
-    //         }
-    //         if (!player[c1].action_up) {
-    //             if (player[c1].y_add < 0) {
-    //                 player[c1].y_add += 32768;
-    //                 if (player[c1].y_add > 0)
-    //                     player[c1].y_add = 0;
-    //             }
-    //         }
-    //         player[c1].y_add += 12288;
-    //         if (player[c1].y_add > 36864 && player[c1].anim != 3) {
-    //             player[c1].anim = 3;
-    //             player[c1].frame = 0;
-    //             player[c1].frame_tick = 0;
-    //             player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
-    //         }
-    //         player[c1].y += player[c1].y_add;
-    //         if ((player[c1].x >> 16) <= (165 + c1 * 2) || (player[c1].x >> 16) >= (208 + c1 * 2)) {
-    //             if ((player[c1].y >> 16) > (160 + c1 * 2)) {
-    //                 player[c1].y = (160L + c1 * 2) << 16;
-    //                 player[c1].y_add = 0;
-    //                 if (player[c1].anim != 0 && player[c1].anim != 1) {
-    //                     player[c1].anim = 0;
-    //                     player[c1].frame = 0;
-    //                     player[c1].frame_tick = 0;
-    //                     player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
-    //                 }
-    //             }
-    //         } else {
-    //             if ((player[c1].y >> 16) > (138 + c1 * 2)) {
-    //                 player[c1].y = (138L + c1 * 2) << 16;
-    //                 player[c1].y_add = 0;
-    //                 if (player[c1].anim != 0 && player[c1].anim != 1) {
-    //                     player[c1].anim = 0;
-    //                     player[c1].frame = 0;
-    //                     player[c1].frame_tick = 0;
-    //                     player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
-    //                 }
-    //                 if (!player[c1].action_up)
-    //                     player[c1].jump_ready = 1;
-    //             }
-    //         }
-    //         player[c1].x += player[c1].x_add;
-    //         if ((player[c1].y >> 16) > (138 + c1 * 2)) {
-    //             if ((player[c1].x >> 16) > (165 + c1 * 2) && (player[c1].x >> 16) < (190 + c1 * 2)) {
-    //                 player[c1].x = (165L + c1 * 2) << 16;
-    //                 player[c1].x_add = 0;
-    //             }
-    //             if ((player[c1].x >> 16) > (190 + c1 * 2) && (player[c1].x >> 16) < (208 + c1 * 2)) {
-    //                 player[c1].x = (208L + c1 * 2) << 16;
-    //                 player[c1].x_add = 0;
-    //             }
-    //         }
-    //     } else {
-    //         if (player[c1].action_left && player[c1].action_right) {
-    //             if (player[c1].direction == 1) {
-    //                 if ((player[c1].x >> 16) <= (165 + c1 * 2) || (player[c1].x >> 16) >= (208 + c1 * 2)) {
-    //                     if (player[c1].x_add > 0) {
-    //                         player[c1].x_add -= 16384;
-    //                         if ((player[c1].y >> 16) >= (160 + c1 * 2))
-    //                             add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
-    //                     } else
-    //                         player[c1].x_add -= 12288;
-    //                 }
-    //                 if ((player[c1].x >> 16) > (165 + c1 * 2) && (player[c1].x >> 16) < (208 + c1 * 2)) {
-    //                     if (player[c1].x_add > 0) {
-    //                         player[c1].x_add -= 16384;
-    //                         if ((player[c1].y >> 16) >= (138 + c1 * 2))
-    //                             add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
-    //                     } else
-    //                         player[c1].x_add -= 12288;
-    //                 }
-    //                 if (player[c1].x_add < -98304L)
-    //                     player[c1].x_add = -98304L;
-    //                 player[c1].direction = 1;
-    //                 if (player[c1].anim == 0) {
-    //                     player[c1].anim = 1;
-    //                     player[c1].frame = 0;
-    //                     player[c1].frame_tick = 0;
-    //                     player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
-    //                 }
-    //             } else {
-    //                 if ((player[c1].x >> 16) <= (165 + c1 * 2) || (player[c1].x >> 16) >= (208 + c1 * 2)) {
-    //                     if (player[c1].x_add < 0) {
-    //                         player[c1].x_add += 16384;
-    //                         if ((player[c1].y >> 16) >= (160 + c1 * 2))
-    //                             add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
-    //                     } else
-    //                         player[c1].x_add += 12288;
-    //                 }
-    //                 if ((player[c1].x >> 16) > (165 + c1 * 2) && (player[c1].x >> 16) < (208 + c1 * 2)) {
-    //                     if (player[c1].x_add < 0) {
-    //                         player[c1].x_add += 16384;
-    //                         if ((player[c1].y >> 16) >= (138 + c1 * 2))
-    //                             add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
-    //                     } else
-    //                         player[c1].x_add += 12288;
-    //                 }
-    //                 if (player[c1].x_add > 98304L)
-    //                     player[c1].x_add = 98304L;
-    //                 player[c1].direction = 0;
-    //                 if (player[c1].anim == 0) {
-    //                     player[c1].anim = 1;
-    //                     player[c1].frame = 0;
-    //                     player[c1].frame_tick = 0;
-    //                     player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
-    //                 }
-    //             }
-    //         } else if (player[c1].action_left) {
-    //             if ((player[c1].x >> 16) <= (165 + c1 * 2) || (player[c1].x >> 16) >= (208 + c1 * 2)) {
-    //                 if (player[c1].x_add > 0) {
-    //                     player[c1].x_add -= 16384;
-    //                     if ((player[c1].y >> 16) >= (160 + c1 * 2))
-    //                         add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
-    //                 } else
-    //                     player[c1].x_add -= 12288;
-    //             }
-    //             if ((player[c1].x >> 16) > (165 + c1 * 2) && (player[c1].x >> 16) < (208 + c1 * 2)) {
-    //                 if (player[c1].x_add > 0) {
-    //                     player[c1].x_add -= 16384;
-    //                     if ((player[c1].y >> 16) >= (138 + c1 * 2))
-    //                         add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
-    //                 } else
-    //                     player[c1].x_add -= 12288;
-    //             }
-    //             if (player[c1].x_add < -98304L)
-    //                 player[c1].x_add = -98304L;
-    //             player[c1].direction = 1;
-    //             if (player[c1].anim == 0) {
-    //                 player[c1].anim = 1;
-    //                 player[c1].frame = 0;
-    //                 player[c1].frame_tick = 0;
-    //                 player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
-    //             }
-    //         } else if (player[c1].action_right) {
-    //             if ((player[c1].x >> 16) <= (165 + c1 * 2) || (player[c1].x >> 16) >= (208 + c1 * 2)) {
-    //                 if (player[c1].x_add < 0) {
-    //                     player[c1].x_add += 16384;
-    //                     if ((player[c1].y >> 16) >= (160 + c1 * 2))
-    //                         add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
-    //                 } else
-    //                     player[c1].x_add += 12288;
-    //             }
-    //             if ((player[c1].x >> 16) > (165 + c1 * 2) && (player[c1].x >> 16) < (208 + c1 * 2)) {
-    //                 if (player[c1].x_add < 0) {
-    //                     player[c1].x_add += 16384;
-    //                     if ((player[c1].y >> 16) >= (138 + c1 * 2))
-    //                         add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
-    //                 } else
-    //                     player[c1].x_add += 12288;
-    //             }
-    //             if (player[c1].x_add > 98304L)
-    //                 player[c1].x_add = 98304L;
-    //             player[c1].direction = 0;
-    //             if (player[c1].anim == 0) {
-    //                 player[c1].anim = 1;
-    //                 player[c1].frame = 0;
-    //                 player[c1].frame_tick = 0;
-    //                 player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
-    //             }
-    //         } else {
-    //             if (((player[c1].x >> 16) <= (165 + c1 * 2) || (player[c1].x >> 16) >= (208 + c1 * 2)) && (player[c1].y >> 16) >= (160 + c1 * 2)) {
-    //                 if (player[c1].x_add < 0) {
-    //                     player[c1].x_add += 16384;
-    //                     if (player[c1].x_add > 0)
-    //                         player[c1].x_add = 0;
-    //                     add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
-    //                 } else if (player[c1].x_add > 0) {
-    //                     player[c1].x_add -= 16384;
-    //                     if (player[c1].x_add < 0)
-    //                         player[c1].x_add = 0;
-    //                     add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
-    //                 }
-    //             }
-    //             if ((((player[c1].x >> 16) > (165 + c1 * 2) && (player[c1].x >> 16) < (208 + c1 * 2)) && (player[c1].y >> 16) >= (138 + c1 * 2))) {
-    //                 if (player[c1].x_add < 0) {
-    //                     player[c1].x_add += 16384;
-    //                     if (player[c1].x_add > 0)
-    //                         player[c1].x_add = 0;
-    //                     add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
-    //                 } else if (player[c1].x_add > 0) {
-    //                     player[c1].x_add -= 16384;
-    //                     if (player[c1].x_add < 0)
-    //                         player[c1].x_add = 0;
-    //                     add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
-    //                 }
-    //             }
-    //             if (player[c1].anim == 1) {
-    //                 player[c1].anim = 0;
-    //                 player[c1].frame = 0;
-    //                 player[c1].frame_tick = 0;
-    //                 player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
-    //             }
-    //         }
-    //         if ((player[c1].jump_ready == 1) && player[c1].action_up) {
-    //             if ((player[c1].x >> 16) <= (165 + c1 * 2) || (player[c1].x >> 16) >= (208 + c1 * 2)) {
-    //                 if ((player[c1].y >> 16) >= (160 + c1 * 2)) {
-    //                     player[c1].y_add = -280000L;
-    //                     player[c1].anim = 2;
-    //                     player[c1].frame = 0;
-    //                     player[c1].frame_tick = 0;
-    //                     player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
-    //                     player[c1].jump_ready = 0;
-    //                     playJumpSfx();
-    //                 }
-    //             } else {
-    //                 if ((player[c1].y >> 16) >= (138 + c1 * 2)) {
-    //                     player[c1].y_add = -280000L;
-    //                     player[c1].anim = 2;
-    //                     player[c1].frame = 0;
-    //                     player[c1].frame_tick = 0;
-    //                     player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
-    //                     player[c1].jump_ready = 0;
-    //                     playJumpSfx();
-    //                 }
-    //             }
-    //         }
-    //         if (!player[c1].action_up) {
-    //             if (player[c1].y_add < 0) {
-    //                 player[c1].y_add += 32768;
-    //                 if (player[c1].y_add > 0)
-    //                     player[c1].y_add = 0;
-    //             }
-    //         }
-    //         if (!player[c1].action_up)
-    //             player[c1].jump_ready = 1;
-    //         player[c1].y_add += 12288;
-    //         if (player[c1].y_add > 36864 && player[c1].anim != 3) {
-    //             player[c1].anim = 3;
-    //             player[c1].frame = 0;
-    //             player[c1].frame_tick = 0;
-    //             player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
-    //         }
-    //         player[c1].y += player[c1].y_add;
-    //         if ((player[c1].x >> 16) <= (165 + c1 * 2) || (player[c1].x >> 16) >= (208 + c1 * 2)) {
-    //             if ((player[c1].y >> 16) > (160 + c1 * 2)) {
-    //                 player[c1].y = (160L + c1 * 2) << 16;
-    //                 player[c1].y_add = 0;
-    //                 if (player[c1].anim != 0 && player[c1].anim != 1) {
-    //                     player[c1].anim = 0;
-    //                     player[c1].frame = 0;
-    //                     player[c1].frame_tick = 0;
-    //                     player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
-    //                 }
-    //             }
-    //         } else {
-    //             if ((player[c1].y >> 16) > (138 + c1 * 2)) {
-    //                 player[c1].y = (138L + c1 * 2) << 16;
-    //                 player[c1].y_add = 0;
-    //                 if (player[c1].anim != 0 && player[c1].anim != 1) {
-    //                     player[c1].anim = 0;
-    //                     player[c1].frame = 0;
-    //                     player[c1].frame_tick = 0;
-    //                     player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
-    //                 }
-    //             }
-    //         }
-    //         player[c1].x += player[c1].x_add;
-    //         if ((player[c1].x >> 16) < 0) {
-    //             player[c1].x = 0;
-    //             player[c1].x_add = 0;
-    //         }
-    //         if ((player[c1].x >> 16) > JNB_WIDTH) {
-    //             new_game_flag = 1;
-    //         }
-    //         if ((player[c1].y >> 16) > (138 + c1 * 2)) {
-    //             if ((player[c1].x >> 16) > (165 + c1 * 2) && (player[c1].x >> 16) < (190 + c1 * 2)) {
-    //                 player[c1].x = (165L + c1 * 2) << 16;
-    //                 player[c1].x_add = 0;
-    //             }
-    //             if ((player[c1].x >> 16) > (190 + c1 * 2) && (player[c1].x >> 16) < (208 + c1 * 2)) {
-    //                 player[c1].x = (208L + c1 * 2) << 16;
-    //                 player[c1].x_add = 0;
-    //             }
-    //         }
-    //     }
-    //     player[c1].frame_tick++;
-    //     if (player[c1].frame_tick >= player_anims[player[c1].anim].frame[player[c1].frame].ticks) {
-    //         player[c1].frame++;
-    //         if (player[c1].frame >= player_anims[player[c1].anim].num_frames)
-    //             player[c1].frame = player_anims[player[c1].anim].restart_frame;
-    //         player[c1].frame_tick = 0;
-    //     }
-    //     player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
-    // }
+    for (int c1 = 0; c1 < JNB_MAX_PLAYERS; c1++) 
+    {
+        if (new_game_flag == 1) 
+        {
+            if ((player[c1].x >> 16) > (165 + c1 * 2)) 
+            {
+                if (player[c1].x_add < 0)
+                    player[c1].x_add += 16384;
+                else
+                    player[c1].x_add += 12288;
+                if (player[c1].x_add > 98304L)
+                    player[c1].x_add = 98304L;
+                player[c1].direction = 0;
+                if (player[c1].anim == 0) 
+                {
+                    player[c1].anim = 1;
+                    player[c1].frame = 0;
+                    player[c1].frame_tick = 0;
+                    player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
+                }
+                player[c1].enabled = 1;
+            }
+            if (!player[c1].action_up) 
+            {
+                if (player[c1].y_add < 0) 
+                {
+                    player[c1].y_add += 32768;
+                    if (player[c1].y_add > 0)
+                        player[c1].y_add = 0;
+                }
+            }
+            player[c1].y_add += 12288;
+            if (player[c1].y_add > 36864 && player[c1].anim != 3) 
+            {
+                player[c1].anim = 3;
+                player[c1].frame = 0;
+                player[c1].frame_tick = 0;
+                player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
+            }
+            player[c1].y += player[c1].y_add;
+            if ((player[c1].x >> 16) <= (165 + c1 * 2) || (player[c1].x >> 16) >= (208 + c1 * 2)) 
+            {
+                if ((player[c1].y >> 16) > (160 + c1 * 2)) {
+                    player[c1].y = (160L + c1 * 2) << 16;
+                    player[c1].y_add = 0;
+                    if (player[c1].anim != 0 && player[c1].anim != 1) {
+                        player[c1].anim = 0;
+                        player[c1].frame = 0;
+                        player[c1].frame_tick = 0;
+                        player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
+                    }
+                }
+            } else 
+            {
+                if ((player[c1].y >> 16) > (138 + c1 * 2)) 
+                {
+                    player[c1].y = (138L + c1 * 2) << 16;
+                    player[c1].y_add = 0;
+                    if (player[c1].anim != 0 && player[c1].anim != 1) 
+                    {
+                        player[c1].anim = 0;
+                        player[c1].frame = 0;
+                        player[c1].frame_tick = 0;
+                        player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
+                    }
+                    if (!player[c1].action_up)
+                        player[c1].jump_ready = 1;
+                }
+            }
+            player[c1].x += player[c1].x_add;
+            if ((player[c1].y >> 16) > (138 + c1 * 2)) 
+            {
+                if ((player[c1].x >> 16) > (165 + c1 * 2) && (player[c1].x >> 16) < (190 + c1 * 2)) 
+                {
+                    player[c1].x = (165L + c1 * 2) << 16;
+                    player[c1].x_add = 0;
+                }
+                if ((player[c1].x >> 16) > (190 + c1 * 2) && (player[c1].x >> 16) < (208 + c1 * 2)) 
+                {
+                    player[c1].x = (208L + c1 * 2) << 16;
+                    player[c1].x_add = 0;
+                }
+            }
+        } 
+        else 
+        {
+            if (player[c1].action_left && player[c1].action_right) 
+            {
+                if (player[c1].direction == 1) 
+                {
+                    if ((player[c1].x >> 16) <= (165 + c1 * 2) || (player[c1].x >> 16) >= (208 + c1 * 2)) 
+                    {
+                        if (player[c1].x_add > 0) 
+                        {
+                            player[c1].x_add -= 16384;
+                            // if ((player[c1].y >> 16) >= (160 + c1 * 2))
+                            //     add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
+                        } 
+                        else
+                            player[c1].x_add -= 12288;
+                    }
+                    if ((player[c1].x >> 16) > (165 + c1 * 2) && (player[c1].x >> 16) < (208 + c1 * 2)) 
+                    {
+                        if (player[c1].x_add > 0) 
+                        {
+                            player[c1].x_add -= 16384;
+                            // if ((player[c1].y >> 16) >= (138 + c1 * 2))
+                            //     add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
+                        } 
+                        else
+                            player[c1].x_add -= 12288;
+                    }
+                    if (player[c1].x_add < -98304L)
+                        player[c1].x_add = -98304L;
+                    player[c1].direction = 1;
+                    if (player[c1].anim == 0) 
+                    {
+                        player[c1].anim = 1;
+                        player[c1].frame = 0;
+                        player[c1].frame_tick = 0;
+                        player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
+                    }
+                } 
+                else 
+                {
+                    if ((player[c1].x >> 16) <= (165 + c1 * 2) || (player[c1].x >> 16) >= (208 + c1 * 2)) 
+                    {
+                        if (player[c1].x_add < 0) 
+                        {
+                            player[c1].x_add += 16384;
+                            // if ((player[c1].y >> 16) >= (160 + c1 * 2))
+                            //     add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
+                        } 
+                        else
+                            player[c1].x_add += 12288;
+                    }
+                    if ((player[c1].x >> 16) > (165 + c1 * 2) && (player[c1].x >> 16) < (208 + c1 * 2)) 
+                    {
+                        if (player[c1].x_add < 0) 
+                        {
+                            player[c1].x_add += 16384;
+                            // if ((player[c1].y >> 16) >= (138 + c1 * 2))
+                            //     add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
+                        } 
+                        else
+                            player[c1].x_add += 12288;
+                    }
+                    if (player[c1].x_add > 98304L)
+                        player[c1].x_add = 98304L;
+                    player[c1].direction = 0;
+                    if (player[c1].anim == 0) 
+                    {
+                        player[c1].anim = 1;
+                        player[c1].frame = 0;
+                        player[c1].frame_tick = 0;
+                        player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
+                    }
+                }
+            } 
+            else if (player[c1].action_left) 
+            {
+                if ((player[c1].x >> 16) <= (165 + c1 * 2) || (player[c1].x >> 16) >= (208 + c1 * 2)) 
+                {
+                    if (player[c1].x_add > 0) 
+                    {
+                        player[c1].x_add -= 16384;
+                        // if ((player[c1].y >> 16) >= (160 + c1 * 2))
+                        //     add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
+                    } 
+                    else
+                        player[c1].x_add -= 12288;
+                }
+                if ((player[c1].x >> 16) > (165 + c1 * 2) && (player[c1].x >> 16) < (208 + c1 * 2)) 
+                {
+                    if (player[c1].x_add > 0) 
+                    {
+                        player[c1].x_add -= 16384;
+                        // if ((player[c1].y >> 16) >= (138 + c1 * 2))
+                        //     add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
+                    } 
+                    else
+                        player[c1].x_add -= 12288;
+                }
+                if (player[c1].x_add < -98304L)
+                    player[c1].x_add = -98304L;
+                player[c1].direction = 1;
+                if (player[c1].anim == 0) 
+                {
+                    player[c1].anim = 1;
+                    player[c1].frame = 0;
+                    player[c1].frame_tick = 0;
+                    player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
+                }
+            } else if (player[c1].action_right) 
+            {
+                if ((player[c1].x >> 16) <= (165 + c1 * 2) || (player[c1].x >> 16) >= (208 + c1 * 2)) 
+                {
+                    if (player[c1].x_add < 0) 
+                    {
+                        player[c1].x_add += 16384;
+                        // if ((player[c1].y >> 16) >= (160 + c1 * 2))
+                        //     add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
+                    } 
+                    else
+                        player[c1].x_add += 12288;
+                }
+                if ((player[c1].x >> 16) > (165 + c1 * 2) && (player[c1].x >> 16) < (208 + c1 * 2)) 
+                {
+                    if (player[c1].x_add < 0) 
+                    {
+                        player[c1].x_add += 16384;
+                        // if ((player[c1].y >> 16) >= (138 + c1 * 2))
+                        //     add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
+                    } else
+                        player[c1].x_add += 12288;
+                }
+                if (player[c1].x_add > 98304L)
+                    player[c1].x_add = 98304L;
+                player[c1].direction = 0;
+                if (player[c1].anim == 0) 
+                {
+                    player[c1].anim = 1;
+                    player[c1].frame = 0;
+                    player[c1].frame_tick = 0;
+                    player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
+                }
+            } 
+            else 
+            {
+                if (((player[c1].x >> 16) <= (165 + c1 * 2) || (player[c1].x >> 16) >= (208 + c1 * 2)) && (player[c1].y >> 16) >= (160 + c1 * 2)) 
+                {
+                    if (player[c1].x_add < 0) 
+                    {
+                        player[c1].x_add += 16384;
+                        if (player[c1].x_add > 0)
+                            player[c1].x_add = 0;
+                        // add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
+                    } 
+                    else if (player[c1].x_add > 0) 
+                    {
+                        player[c1].x_add -= 16384;
+                        if (player[c1].x_add < 0)
+                            player[c1].x_add = 0;
+                        // add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
+                    }
+                }
+                if ((((player[c1].x >> 16) > (165 + c1 * 2) && (player[c1].x >> 16) < (208 + c1 * 2)) && (player[c1].y >> 16) >= (138 + c1 * 2))) 
+                {
+                    if (player[c1].x_add < 0) 
+                    {
+                        player[c1].x_add += 16384;
+                        if (player[c1].x_add > 0)
+                            player[c1].x_add = 0;
+                        // add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
+                    } else if (player[c1].x_add > 0) 
+                    {
+                        player[c1].x_add -= 16384;
+                        if (player[c1].x_add < 0)
+                            player[c1].x_add = 0;
+                        // add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
+                    }
+                }
+                if (player[c1].anim == 1) 
+                {
+                    player[c1].anim = 0;
+                    player[c1].frame = 0;
+                    player[c1].frame_tick = 0;
+                    player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
+                }
+            }
+            if ((player[c1].jump_ready == 1) && player[c1].action_up) 
+            {
+                if ((player[c1].x >> 16) <= (165 + c1 * 2) || (player[c1].x >> 16) >= (208 + c1 * 2)) 
+                {
+                    if ((player[c1].y >> 16) >= (160 + c1 * 2)) 
+                    {
+                        player[c1].y_add = -280000L;
+                        player[c1].anim = 2;
+                        player[c1].frame = 0;
+                        player[c1].frame_tick = 0;
+                        player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
+                        player[c1].jump_ready = 0;
+                        // playJumpSfx();
+                    }
+                } 
+                else 
+                {
+                    if ((player[c1].y >> 16) >= (138 + c1 * 2)) 
+                    {
+                        player[c1].y_add = -280000L;
+                        player[c1].anim = 2;
+                        player[c1].frame = 0;
+                        player[c1].frame_tick = 0;
+                        player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
+                        player[c1].jump_ready = 0;
+                        // playJumpSfx();
+                    }
+                }
+            }
+            if (!player[c1].action_up) 
+            {
+                if (player[c1].y_add < 0) 
+                {
+                    player[c1].y_add += 32768;
+                    if (player[c1].y_add > 0)
+                        player[c1].y_add = 0;
+                }
+            }
+            if (!player[c1].action_up)
+                player[c1].jump_ready = 1;
+            player[c1].y_add += 12288;
+            if (player[c1].y_add > 36864 && player[c1].anim != 3) 
+            {
+                player[c1].anim = 3;
+                player[c1].frame = 0;
+                player[c1].frame_tick = 0;
+                player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
+            }
+            player[c1].y += player[c1].y_add;
+            if ((player[c1].x >> 16) <= (165 + c1 * 2) || (player[c1].x >> 16) >= (208 + c1 * 2)) 
+            {
+                if ((player[c1].y >> 16) > (160 + c1 * 2)) 
+                {
+                    player[c1].y = (160L + c1 * 2) << 16;
+                    player[c1].y_add = 0;
+                    if (player[c1].anim != 0 && player[c1].anim != 1) 
+                    {
+                        player[c1].anim = 0;
+                        player[c1].frame = 0;
+                        player[c1].frame_tick = 0;
+                        player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
+                    }
+                }
+            } 
+            else 
+            {
+                if ((player[c1].y >> 16) > (138 + c1 * 2)) 
+                {
+                    player[c1].y = (138L + c1 * 2) << 16;
+                    player[c1].y_add = 0;
+                    if (player[c1].anim != 0 && player[c1].anim != 1) 
+                    {
+                        player[c1].anim = 0;
+                        player[c1].frame = 0;
+                        player[c1].frame_tick = 0;
+                        player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
+                    }
+                }
+            }
+            player[c1].x += player[c1].x_add;
+            if ((player[c1].x >> 16) < 0) 
+            {
+                player[c1].x = 0;
+                player[c1].x_add = 0;
+            }
+            if ((player[c1].x >> 16) > JNB_WIDTH) 
+            {
+                new_game_flag = 1;
+            }
+            if ((player[c1].y >> 16) > (138 + c1 * 2)) 
+            {
+                if ((player[c1].x >> 16) > (165 + c1 * 2) && (player[c1].x >> 16) < (190 + c1 * 2)) 
+                {
+                    player[c1].x = (165L + c1 * 2) << 16;
+                    player[c1].x_add = 0;
+                }
+                if ((player[c1].x >> 16) > (190 + c1 * 2) && (player[c1].x >> 16) < (208 + c1 * 2)) 
+                {
+                    player[c1].x = (208L + c1 * 2) << 16;
+                    player[c1].x_add = 0;
+                }
+            }
+        }
+        player[c1].frame_tick++;
+        if (player[c1].frame_tick >= player_anims[player[c1].anim].frame[player[c1].frame].ticks) 
+        {
+            player[c1].frame++;
+            if (player[c1].frame >= player_anims[player[c1].anim].num_frames)
+                player[c1].frame = player_anims[player[c1].anim].restart_frame;
+            player[c1].frame_tick = 0;
+        }
+        player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
+    }
 
     update_rabbits_sprites(true);
     // update_objects();

@@ -109,4 +109,4 @@ extern bool ai[];
 
 // /* input.c */
 
-// void update_player_actions();
+void update_player_actions();
