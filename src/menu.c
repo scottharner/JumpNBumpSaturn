@@ -102,7 +102,8 @@ static const char * const message[] = {
 
 void init_menu() 
 {
-    for (unsigned short c1 = 0; c1 < JNB_MAX_PLAYERS; c1++) {
+    for (unsigned short c1 = 0; c1 < JNB_MAX_PLAYERS; c1++) 
+    {
         player[c1].enabled = 0;
         player[c1].x = (long) (get_random(150)-1) << 16;
         player[c1].y = (160L + c1 * 2) << 16;
@@ -117,6 +118,9 @@ void init_menu()
 
         ai[c1] = false; // set AI to false
     }
+
+    // do this every time the title menu loads to have a chance to add controllers
+    assign_input_ports();
 
 //     ban_map = (unsigned short (*)[32])menu_map;
 

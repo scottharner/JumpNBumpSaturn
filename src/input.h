@@ -26,11 +26,6 @@
 	INPUT_TYPE_COUNT
 }input_type;
 
-bool pad_input_pressed(int pad, input_type candidate_input);
-void reset_pad_input_states(int pad);
-void save_previous_pad_inputstates(int pad);
-void update_pad_input_states(int pad);
 bool is_pad_key_pressed(int pad, int key);
-bool is_pad_available(int pad);
 
 #endif

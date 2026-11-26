@@ -25,7 +25,6 @@ saturn
 
 todo
 ----
-- fix p2
 - play jump sfx
 - overlay background sprite
 - figure out what objects do

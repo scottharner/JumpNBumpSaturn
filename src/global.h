@@ -74,6 +74,7 @@ typedef struct {
     int x_add, y_add;
     int direction, jump_ready, jump_abort, in_water;
     int anim, frame, frame_tick, image;
+    int input_port;
 } player_t;
 
 typedef struct {
@@ -110,3 +111,4 @@ extern bool ai[];
 // /* input.c */
 
 void update_player_actions();
+void assign_input_ports();
