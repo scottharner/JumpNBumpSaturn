@@ -25,6 +25,5 @@ saturn
 
 todo
 ----
-- play jump sfx
 - overlay background sprite
 - figure out what objects do

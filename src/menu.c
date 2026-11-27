@@ -4,7 +4,7 @@
 #include "global.h"
 // #include "objects.h"
 #include "rabbits.h"
-// #include "sfx.h"
+#include "sfx.h"
 // #include "resources.h"
 #include "utils.h"
 
@@ -489,7 +489,7 @@ unsigned short menu_frame()
                         player[c1].frame_tick = 0;
                         player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
                         player[c1].jump_ready = 0;
-                        // playJumpSfx();
+                        play_jump_sfx();
                     }
                 } 
                 else 
@@ -502,7 +502,7 @@ unsigned short menu_frame()
                         player[c1].frame_tick = 0;
                         player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
                         player[c1].jump_ready = 0;
-                        // playJumpSfx();
+                        play_jump_sfx();
                     }
                 }
             }

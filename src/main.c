@@ -39,7 +39,7 @@
 // #include "game.h"
 #include "rabbits.h"
 // #include "objects.h"
-// #include "sfx.h"
+#include "sfx.h"
 
 // #define GAME_STATE_BOOT 0
 // #define GAME_STATE_MENU 1
@@ -120,6 +120,9 @@ void init()
         ai[c1] = false;
     }
 	
+	// load sound effects
+	SFX_init();
+
 	// load sprites
 	title_sprite_id = jo_sprite_add_tga(JO_NULL, "TITLE.TGA", JO_COLOR_Black);
 	load_rabbits();

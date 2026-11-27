@@ -23,6 +23,7 @@ SRCS = \
     ../src/main.c \
 	../src/menu.c \
 	../src/rabbits.c \
+	../src/sfx.c \
 	../src/utils.c \
 	../src/input.c
 

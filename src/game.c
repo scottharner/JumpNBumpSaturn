@@ -542,7 +542,7 @@ static void steer_players(void)
                             player[c1].jump_ready = 0;
                             player[c1].jump_abort = 1;
                             if (pogostick == 0)
-                                playJumpSfx();
+                                play_jump_sfx();
                             else
                                 playSpringSfx();
                         }
@@ -557,7 +557,7 @@ static void steer_players(void)
                             player[c1].jump_ready = 0;
                             player[c1].jump_abort = 1;
                             if (pogostick == 0)
-                                playJumpSfx();
+                                play_jump_sfx();
                             else
                                 playSpringSfx();
                         }
