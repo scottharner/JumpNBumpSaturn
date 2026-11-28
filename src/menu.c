@@ -11,6 +11,8 @@
 #define DEFAULT_TEXT_FADE_STEP 3
 #define MAX_TEXT_DISPLAY_TIMEOUT 30
 
+static int title_sprite_id;
+static int overlay_sprite_id;
 static unsigned char new_game_flag;
 static unsigned int cur_message;
 static char text_fade_step;
@@ -152,11 +154,18 @@ void init_menu()
     text_blank_timeout = 0;
 }
 
-void load_menu(int title_sprite_id) 
+void load_title_sprites()
+{
+    title_sprite_id = jo_sprite_add_tga(JO_NULL, "TITLE.TGA", JO_COLOR_Black);
+	overlay_sprite_id = jo_sprite_add_tga(JO_NULL, "OVERLAY.TGA", JO_COLOR_Black);
+}
+
+void load_menu() 
 {
 //     memcpy(&palette[0], image_menu.palette->data, 16 * 2);
 
     jo_sprite_draw3D2(title_sprite_id, 0, 0, BACKGROUND_ZINDEX);
+    jo_sprite_draw3D2(overlay_sprite_id, 0, 128, OVERLAY_ZINDEX);
 //     VDP_setTileMapEx(BG_A, image_menu.tilemap, TILE_ATTR_FULL(PAL0, TRUE, FALSE, FALSE, VDPTilesFilled), 0, 16, 0, 28, 40, 6, DMA);
 //     VDPTilesFilled += image_menu.tileset->numTile;
 

@@ -58,6 +58,7 @@
 #define RABBIT_ZINDEX 350
 #define TEXT_ZINDEX 400
 #define BACKGROUND_ZINDEX 500
+#define OVERLAY_ZINDEX 300
 
 // struct {
 //     u16 joy;

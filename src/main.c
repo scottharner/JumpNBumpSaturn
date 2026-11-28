@@ -50,7 +50,6 @@
 #define GAME_TRACKID 2
 static int action_counter;
 static mode current_game_mode;
-static int title_sprite_id;
 
 // static int game_state = GAME_STATE_BOOT;
 
@@ -124,7 +123,7 @@ void init()
 	SFX_init();
 
 	// load sprites
-	title_sprite_id = jo_sprite_add_tga(JO_NULL, "TITLE.TGA", JO_COLOR_Black);
+	load_title_sprites();
 	load_rabbits();
 	reset_game();
 }
@@ -349,7 +348,7 @@ void title()
 		jo_audio_play_cd_track(TITLE_TRACKID, TITLE_TRACKID, true);
 	}
 
-	load_menu(title_sprite_id);
+	load_menu();
     unsigned short result = menu_frame();
 	(void)result; // avoid compiler warning until we use this
 }
