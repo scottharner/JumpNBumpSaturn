@@ -78,7 +78,7 @@ void unloadLevel() {
     VDP_clearPlane(BG_A, TRUE);
     SYS_enableInts();
 
-    springsCount = 0;
+    springs_count = 0;
     VDPTilesFilled -= image_level.tileset->numTile;
 }
 
@@ -135,7 +135,7 @@ void initLevel() {
         explosions_values[c1][3] = (rnd(65535) - 32768) * 3;
     }
 
-    springsCount = 0;
+    springs_count = 0;
     for (u32 c1 = 0; c1 < 16; c1++) {
         for (u32 c2 = 0; c2 < 22; c2++) {
             if (ban_map[c1][c2] == BAN_SPRING)
@@ -636,7 +636,7 @@ static void steer_players(void)
                     player[c1].jump_abort = 0;
 
                     object_t* currentSpring = &springs[0];
-                    u16 currentSpringInd = springsCount;
+                    u16 currentSpringInd = springs_count;
 
                     while (currentSpringInd--)
                     {

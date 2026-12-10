@@ -24,6 +24,8 @@ SRCS = \
 	../src/menu.c \
 	../src/rabbits.c \
 	../src/sfx.c \
+	../src/objects.c \
+	../src/bank.c \
 	../src/utils.c \
 	../src/input.c
 

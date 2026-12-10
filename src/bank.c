@@ -1,12 +1,13 @@
+#include <jo/jo.h>
 #include "bank.h"
-#include "memory.h"
+// #include "memory.h"
 
 #define ALIGN(VALUE, BLOCK_SIZE)  ((VALUE) + ((BLOCK_SIZE) - 1)) & ~((BLOCK_SIZE) - 1)
 
 struct __Bank_t
 {
-  u16     size;
-  u16     count;
+  unsigned short     size;
+  unsigned short     count;
   void  **free;
   void  **used;
   void   *data[];
@@ -14,24 +15,24 @@ struct __Bank_t
 
 void BANK_clear(Bank *_bank)
 {
-  memset(_bank->data, 0, _bank->count * _bank->size);
-  for(u16 i = 1, offset = _bank->size / sizeof(void *), count = (_bank->count - 1) * offset;
+  jo_memset(_bank->data, 0, _bank->count * _bank->size);
+  for(unsigned short i = 1, offset = _bank->size / sizeof(void *), count = (_bank->count - 1) * offset;
     i < count;
     i += offset)
   {
     *(_bank->data + i) = _bank->data + i + offset + 1;
   }
   _bank->free = _bank->data + 2;
-  _bank->used = NULL;
+  _bank->used = JO_NULL;
 }
 
-Bank *BANK_create(u16 _count, u16 _size)
+Bank *BANK_create(unsigned short _count, unsigned short _size)
 {
   Bank *result;
 
   _size = ALIGN(_size + 2 * sizeof(void *), sizeof(void *));
-  result = (Bank *)malloc(sizeof(Bank) + _count * _size);
-  if(result != NULL)
+  result = (Bank *)jo_malloc(sizeof(Bank) + _count * _size);
+  if(result != JO_NULL)
   {
     result->size = _size;
     result->count = _count;
@@ -43,7 +44,7 @@ Bank *BANK_create(u16 _count, u16 _size)
 
 void BANK_delete(Bank *_bank)
 {
-  free(_bank);
+  jo_free(_bank);
 }
 
 void *BANK_allocate(Bank *_bank)

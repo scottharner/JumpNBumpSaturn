@@ -38,7 +38,7 @@
 #include "menu.h"
 // #include "game.h"
 #include "rabbits.h"
-// #include "objects.h"
+#include "objects.h"
 #include "sfx.h"
 
 // #define GAME_STATE_BOOT 0
@@ -121,10 +121,12 @@ void init()
 	
 	// load sound effects
 	SFX_init();
+	init_objects();
 
 	// load sprites
 	load_title_sprites();
 	load_rabbits();
+	load_objects_sprites();
 	reset_game();
 }
 

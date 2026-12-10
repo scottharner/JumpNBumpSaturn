@@ -2,7 +2,7 @@
 
 // #include "bank.h"
 #include "global.h"
-// #include "objects.h"
+#include "objects.h"
 #include "rabbits.h"
 #include "sfx.h"
 // #include "resources.h"
@@ -107,11 +107,11 @@ void init_menu()
     for (unsigned short c1 = 0; c1 < JNB_MAX_PLAYERS; c1++) 
     {
         player[c1].enabled = 0;
-        player[c1].x = (long) (get_random(150)-1) << 16;
+        player[c1].x = (long) (get_zero_based_random(150)) << 16;
         player[c1].y = (160L + c1 * 2) << 16;
         player[c1].x_add = 0;
         player[c1].y_add = 0;
-        player[c1].direction = (get_random(2)-1);
+        player[c1].direction = (get_zero_based_random(2));
         player[c1].jump_ready = 1;
         player[c1].anim = 0;
         player[c1].frame = 0;
@@ -143,7 +143,7 @@ void init_menu()
 //     addkey((KEY_PL3_JUMP & 0x7fff) | 0x8000);
 //     addkey((KEY_PL4_JUMP & 0x7fff) | 0x8000);
 
-//     clear_objects();
+    clear_objects();
 
     new_game_flag = 0;
     cur_message = 0;
@@ -311,8 +311,8 @@ unsigned short menu_frame()
                         if (player[c1].x_add > 0) 
                         {
                             player[c1].x_add -= 16384;
-                            // if ((player[c1].y >> 16) >= (160 + c1 * 2))
-                            //     add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
+                            if ((player[c1].y >> 16) >= (160 + c1 * 2))
+                                add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + (get_zero_based_random(9)), (player[c1].y >> 16) + 13 + get_zero_based_random(5), 0, -16384 - get_zero_based_random(8192), OBJ_ANIM_SMOKE, 0);
                         } 
                         else
                             player[c1].x_add -= 12288;
@@ -322,8 +322,8 @@ unsigned short menu_frame()
                         if (player[c1].x_add > 0) 
                         {
                             player[c1].x_add -= 16384;
-                            // if ((player[c1].y >> 16) >= (138 + c1 * 2))
-                            //     add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
+                            if ((player[c1].y >> 16) >= (138 + c1 * 2))
+                                add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + get_zero_based_random(9), (player[c1].y >> 16) + 13 + get_zero_based_random(5), 0, -16384 - get_zero_based_random(8192), OBJ_ANIM_SMOKE, 0);
                         } 
                         else
                             player[c1].x_add -= 12288;
@@ -346,8 +346,8 @@ unsigned short menu_frame()
                         if (player[c1].x_add < 0) 
                         {
                             player[c1].x_add += 16384;
-                            // if ((player[c1].y >> 16) >= (160 + c1 * 2))
-                            //     add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
+                            if ((player[c1].y >> 16) >= (160 + c1 * 2))
+                                add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + get_zero_based_random(9), (player[c1].y >> 16) + 13 + get_zero_based_random(5), 0, -16384 - get_zero_based_random(8192), OBJ_ANIM_SMOKE, 0);
                         } 
                         else
                             player[c1].x_add += 12288;
@@ -357,8 +357,8 @@ unsigned short menu_frame()
                         if (player[c1].x_add < 0) 
                         {
                             player[c1].x_add += 16384;
-                            // if ((player[c1].y >> 16) >= (138 + c1 * 2))
-                            //     add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
+                            if ((player[c1].y >> 16) >= (138 + c1 * 2))
+                                add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + get_zero_based_random(9), (player[c1].y >> 16) + 13 + get_zero_based_random(5), 0, -16384 - get_zero_based_random(8192), OBJ_ANIM_SMOKE, 0);
                         } 
                         else
                             player[c1].x_add += 12288;
@@ -382,8 +382,8 @@ unsigned short menu_frame()
                     if (player[c1].x_add > 0) 
                     {
                         player[c1].x_add -= 16384;
-                        // if ((player[c1].y >> 16) >= (160 + c1 * 2))
-                        //     add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
+                        if ((player[c1].y >> 16) >= (160 + c1 * 2))
+                            add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + get_zero_based_random(9), (player[c1].y >> 16) + 13 + get_zero_based_random(5), 0, -16384 - get_zero_based_random(8192), OBJ_ANIM_SMOKE, 0);
                     } 
                     else
                         player[c1].x_add -= 12288;
@@ -393,8 +393,8 @@ unsigned short menu_frame()
                     if (player[c1].x_add > 0) 
                     {
                         player[c1].x_add -= 16384;
-                        // if ((player[c1].y >> 16) >= (138 + c1 * 2))
-                        //     add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
+                        if ((player[c1].y >> 16) >= (138 + c1 * 2))
+                            add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + get_zero_based_random(9), (player[c1].y >> 16) + 13 + get_zero_based_random(5), 0, -16384 - get_zero_based_random(8192), OBJ_ANIM_SMOKE, 0);
                     } 
                     else
                         player[c1].x_add -= 12288;
@@ -416,8 +416,8 @@ unsigned short menu_frame()
                     if (player[c1].x_add < 0) 
                     {
                         player[c1].x_add += 16384;
-                        // if ((player[c1].y >> 16) >= (160 + c1 * 2))
-                        //     add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
+                        if ((player[c1].y >> 16) >= (160 + c1 * 2))
+                            add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + get_zero_based_random(9), (player[c1].y >> 16) + 13 + get_zero_based_random(5), 0, -16384 - get_zero_based_random(8192), OBJ_ANIM_SMOKE, 0);
                     } 
                     else
                         player[c1].x_add += 12288;
@@ -427,8 +427,8 @@ unsigned short menu_frame()
                     if (player[c1].x_add < 0) 
                     {
                         player[c1].x_add += 16384;
-                        // if ((player[c1].y >> 16) >= (138 + c1 * 2))
-                        //     add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
+                        if ((player[c1].y >> 16) >= (138 + c1 * 2))
+                            add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + get_zero_based_random(9), (player[c1].y >> 16) + 13 + get_zero_based_random(5), 0, -16384 - get_zero_based_random(8192), OBJ_ANIM_SMOKE, 0);
                     } else
                         player[c1].x_add += 12288;
                 }
@@ -452,14 +452,14 @@ unsigned short menu_frame()
                         player[c1].x_add += 16384;
                         if (player[c1].x_add > 0)
                             player[c1].x_add = 0;
-                        // add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
+                        add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + get_zero_based_random(9), (player[c1].y >> 16) + 13 + get_zero_based_random(5), 0, -16384 - get_zero_based_random(8192), OBJ_ANIM_SMOKE, 0);
                     } 
                     else if (player[c1].x_add > 0) 
                     {
                         player[c1].x_add -= 16384;
                         if (player[c1].x_add < 0)
                             player[c1].x_add = 0;
-                        // add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
+                        add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + get_zero_based_random(9), (player[c1].y >> 16) + 13 + get_zero_based_random(5), 0, -16384 - get_zero_based_random(8192), OBJ_ANIM_SMOKE, 0);
                     }
                 }
                 if ((((player[c1].x >> 16) > (165 + c1 * 2) && (player[c1].x >> 16) < (208 + c1 * 2)) && (player[c1].y >> 16) >= (138 + c1 * 2))) 
@@ -469,13 +469,13 @@ unsigned short menu_frame()
                         player[c1].x_add += 16384;
                         if (player[c1].x_add > 0)
                             player[c1].x_add = 0;
-                        // add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
+                        add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + get_zero_based_random(9), (player[c1].y >> 16) + 13 + get_zero_based_random(5), 0, -16384 - get_zero_based_random(8192), OBJ_ANIM_SMOKE, 0);
                     } else if (player[c1].x_add > 0) 
                     {
                         player[c1].x_add -= 16384;
                         if (player[c1].x_add < 0)
                             player[c1].x_add = 0;
-                        // add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
+                        add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + get_zero_based_random(9), (player[c1].y >> 16) + 13 + get_zero_based_random(5), 0, -16384 - get_zero_based_random(8192), OBJ_ANIM_SMOKE, 0);
                     }
                 }
                 if (player[c1].anim == 1) 
@@ -601,7 +601,7 @@ unsigned short menu_frame()
     }
 
     update_rabbits_sprites(true);
-    // update_objects();
+    update_objects();
 
 #if JO_DEBUG
     char value_string[5];

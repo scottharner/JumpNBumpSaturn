@@ -13,6 +13,12 @@ int get_random(int max)
     return (jo_random(max)); // jo_random requires passing parm so we cant use modulo
 }
 
+int get_zero_based_random(int max)
+{
+    int random = get_random(max);
+    return random == 0 ? random : random-1;
+}
+
 // draws a sprite tile at the specified location
 void draw_tile(int x, int y, int sprite_id, int z, int angle)
 {

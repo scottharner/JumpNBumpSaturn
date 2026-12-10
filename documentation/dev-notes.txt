@@ -25,5 +25,3 @@ saturn
 
 todo
 ----
-- overlay background sprite
-- figure out what objects do

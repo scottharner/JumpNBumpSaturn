@@ -39,7 +39,7 @@ void SFX_init(void)
 
 void play_jump_sfx()
 {
-    int sound_index = (get_random(3)-1);
+    int sound_index = (get_zero_based_random(3));
     jo_sound selected_sound = jump1_sfx;
     if (sound_index == 1)
         selected_sound = jump2_sfx;
