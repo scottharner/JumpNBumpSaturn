@@ -36,7 +36,7 @@
 // #include "bank.h"
 #include "global.h"
 #include "menu.h"
-// #include "game.h"
+#include "game.h"
 #include "rabbits.h"
 #include "objects.h"
 #include "sfx.h"
@@ -127,6 +127,7 @@ void init()
 	load_title_sprites();
 	load_rabbits();
 	load_objects_sprites();
+	load_game_assets();
 	reset_game();
 }
 
@@ -304,46 +305,11 @@ void init()
 // #endif
 // }
 
-// static void displaySgdkLogo() {
-//     VDP_clearPlane(BG_B, TRUE);
-
-//     PAL_setColors(0, (u16*) palette_black, 64, DMA);
-//     memcpy(&palette[0], sgdk_logo.palette->data, sgdk_logo.palette->length * 2);
-
-//     VDP_drawBitmapEx(BG_B, &sgdk_logo, TILE_ATTR(PAL0, FALSE, FALSE, FALSE), 15, 9, FALSE);
-
-//     PAL_fadeIn(0, 63, palette, 30, FALSE);
-//     JOY_waitPressTime(JOY_ALL, BUTTON_ALL, 5000);
-//     PAL_fadeOut(0, 63, 30, FALSE);
-
-//     VDP_clearPlane(BG_B, TRUE);
-// }
-
-// static void displayLogo() {
-//     VDP_clearPlane(BG_B, TRUE);
-
-//     PAL_setColors(0, (u16*) palette_black, 64, DMA);
-//     memcpy(&palette[0], image_logo.palette->data, 64 * 2);
-
-//     VDP_loadTileSet(image_logo.tileset, VDPTilesFilled, DMA);
-//     VDP_setTileMapEx(BG_B, image_logo.tilemap, TILE_ATTR_FULL(PAL0, FALSE, FALSE, FALSE, VDPTilesFilled), 11, 6, 0, 0, 18, 16, DMA);
-
-//     PAL_fadeIn(0, 63, palette, 30, FALSE);
-//     JOY_waitPressTime(JOY_ALL, BUTTON_ALL, 5000);
-//     PAL_fadeOut(0, 63, 30, FALSE);
-
-//     VDP_clearPlane(BG_B, TRUE);
-// }
-
-// u16 rnd(const u16 max) {
-//     u32 op1 = random();
-//     return modu(op1, max);
-// }
-
 void title() 
 {
 	if (action_counter <= 1)
 	{
+		jo_clear_screen();
 		init_menu();
 //             PAL_fadeInAll(palette, 30, TRUE);
 		jo_audio_stop_cd();
@@ -352,7 +318,53 @@ void title()
 
 	load_menu();
     unsigned short result = menu_frame();
-	(void)result; // avoid compiler warning until we use this
+	if (result) 
+	{
+		action_counter = 0;
+		current_game_mode = MODE_GAME;
+
+                menu_frame();
+//                 PAL_fadeOutAll(30, FALSE);
+//                 unloadMenu();
+//                 XGM_stopPlay();
+	}
+}
+
+void play()
+{
+	if (action_counter <= 1)
+	{
+		jo_clear_screen();
+
+		jo_audio_stop_cd();
+		jo_audio_play_cd_track(GAME_TRACKID, GAME_TRACKID, true);
+
+//                 initLevel();
+//                 PAL_fadeInAll(palette, 30, TRUE);
+	}
+
+	load_level();
+	//             u16 ret = gameFrame();
+
+            // if (ret == 1) 
+			// {
+//                 u16 c1;
+
+//                 for(c1 = 0; c1 < JNB_MAX_PLAYERS; c1++)
+//                     if (player[c1].bumps >= JNB_END_SCORE)
+//                         break;
+                
+//                 VDP_clearTileMapRect(BG_A, 5, 10, 25, 6);
+//                 VDP_clearTileMapRect(BG_B, 5, 10, 25, 6);
+                
+//                 VDP_drawText("GAME OVER", 13, 11);
+//                 char buf[20];
+//                 sprintf(buf, "Player %d WIN!", c1 +1);
+//                 VDP_drawText(buf, 11, 12);
+//                 VDP_drawText("Press START to continue", 6, 14);
+
+//                 game_state = GAME_STATE_END;
+//             }
 }
 
 void update_game()
@@ -393,9 +405,9 @@ void update_game()
 		// 	hof();
 		// 	break;
 
-		// case MODE_GAME:
-		// 	play();
-		// 	break;
+		case MODE_GAME:
+			play();
+			break;
 
 		// case MODE_LOAD:
 		// 	load();

@@ -12,7 +12,7 @@
 #define MAX_TEXT_DISPLAY_TIMEOUT 30
 
 static int title_sprite_id;
-static int overlay_sprite_id;
+static int title_overlay_sprite_id;
 static unsigned char new_game_flag;
 static unsigned int cur_message;
 static char text_fade_step;
@@ -157,39 +157,14 @@ void init_menu()
 void load_title_sprites()
 {
     title_sprite_id = jo_sprite_add_tga(JO_NULL, "TITLE.TGA", JO_COLOR_Black);
-	overlay_sprite_id = jo_sprite_add_tga(JO_NULL, "OVERLAY.TGA", JO_COLOR_Black);
+	title_overlay_sprite_id = jo_sprite_add_tga(JO_NULL, "TTLOVL.TGA", JO_COLOR_Black);
 }
 
 void load_menu() 
 {
-//     memcpy(&palette[0], image_menu.palette->data, 16 * 2);
-
     jo_sprite_draw3D2(title_sprite_id, 0, 0, BACKGROUND_ZINDEX);
-    jo_sprite_draw3D2(overlay_sprite_id, 0, 128, OVERLAY_ZINDEX);
-//     VDP_setTileMapEx(BG_A, image_menu.tilemap, TILE_ATTR_FULL(PAL0, TRUE, FALSE, FALSE, VDPTilesFilled), 0, 16, 0, 28, 40, 6, DMA);
-//     VDPTilesFilled += image_menu.tileset->numTile;
-
-//     SYS_doVBlankProcess();
-
-//     VDP_loadFont(&font_default, CPU);
-//     // re-pack memory as VDP_lontFont allocate memory to unpack font
-//     MEM_pack();
-
-//     VDP_setTextPalette(PAL1);
-//     palette[31] = RGB24_TO_VDPCOLOR(0xffffff);
-//     memcpy(&fadeTextPalette[0], &palette[0], 64 * 2);
-//     fadeTextPalette[31] = RGB24_TO_VDPCOLOR(0);
+    jo_sprite_draw3D2(title_overlay_sprite_id, 0, 128, OVERLAY_ZINDEX);
 }
-
-// void unloadMenu() {
-//     SYS_disableInts();
-//     VDP_clearPlane(BG_B, TRUE);
-//     VDP_clearPlane(BG_A, TRUE);
-//     SYS_enableInts();
-
-//     VDPTilesFilled -= image_menu.tileset->numTile;
-//     palette[31] = sprite_pallette.data[15];
-// }
 
 void process_text_fade()
 {
