@@ -124,7 +124,7 @@ void init_menu()
     // do this every time the title menu loads to have a chance to add controllers
     assign_input_ports();
 
-//     ban_map = (unsigned short (*)[32])menu_map;
+    // ban_map = (unsigned short (*)[32])menu_map;
 
 //     /* After a game, we have to release the keys, cause AI player
 //         * can still be using them */

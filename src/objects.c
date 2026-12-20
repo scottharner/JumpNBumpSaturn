@@ -28,8 +28,8 @@ static jo_tile  smoke_tileset[] =
 static Bank* objects_bank;
 static object_t* first_object = JO_NULL;
 
-// object_t springs[8];
-// unsigned short springs_count;
+object_t springs[8];
+unsigned short springs_count;
 
 #define RANDOM_SPAWNER_SIZE  256
 static bool spawner[RANDOM_SPAWNER_SIZE];
@@ -646,19 +646,20 @@ void add_object(int type, int x, int y, int x_add, int y_add, int anim, int fram
     }
 }
 
-// void add_spring(int x, int y, int x_add, int y_add, int frame) {
-//     springs[springs_count].x = (long) x << 16;
-//     springs[springs_count].y = (long) y << 16;
-//     springs[springs_count].x_add = x_add;
-//     springs[springs_count].y_add = y_add;
-//     springs[springs_count].x_acc = 0;
-//     springs[springs_count].y_acc = 0;
-//     springs[springs_count].anim = OBJ_ANIM_SPRING;
-//     springs[springs_count].frame = frame;
-//     springs[springs_count].ticks = object_anims[OBJ_ANIM_SPRING].frame[frame].ticks;
-//     springs[springs_count].image = object_anims[OBJ_ANIM_SPRING].frame[frame].image;
-//     springs_count++;
-// }
+void add_spring(int x, int y, int x_add, int y_add, int frame) 
+{
+    springs[springs_count].x = (long) x << 16;
+    springs[springs_count].y = (long) y << 16;
+    springs[springs_count].x_add = x_add;
+    springs[springs_count].y_add = y_add;
+    springs[springs_count].x_acc = 0;
+    springs[springs_count].y_acc = 0;
+    springs[springs_count].anim = OBJ_ANIM_SPRING;
+    springs[springs_count].frame = frame;
+    springs[springs_count].ticks = object_anims[OBJ_ANIM_SPRING].frame[frame].ticks;
+    springs[springs_count].image = object_anims[OBJ_ANIM_SPRING].frame[frame].image;
+    springs_count++;
+}
 
 void update_objects(void)
 {

@@ -69,7 +69,7 @@ player_t player[JNB_MAX_PLAYERS];
 // // VDP sprite index (for link field)
 // u8 vdpSpriteInd;
 
-// const u16 (*ban_map)[32];
+// const unsigned short (*ban_map)[32];
 
 void reset_game()
 {
@@ -205,7 +205,7 @@ void init()
 //                 XGM_stopPlay();
 
 //                 loadLevel();
-//                 initLevel();
+//                 init_level();
 //                 PAL_fadeInAll(palette, 30, TRUE);
 
 //                 // start music
@@ -339,7 +339,7 @@ void play()
 		jo_audio_stop_cd();
 		jo_audio_play_cd_track(GAME_TRACKID, GAME_TRACKID, true);
 
-//                 initLevel();
+		init_level();
 //                 PAL_fadeInAll(palette, 30, TRUE);
 	}
 

@@ -7,10 +7,11 @@
 #include "objects.h"
 #include "rabbits.h"
 #include "sfx.h"
+#include "utils.h"
 // #include "resources.h"
 
-#define GET_BAN_MAP_XY(x,y) ban_map[(u16)((y) >> 4)][(u16)((x) >> 4)]
-#define GET_BAN_MAP_IN_WATER(s1, s2) (GET_BAN_MAP_XY((s1), ((s2) + 7)) == BAN_VOID || GET_BAN_MAP_XY(((s1) + 15), ((s2) + 7)) == BAN_VOID) && (GET_BAN_MAP_XY((s1), ((s2) + 8)) == BAN_WATER || GET_BAN_MAP_XY(((s1) + 15), ((s2) + 8)) == BAN_WATER)
+//#define GET_BAN_MAP_XY(x,y) ban_map[(unsigned short)((y) >> 4)][(unsigned short)((x) >> 4)]
+//#define GET_BAN_MAP_IN_WATER(s1, s2) (GET_BAN_MAP_XY((s1), ((s2) + 7)) == BAN_VOID || GET_BAN_MAP_XY(((s1) + 15), ((s2) + 7)) == BAN_VOID) && (GET_BAN_MAP_XY((s1), ((s2) + 8)) == BAN_WATER || GET_BAN_MAP_XY(((s1) + 15), ((s2) + 8)) == BAN_WATER)
 
 #define LEVEL_FONT_WIDTH 8
 #define LEVEL_FONT_HEIGHT 8
@@ -20,66 +21,84 @@ static jo_font *level_font;
 static int level_sprite_id;
 static int level_overlay_sprite_id;
 
-// static int pogostick, bunnies_in_space, jetpack, lord_of_the_flies, blood_is_thicker_than_water;
-// static u16 endscore_reached;
+static int pogostick, bunnies_in_space, jetpack, lord_of_the_flies, blood_is_thicker_than_water;
+static unsigned short endscore_reached;
 
-// static const u16 level_map[32][32] = {
-//     {1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-//     {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0},
-//     {1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0},
-//     {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1},
-//     {1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
-//     {1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1},
-//     {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 1},
-//     {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1},
-//     {1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1},
-//     {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 1, 0, 0, 0, 0, 0, 0, 0, 1},
-//     {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1},
-//     {1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 3, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1},
-//     {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1},
-//     {1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1},
-//     {2, 2, 2, 2, 2, 2, 2, 2, 1, 4, 0, 0, 0, 0, 0, 1, 3, 3, 3, 1, 1, 1},
-//     {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-//     {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
-// };
+static const unsigned short level_map[32][32] = {
+    {1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0},
+    {1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0},
+    {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1},
+    {1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+    {1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+    {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 1},
+    {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1},
+    {1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1},
+    {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 1, 0, 0, 0, 0, 0, 0, 0, 1},
+    {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1},
+    {1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 3, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1},
+    {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1},
+    {1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1},
+    {2, 2, 2, 2, 2, 2, 2, 2, 1, 4, 0, 0, 0, 0, 0, 1, 3, 3, 3, 1, 1, 1},
+    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
+    {1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
+};
 
-// #define EXPLOSION_RANDOM_VALUES_SIZE 128
-// static s32 explosions_values[EXPLOSION_RANDOM_VALUES_SIZE][4];
+#define EXPLOSION_RANDOM_VALUES_SIZE 128
+static int explosions_values[EXPLOSION_RANDOM_VALUES_SIZE][4];
 
-// static void position_player(u32 player_num)
-// {
-//     u8 c1;
-//     s16 s1, s2;
+static int get_map_tile(int x, int y)
+{
+    // convert pixel coordinates to tile indexes
+    int tile_x = x >> 4;
+    int tile_y = y >> 4;
 
-//     while (1) {
-//         while (1) {
-//             s1 = rnd(22);
-//             s2 = rnd(16);
-//             if (ban_map[s2][s1] == BAN_VOID && (ban_map[s2 + 1][s1] == BAN_SOLID || ban_map[s2 + 1][s1] == BAN_ICE))
-//                 break;
-//         }
-//         for (c1 = 0; c1 < JNB_MAX_PLAYERS; c1++) {
-//             if (c1 != player_num && player[c1].enabled == 1) {
-//                 if (abs((s1 << 4) - (player[c1].x >> 16)) < 32 && abs((s2 << 4) - (player[c1].y >> 16)) < 32)
-//                     break;
-//             }
-//         }
-//         if (c1 == JNB_MAX_PLAYERS) {
-//             player[player_num].x = (long) s1 << 20;
-//             player[player_num].y = (long) s2 << 20;
-//             player[player_num].x_add = player[player_num].y_add = 0;
-//             player[player_num].direction = 0;
-//             player[player_num].jump_ready = 1;
-//             player[player_num].in_water = 0;
-//             player[player_num].anim = 0;
-//             player[player_num].frame = 0;
-//             player[player_num].frame_tick = 0;
-//             player[player_num].image = player_anims[player[player_num].anim].frame[player[player_num].frame].image;
-//             player[player_num].dead_flag = 0;
-//             break;
-//         }
-//     }
-// }
+    if (tile_x < 0 || tile_x >= 22 ||
+        tile_y < 0 || tile_y >= 16)
+        return BAN_VOID;
+
+    return level_map[tile_y][tile_x];
+}
+
+static bool get_map_in_water(int x, int y)
+{
+    return get_map_tile(x+8, y+8) == BAN_WATER;
+}
+
+static void position_player(unsigned int player_num)
+{
+    unsigned char c1;
+    short s1, s2;
+
+    while (1) {
+        while (1) {
+            s1 = get_zero_based_random(22);
+            s2 = get_zero_based_random(16);
+            if (get_map_tile(s1 << 4,s2 << 4) == BAN_VOID && (get_map_tile(s1 << 4, (s2 + 1) << 4) == BAN_SOLID || get_map_tile(s1 << 4, (s2 + 1) << 4) == BAN_ICE))
+                break;
+        }
+        for (c1 = 0; c1 < JNB_MAX_PLAYERS; c1++) {
+            if (c1 != player_num && player[c1].enabled == 1) {
+                if (JO_ABS((s1 << 4) - (player[c1].x >> 16)) < 32 && JO_ABS((s2 << 4) - (player[c1].y >> 16)) < 32)
+                    break;
+            }
+        }
+        if (c1 == JNB_MAX_PLAYERS) {
+            player[player_num].x = (long) s1 << 20;
+            player[player_num].y = (long) s2 << 20;
+            player[player_num].x_add = player[player_num].y_add = 0;
+            player[player_num].direction = 0;
+            player[player_num].jump_ready = 1;
+            player[player_num].in_water = 0;
+            player[player_num].anim = 0;
+            player[player_num].frame = 0;
+            player[player_num].frame_tick = 0;
+            player[player_num].image = player_anims[player[player_num].anim].frame[player[player_num].frame].image;
+            player[player_num].dead_flag = 0;
+            break;
+        }
+    }
+}
 
 // void unloadLevel() {
 //     SYS_disableInts();
@@ -93,7 +112,6 @@ static int level_overlay_sprite_id;
 
 void load_game_assets()
 {
-    // todo - load backgrounds
     // VDP_loadTileSet(image_level.tileset, VDPTilesFilled, DMA);
     // VDP_setTileMapEx(BG_B, image_level.tilemap, TILE_ATTR_FULL(PAL0, FALSE, FALSE, FALSE, VDPTilesFilled), 0, 0, 0, 0, 40, 28, DMA);
     // VDP_setTileMapEx(BG_A, image_level.tilemap, TILE_ATTR_FULL(PAL0, TRUE, FALSE, FALSE, VDPTilesFilled), 0, 0, 0, 28, 40, 28, DMA);
@@ -101,7 +119,6 @@ void load_game_assets()
     level_sprite_id = jo_sprite_add_tga(JO_NULL, "LEVEL.TGA", JO_COLOR_Black);
 	level_overlay_sprite_id = jo_sprite_add_tga(JO_NULL, "LVLOVL.TGA", JO_COLOR_Black);
 
-    // todo - load font
     // VDP_loadFont(&level_font, CPU);
     // // re-pack memory as VDP_lontFont allocate memory to unpack font
     // MEM_pack();
@@ -118,88 +135,99 @@ void load_level()
     jo_sprite_draw3D2(level_overlay_sprite_id, 0, 0, OVERLAY_ZINDEX);
 }
 
-// void initLevel() {
-//     ban_map = (u16 (*)[32])level_map;
+void init_level() 
+{
+    // ban_map = (unsigned short (*)[32])level_map;
 
-//     u8 enabledPlayers = 0;
-//     for (u32 c1 = 0; c1 < JNB_MAX_PLAYERS; c1++) {
-//         if (player[c1].enabled == 1)
-//             enabledPlayers++;
-//     }
+    unsigned char enabled_players = 0;
+    for (unsigned int c1 = 0; c1 < JNB_MAX_PLAYERS; c1++) {
+        if (player[c1].enabled == 1)
+            enabled_players++;
+    }
 
-//     if (enabledPlayers == 1) {
-//         for(u16 c1 = 0; c1 < JNB_MAX_PLAYERS; c1++) {
-//             if (player[c1].enabled) continue;
-//             ai[c1] = TRUE;
-//             player[c1].enabled = 1;
-//             break;
-//         }        
-//     }
+    if (enabled_players == 1) {
+        for(unsigned short c1 = 0; c1 < JNB_MAX_PLAYERS; c1++) {
+            if (player[c1].enabled) continue;
+            ai[c1] = true;
+            player[c1].enabled = 1;
+            break;
+        }        
+    }
     
 
-//     for (u32 c1 = 0; c1 < JNB_MAX_PLAYERS; c1++) {
-//         if (player[c1].enabled == 1) {
-//             player[c1].bumps = 0;
-//             for (u32 c2 = 0; c2 < JNB_MAX_PLAYERS; c2++)
-//                 player[c1].bumped[c2] = 0;
-//             position_player(c1);
-//             VDP_drawText("00", 36, 4 + c1 * 7);
-//         }
-//     }
+    for (unsigned int c1 = 0; c1 < JNB_MAX_PLAYERS; c1++) {
+        if (player[c1].enabled == 1) {
+            player[c1].bumps = 0;
+            for (unsigned int c2 = 0; c2 < JNB_MAX_PLAYERS; c2++)
+                player[c1].bumped[c2] = 0;
+            position_player(c1);
+            jo_printf_with_color(36,4+c1*7,JO_COLOR_INDEX_White, "00");
+            //             VDP_drawText("00", 36, 4 + c1 * 7);
+        }
+    }
 
-//     clear_objects();
+    clear_objects();
 
-//     for(u32 c1 = 0; c1 < EXPLOSION_RANDOM_VALUES_SIZE; c1++) {
-//         explosions_values[c1][0] = rnd(5);
-//         explosions_values[c1][1] = rnd(5);
-//         explosions_values[c1][2] = (rnd(65535) - 32768) * 3;
-//         explosions_values[c1][3] = (rnd(65535) - 32768) * 3;
-//     }
+    for(unsigned int c1 = 0; c1 < EXPLOSION_RANDOM_VALUES_SIZE; c1++) 
+    {
+        explosions_values[c1][0] = get_zero_based_random(5);
+        explosions_values[c1][1] = get_zero_based_random(5);
+        explosions_values[c1][2] = (get_zero_based_random(65535) - 32768) * 3;
+        explosions_values[c1][3] = (get_zero_based_random(65535) - 32768) * 3;
+    }
 
-//     springs_count = 0;
-//     for (u32 c1 = 0; c1 < 16; c1++) {
-//         for (u32 c2 = 0; c2 < 22; c2++) {
-//             if (ban_map[c1][c2] == BAN_SPRING)
-//                 add_spring(c2 << 4, c1 << 4, 0, 0, 5);
-//         }
-//     }
+    springs_count = 0;
+    for (unsigned int c1 = 0; c1 < 16; c1++) 
+    {
+        for (unsigned int c2 = 0; c2 < 22; c2++) 
+        {
+            if (get_map_tile(c2 << 4,c1 << 4) == BAN_SPRING)
+                add_spring(c2 << 4, c1 << 4, 0, 0, 5);
+        }
+    }
 
-//     while (1) {
-//         u32 s1 = rnd(22);
-//         u32 s2 = rnd(16);
-//         if (ban_map[s2][s1] == BAN_VOID) {
-//             add_object(OBJ_YEL_BUTFLY, (s1 << 4) + 8, (s2 << 4) + 8, (rnd(65535) - 32768) * 2, (rnd(65535) - 32768) * 2, 0, 0);
-//             break;
-//         }
-//     }
-//     while (1) {
-//         u16 s1 = rnd(22);
-//         u16 s2 = rnd(16);
-//         if (ban_map[s2][s1] == BAN_VOID) {
-//             add_object(OBJ_YEL_BUTFLY, (s1 << 4) + 8, (s2 << 4) + 8, (rnd(65535) - 32768) * 2, (rnd(65535) - 32768) * 2, 0, 0);
-//             break;
-//         }
-//     }
-//     while (1) {
-//         u32 s1 = rnd(22);
-//         u32 s2 = rnd(16);
-//         if (ban_map[s2][s1] == BAN_VOID) {
-//             add_object(OBJ_PINK_BUTFLY, (s1 << 4) + 8, (s2 << 4) + 8, (rnd(65535) - 32768) * 2, (rnd(65535) - 32768) * 2, 0, 0);
-//             break;
-//         }
-//     }
-//     while (1) {
-//         u32 s1 = rnd(22);
-//         u32 s2 = rnd(16);
-//         if (ban_map[s2][s1] == BAN_VOID) {
-//             add_object(OBJ_PINK_BUTFLY, (s1 << 4) + 8, (s2 << 4) + 8, (rnd(65535) - 32768) * 2, (rnd(65535) - 32768) * 2, 0, 0);
-//             break;
-//         }
-//     }
+    while (1) 
+    {
+        unsigned int s1 = get_zero_based_random(22);
+        unsigned int s2 = get_zero_based_random(16);
+        if (get_map_tile(s1 << 4, s2 << 4) == BAN_VOID) 
+        {
+            add_object(OBJ_YEL_BUTFLY, (s1 << 4) + 8, (s2 << 4) + 8, (get_zero_based_random(65535) - 32768) * 2, (get_zero_based_random(65535) - 32768) * 2, 0, 0);
+            break;
+        }
+    }
+    while (1) 
+    {
+        unsigned short s1 = get_zero_based_random(22);
+        unsigned short s2 = get_zero_based_random(16);
+        if (get_map_tile(s1 << 4,s2 << 4) == BAN_VOID) 
+        {
+            add_object(OBJ_YEL_BUTFLY, (s1 << 4) + 8, (s2 << 4) + 8, (get_zero_based_random(65535) - 32768) * 2, (get_zero_based_random(65535) - 32768) * 2, 0, 0);
+            break;
+        }
+    }
+    while (1) 
+    {
+        unsigned int s1 = get_zero_based_random(22);
+        unsigned int s2 = get_zero_based_random(16);
+        if (get_map_tile(s1 << 4,s2 << 4) == BAN_VOID) {
+            add_object(OBJ_PINK_BUTFLY, (s1 << 4) + 8, (s2 << 4) + 8, (get_zero_based_random(65535) - 32768) * 2, (get_zero_based_random(65535) - 32768) * 2, 0, 0);
+            break;
+        }
+    }
+    while (1) 
+    {
+        unsigned int s1 = get_zero_based_random(22);
+        unsigned int s2 = get_zero_based_random(16);
+        if (get_map_tile(s1 << 4,s2 << 4) == BAN_VOID) {
+            add_object(OBJ_PINK_BUTFLY, (s1 << 4) + 8, (s2 << 4) + 8, (get_zero_based_random(65535) - 32768) * 2, (get_zero_based_random(65535) - 32768) * 2, 0, 0);
+            break;
+        }
+    }
 
-//     endscore_reached = 0;
-//     lord_of_the_flies = bunnies_in_space = jetpack = pogostick = blood_is_thicker_than_water = 0;
-// }
+    endscore_reached = 0;
+    lord_of_the_flies = bunnies_in_space = jetpack = pogostick = blood_is_thicker_than_water = 0;
+}
 
 // static void player_action_left(int c1)
 // {
