@@ -24,6 +24,6 @@
 void SFX_init(void);
 
 void play_jump_sfx();
-// void playDeathSfx();
-// void playSplashSfx();
-// void playSpringSfx();
+void play_death_sfx();
+void play_splash_sfx();
+void play_spring_sfx();

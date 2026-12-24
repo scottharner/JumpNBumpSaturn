@@ -1,10 +1,11 @@
-#include <genesis.h>
+// #include <genesis.h>
+#include <jo/jo.h>
 
 char keyb[256];
 
 void initKeyb()
 {
-    memset(&keyb[0], 0, 256);
+    jo_memset(&keyb[0], 0, sizeof(keyb));
 }
 
 void addkey(unsigned int key)

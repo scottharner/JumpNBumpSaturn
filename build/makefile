@@ -28,6 +28,7 @@ SRCS = \
 	../src/bank.c \
 	../src/game.c \
 	../src/utils.c \
+	../src/interrpt.c \
 	../src/input.c
 
 #

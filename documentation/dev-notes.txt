@@ -25,3 +25,6 @@ saturn
 
 todo
 ----
+- finish up update functions
+- fix ai not working
+- test 2 player

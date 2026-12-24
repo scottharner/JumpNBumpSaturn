@@ -217,7 +217,7 @@ void init()
 //                 game_state = GAME_STATE_GAME;
 //             }
 //         } else if (game_state == GAME_STATE_GAME) {
-//             u16 ret = gameFrame();
+//             u16 ret = game_frame();
 
 //             if (ret == 1) {
 //                 u16 c1;
@@ -344,7 +344,7 @@ void play()
 	}
 
 	load_level();
-	//             u16 ret = gameFrame();
+	unsigned short ret = game_frame();
 
             // if (ret == 1) 
 			// {

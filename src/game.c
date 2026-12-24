@@ -24,7 +24,7 @@ static int level_overlay_sprite_id;
 static int pogostick, bunnies_in_space, jetpack, lord_of_the_flies, blood_is_thicker_than_water;
 static unsigned short endscore_reached;
 
-static const unsigned short level_map[32][32] = {
+static const unsigned short level_map[17][22] = {
     {1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
     {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0},
     {1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0},
@@ -54,7 +54,7 @@ static int get_map_tile(int x, int y)
     int tile_y = y >> 4;
 
     if (tile_x < 0 || tile_x >= 22 ||
-        tile_y < 0 || tile_y >= 16)
+        tile_y < 0 || tile_y >= 17)
         return BAN_VOID;
 
     return level_map[tile_y][tile_x];
@@ -128,7 +128,6 @@ void load_game_assets()
 
 void load_level() 
 {
-    // todo - figure out if we even need to do anything with palette
     // memcpy(&palette[0], image_level.palette->data, 16 * 2);
 
     jo_sprite_draw3D2(level_sprite_id, 0, 0, BACKGROUND_ZINDEX);
@@ -229,820 +228,865 @@ void init_level()
     lord_of_the_flies = bunnies_in_space = jetpack = pogostick = blood_is_thicker_than_water = 0;
 }
 
-// static void player_action_left(int c1)
-// {
-//     s16 s1 = 0, s2 = 0;
-//     u32 below_left, below, below_right;
+static void player_action_left(int c1)
+{
+    short s1 = 0, s2 = 0;
+    unsigned int below_left, below, below_right;
 
-//     s1 = (player[c1].x >> 16);
-//     s2 = (player[c1].y >> 16);
-//     below_left = GET_BAN_MAP_XY(s1, s2 + 16);
-//     below = GET_BAN_MAP_XY(s1 + 8, s2 + 16);
-//     below_right = GET_BAN_MAP_XY(s1 + 15, s2 + 16);
+    s1 = (player[c1].x >> 16);
+    s2 = (player[c1].y >> 16);
+    below_left = get_map_tile(s1, s2 + 16);
+    below = get_map_tile(s1 + 8, s2 + 16);
+    below_right = get_map_tile(s1 + 15, s2 + 16);
 
-//     if (below == BAN_ICE) {
-//         if (player[c1].x_add > 0)
-//             player[c1].x_add -= 1024;
-//         else
-//             player[c1].x_add -= 768;
-//     } else if ((below_left != BAN_SOLID && below_right == BAN_ICE) || (below_left == BAN_ICE && below_right != BAN_SOLID)) {
-//         if (player[c1].x_add > 0)
-//             player[c1].x_add -= 1024;
-//         else
-//             player[c1].x_add -= 768;
-//     } else {
-//         if (player[c1].x_add > 0) {
-//             player[c1].x_add -= 16384;
-//             if (player[c1].x_add > -98304L && player[c1].in_water == 0 && below == BAN_SOLID)
-//                 add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
-//         } else
-//             player[c1].x_add -= 12288;
-//     }
-//     if (player[c1].x_add < -98304L)
-//         player[c1].x_add = -98304L;
-//     player[c1].direction = 1;
-//     if (player[c1].anim == 0) {
-//         player[c1].anim = 1;
-//         player[c1].frame = 0;
-//         player[c1].frame_tick = 0;
-//         player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
-//     }
-// }
+    if (below == BAN_ICE) {
+        if (player[c1].x_add > 0)
+            player[c1].x_add -= 1024;
+        else
+            player[c1].x_add -= 768;
+    } else if ((below_left != BAN_SOLID && below_right == BAN_ICE) || (below_left == BAN_ICE && below_right != BAN_SOLID)) {
+        if (player[c1].x_add > 0)
+            player[c1].x_add -= 1024;
+        else
+            player[c1].x_add -= 768;
+    } else {
+        if (player[c1].x_add > 0) {
+            player[c1].x_add -= 16384;
+            if (player[c1].x_add > -98304L && player[c1].in_water == 0 && below == BAN_SOLID)
+                add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + get_zero_based_random(9), (player[c1].y >> 16) + 13 + get_zero_based_random(5), 0, -16384 - get_zero_based_random(8192), OBJ_ANIM_SMOKE, 0);
+        } else
+            player[c1].x_add -= 12288;
+    }
+    if (player[c1].x_add < -98304L)
+        player[c1].x_add = -98304L;
+    player[c1].direction = 1;
+    if (player[c1].anim == 0) {
+        player[c1].anim = 1;
+        player[c1].frame = 0;
+        player[c1].frame_tick = 0;
+        player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
+    }
+}
 
 
-// static void player_action_right(int c1)
-// {
-//     s16 s1 = 0, s2 = 0;
-//     u32 below_left, below, below_right;
+static void player_action_right(int c1)
+{
+    short s1 = 0, s2 = 0;
+    unsigned int below_left, below, below_right;
 
-//     s1 = (player[c1].x >> 16);
-//     s2 = (player[c1].y >> 16);
-//     below_left = GET_BAN_MAP_XY(s1, s2 + 16);
-//     below = GET_BAN_MAP_XY(s1 + 8, s2 + 16);
-//     below_right = GET_BAN_MAP_XY(s1 + 15, s2 + 16);
+    s1 = (player[c1].x >> 16);
+    s2 = (player[c1].y >> 16);
+    below_left = get_map_tile(s1, s2 + 16);
+    below = get_map_tile(s1 + 8, s2 + 16);
+    below_right = get_map_tile(s1 + 15, s2 + 16);
 
-//     if (below == BAN_ICE) {
-//         if (player[c1].x_add < 0)
-//             player[c1].x_add += 1024;
-//         else
-//             player[c1].x_add += 768;
-//     } else if ((below_left != BAN_SOLID && below_right == BAN_ICE) || (below_left == BAN_ICE && below_right != BAN_SOLID)) {
-//         if (player[c1].x_add > 0)
-//             player[c1].x_add += 1024;
-//         else
-//             player[c1].x_add += 768;
-//     } else {
-//         if (player[c1].x_add < 0) {
-//             player[c1].x_add += 16384;
-//             if (player[c1].x_add < 98304L && player[c1].in_water == 0 && below == BAN_SOLID)
-//                 add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
-//         } else
-//             player[c1].x_add += 12288;
-//     }
-//     if (player[c1].x_add > 98304L)
-//         player[c1].x_add = 98304L;
-//     player[c1].direction = 0;
-//     if (player[c1].anim == 0) {
-//         player[c1].anim = 1;
-//         player[c1].frame = 0;
-//         player[c1].frame_tick = 0;
-//         player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
-//     }
-// }
+    if (below == BAN_ICE) {
+        if (player[c1].x_add < 0)
+            player[c1].x_add += 1024;
+        else
+            player[c1].x_add += 768;
+    } else if ((below_left != BAN_SOLID && below_right == BAN_ICE) || (below_left == BAN_ICE && below_right != BAN_SOLID)) {
+        if (player[c1].x_add > 0)
+            player[c1].x_add += 1024;
+        else
+            player[c1].x_add += 768;
+    } else {
+        if (player[c1].x_add < 0) {
+            player[c1].x_add += 16384;
+            if (player[c1].x_add < 98304L && player[c1].in_water == 0 && below == BAN_SOLID)
+                add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + get_zero_based_random(9), (player[c1].y >> 16) + 13 + get_zero_based_random(5), 0, -16384 - get_zero_based_random(8192), OBJ_ANIM_SMOKE, 0);
+        } else
+            player[c1].x_add += 12288;
+    }
+    if (player[c1].x_add > 98304L)
+        player[c1].x_add = 98304L;
+    player[c1].direction = 0;
+    if (player[c1].anim == 0) {
+        player[c1].anim = 1;
+        player[c1].frame = 0;
+        player[c1].frame_tick = 0;
+        player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
+    }
+}
 
-// static int map_tile(int pos_x, int pos_y)
-// {
-//     u16 tile;
+static void cpu_move(void)
+{
+    int lm, rm, jm;
+    int cur_posx, cur_posy, tar_posx, tar_posy;
+    int players_distance;
+    player_t* target = JO_NULL;
+    int nearest_distance = -1;
 
-//     pos_x = pos_x >> 4;
-//     pos_y = pos_y >> 4;
+    for (unsigned int i = 0; i < JNB_MAX_PLAYERS; i++)
+    {
+        nearest_distance = -1;
+        if(ai[i] && player[i].enabled)		// this player is a computer
+        {		// get nearest target
+            for (unsigned int j = 0; j < JNB_MAX_PLAYERS; j++)
+            {
+                int deltax, deltay;
 
-//     if(pos_x < 0 || pos_x >= 17 || pos_y < 0 || pos_y >= 22)
-//         return BAN_VOID;
+                if(i == j || !player[j].enabled)
+                    continue;
 
-//     tile = ban_map[(u16)pos_y][(u16)pos_x];
-//     return tile;
-// }
+                deltax = player[j].x - player[i].x;
+                deltay = player[j].y - player[i].y;
+                players_distance = deltax*deltax + deltay*deltay;
 
-// static void cpu_move(void)
-// {
-//     int lm, rm, jm;
-//     int cur_posx, cur_posy, tar_posx, tar_posy;
-//     int players_distance;
-//     player_t* target = NULL;
-//     int nearest_distance = -1;
+                if (players_distance < nearest_distance || nearest_distance == -1)
+                {
+                    target = &player[j];
+                    nearest_distance = players_distance;
+                }
+            }
 
-//     for (u32 i = 0; i < JNB_MAX_PLAYERS; i++)
-//     {
-//         nearest_distance = -1;
-//         if(ai[i] && player[i].enabled)		// this player is a computer
-//         {		// get nearest target
-//             for (u32 j = 0; j < JNB_MAX_PLAYERS; j++)
-//             {
-//                 int deltax, deltay;
+            if(target == JO_NULL)
+                continue;
 
-//                 if(i == j || !player[j].enabled)
-//                     continue;
+            cur_posx = player[i].x >> 16;
+            cur_posy = player[i].y >> 16;
+            tar_posx = target->x >> 16;
+            tar_posy = target->y >> 16;
 
-//                 deltax = player[j].x - player[i].x;
-//                 deltay = player[j].y - player[i].y;
-//                 players_distance = deltax*deltax + deltay*deltay;
+            /** nearest player found, get him */
+            /* here goes the artificial intelligence code */
 
-//                 if (players_distance < nearest_distance || nearest_distance == -1)
-//                 {
-//                     target = &player[j];
-//                     nearest_distance = players_distance;
-//                 }
-//             }
+            /* X-axis movement */
+            if(tar_posx > cur_posx)       // if true target is on the right side
+            {    // go after him
+                lm=0;
+                rm=1;
+            }
+            else    // target on the left side
+            {
+                lm=1;
+                rm=0;
+            }
 
-//             if(target == NULL)
-//                 continue;
+            if(cur_posy - tar_posy < 32 && cur_posy - tar_posy > 0 &&
+                tar_posx - cur_posx < 32+8 && tar_posx - cur_posx > -32)
+            {
+                lm = !lm;
+                rm = !rm;
+            }
+            else if(tar_posx - cur_posx < 4+8 && tar_posx - cur_posx > -4)
+            {      // makes the bunnies less "nervous"
+                lm=0;
+                lm=0;
+            }
 
-//             cur_posx = player[i].x >> 16;
-//             cur_posy = player[i].y >> 16;
-//             tar_posx = target->x >> 16;
-//             tar_posy = target->y >> 16;
+            /* Y-axis movement */
+            if(get_map_tile(cur_posx, cur_posy+16) != BAN_VOID &&
+                ((i == 0 && key_pressed(KEY_PL1_JUMP)) ||
+                (i == 1 && key_pressed(KEY_PL2_JUMP)) ||
+                (i == 2 && key_pressed(KEY_PL3_JUMP)) ||
+                (i == 3 && key_pressed(KEY_PL4_JUMP))))
+                    jm=0;   // if we are on ground and jump key is being pressed,
+                                    //first we have to release it or else we won't be able to jump more than once
 
-//             /** nearest player found, get him */
-//             /* here goes the artificial intelligence code */
+            else if(get_map_tile(cur_posx, cur_posy-8) != BAN_VOID &&
+                get_map_tile(cur_posx, cur_posy-8) != BAN_WATER)
+                    jm=0;   // don't jump if there is something over it
 
-//             /* X-axis movement */
-//             if(tar_posx > cur_posx)       // if true target is on the right side
-//             {    // go after him
-//                 lm=0;
-//                 rm=1;
-//             }
-//             else    // target on the left side
-//             {
-//                 lm=1;
-//                 rm=0;
-//             }
+            else if(get_map_tile(cur_posx-(lm*8)+(rm*16), cur_posy) != BAN_VOID &&
+                get_map_tile(cur_posx-(lm*8)+(rm*16), cur_posy) != BAN_WATER &&
+                cur_posx > 16 && cur_posx < 352-16-8)  // obstacle, jump
+                    jm=1;   // if there is something on the way, jump over it
 
-//             if(cur_posy - tar_posy < 32 && cur_posy - tar_posy > 0 &&
-//                 tar_posx - cur_posx < 32+8 && tar_posx - cur_posx > -32)
-//             {
-//                 lm = !lm;
-//                 rm = !rm;
-//             }
-//             else if(tar_posx - cur_posx < 4+8 && tar_posx - cur_posx > -4)
-//             {      // makes the bunnies less "nervous"
-//                 lm=0;
-//                 lm=0;
-//             }
+            else if(((i == 0 && key_pressed(KEY_PL1_JUMP)) ||
+                            (i == 1 && key_pressed(KEY_PL2_JUMP)) ||
+                            (i == 2 && key_pressed(KEY_PL3_JUMP)) ||
+                            (i == 3 && key_pressed(KEY_PL4_JUMP))) &&
+                            (get_map_tile(cur_posx-(lm*8)+(rm*16), cur_posy+8) != BAN_VOID &&
+                            get_map_tile(cur_posx-(lm*8)+(rm*16), cur_posy+8) != BAN_WATER))
+                    jm=1;   // this makes it possible to jump over 2 tiles
 
-//             /* Y-axis movement */
-//             if(map_tile(cur_posx, cur_posy+16) != BAN_VOID &&
-//                 ((i == 0 && key_pressed(KEY_PL1_JUMP)) ||
-//                 (i == 1 && key_pressed(KEY_PL2_JUMP)) ||
-//                 (i == 2 && key_pressed(KEY_PL3_JUMP)) ||
-//                 (i == 3 && key_pressed(KEY_PL4_JUMP))))
-//                     jm=0;   // if we are on ground and jump key is being pressed,
-//                                     //first we have to release it or else we won't be able to jump more than once
+            else if(cur_posy - tar_posy < 32 && cur_posy - tar_posy > 0 &&
+                tar_posx - cur_posx < 32+8 && tar_posx - cur_posx > -32)  // don't jump - running away
+                jm=0;
 
-//             else if(map_tile(cur_posx, cur_posy-8) != BAN_VOID &&
-//                 map_tile(cur_posx, cur_posy-8) != BAN_WATER)
-//                     jm=0;   // don't jump if there is something over it
+            else if(tar_posy <= cur_posy)   // target on the upper side
+                jm=1;
+            else   // target below
+                jm=0;
 
-//             else if(map_tile(cur_posx-(lm*8)+(rm*16), cur_posy) != BAN_VOID &&
-//                 map_tile(cur_posx-(lm*8)+(rm*16), cur_posy) != BAN_WATER &&
-//                 cur_posx > 16 && cur_posx < 352-16-8)  // obstacle, jump
-//                     jm=1;   // if there is something on the way, jump over it
+            /** Artificial intelligence done, now apply movements */
+            if(lm)
+            {
+                unsigned int key;
+                if(i == 0)
+                    key = KEY_PL1_LEFT;
+                else if(i == 1)
+                    key = KEY_PL2_LEFT;
+                else if(i == 2)
+                    key = KEY_PL3_LEFT;
+                else
+                    key = KEY_PL4_LEFT;
 
-//             else if(((i == 0 && key_pressed(KEY_PL1_JUMP)) ||
-//                             (i == 1 && key_pressed(KEY_PL2_JUMP)) ||
-//                             (i == 2 && key_pressed(KEY_PL3_JUMP)) ||
-//                             (i == 3 && key_pressed(KEY_PL4_JUMP))) &&
-//                             (map_tile(cur_posx-(lm*8)+(rm*16), cur_posy+8) != BAN_VOID &&
-//                             map_tile(cur_posx-(lm*8)+(rm*16), cur_posy+8) != BAN_WATER))
-//                     jm=1;   // this makes it possible to jump over 2 tiles
+                key &= 0x7fff;
+                addkey(key);
+            }
+            else
+            {
+                unsigned int key;
+                if(i == 0)
+                    key = KEY_PL1_LEFT;
+                else if(i == 1)
+                    key = KEY_PL2_LEFT;
+                else if(i == 2)
+                    key = KEY_PL3_LEFT;
+                else
+                    key = KEY_PL4_LEFT;
 
-//             else if(cur_posy - tar_posy < 32 && cur_posy - tar_posy > 0 &&
-//                 tar_posx - cur_posx < 32+8 && tar_posx - cur_posx > -32)  // don't jump - running away
-//                 jm=0;
+                key &= 0x7fff;
+                addkey(key | 0x8000);
+            }
 
-//             else if(tar_posy <= cur_posy)   // target on the upper side
-//                 jm=1;
-//             else   // target below
-//                 jm=0;
+            if(rm)
+            {
+                unsigned int key;
+                if(i == 0)
+                    key = KEY_PL1_RIGHT;
+                else if(i == 1)
+                    key = KEY_PL2_RIGHT;
+                else if(i == 2)
+                    key = KEY_PL3_RIGHT;
+                else
+                    key = KEY_PL4_RIGHT;
 
-//             /** Artificial intelligence done, now apply movements */
-//             if(lm)
-//             {
-//                 unsigned int key;
-//                 if(i == 0)
-//                     key = KEY_PL1_LEFT;
-//                 else if(i == 1)
-//                     key = KEY_PL2_LEFT;
-//                 else if(i == 2)
-//                     key = KEY_PL3_LEFT;
-//                 else
-//                     key = KEY_PL4_LEFT;
+                key &= 0x7fff;
+                addkey(key);
+            }
+            else
+            {
+                unsigned int key;
+                if(i == 0)
+                    key = KEY_PL1_RIGHT;
+                else if(i == 1)
+                    key = KEY_PL2_RIGHT;
+                else if(i == 2)
+                    key = KEY_PL3_RIGHT;
+                else
+                    key = KEY_PL4_RIGHT;
 
-//                 key &= 0x7fff;
-//                 addkey(key);
-//             }
-//             else
-//             {
-//                 unsigned int key;
-//                 if(i == 0)
-//                     key = KEY_PL1_LEFT;
-//                 else if(i == 1)
-//                     key = KEY_PL2_LEFT;
-//                 else if(i == 2)
-//                     key = KEY_PL3_LEFT;
-//                 else
-//                     key = KEY_PL4_LEFT;
+                key &= 0x7fff;
+                addkey(key | 0x8000);
+            }
 
-//                 key &= 0x7fff;
-//                 addkey(key | 0x8000);
-//             }
+            if(jm)
+            {
+                unsigned int key;
+                if(i == 0)
+                    key = KEY_PL1_JUMP;
+                else if(i == 1)
+                    key = KEY_PL2_JUMP;
+                else if(i == 2)
+                    key = KEY_PL3_JUMP;
+                else
+                    key = KEY_PL4_JUMP;
 
-//             if(rm)
-//             {
-//                 unsigned int key;
-//                 if(i == 0)
-//                     key = KEY_PL1_RIGHT;
-//                 else if(i == 1)
-//                     key = KEY_PL2_RIGHT;
-//                 else if(i == 2)
-//                     key = KEY_PL3_RIGHT;
-//                 else
-//                     key = KEY_PL4_RIGHT;
+                key &= 0x7fff;
+                addkey(key);
+            }
+            else
+            {
+                unsigned int key;
+                if(i == 0)
+                    key = KEY_PL1_JUMP;
+                else if(i == 1)
+                    key = KEY_PL2_JUMP;
+                else if(i == 2)
+                    key = KEY_PL3_JUMP;
+                else
+                    key = KEY_PL4_JUMP;
 
-//                 key &= 0x7fff;
-//                 addkey(key);
-//             }
-//             else
-//             {
-//                 unsigned int key;
-//                 if(i == 0)
-//                     key = KEY_PL1_RIGHT;
-//                 else if(i == 1)
-//                     key = KEY_PL2_RIGHT;
-//                 else if(i == 2)
-//                     key = KEY_PL3_RIGHT;
-//                 else
-//                     key = KEY_PL4_RIGHT;
+                key &= 0x7fff;
+                addkey(key | 0x8000);
+            }
+        }
+    }
+}
 
-//                 key &= 0x7fff;
-//                 addkey(key | 0x8000);
-//             }
+static void steer_players(void)
+{
+    short s1 = 0, s2 = 0;
 
-//             if(jm)
-//             {
-//                 unsigned int key;
-//                 if(i == 0)
-//                     key = KEY_PL1_JUMP;
-//                 else if(i == 1)
-//                     key = KEY_PL2_JUMP;
-//                 else if(i == 2)
-//                     key = KEY_PL3_JUMP;
-//                 else
-//                     key = KEY_PL4_JUMP;
+    cpu_move();
+    update_player_actions();
 
-//                 key &= 0x7fff;
-//                 addkey(key);
-//             }
-//             else
-//             {
-//                 unsigned int key;
-//                 if(i == 0)
-//                     key = KEY_PL1_JUMP;
-//                 else if(i == 1)
-//                     key = KEY_PL2_JUMP;
-//                 else if(i == 2)
-//                     key = KEY_PL3_JUMP;
-//                 else
-//                     key = KEY_PL4_JUMP;
+    for (unsigned char c1 = 0; c1 < JNB_MAX_PLAYERS; c1++) 
+    {
+        if (player[c1].enabled == 1) 
+        {
+            if (player[c1].dead_flag == 0) 
+            {
+                if (player[c1].action_left && player[c1].action_right) 
+                {
+                    if (player[c1].direction == 0) 
+                    {
+                        if (player[c1].action_right) 
+                        {
+                            player_action_right(c1);
+                        }
+                    } 
+                    else 
+                    {
+                        if (player[c1].action_left) 
+                        {
+                            player_action_left(c1);
+                        }
+                    }
+                } 
+                else if (player[c1].action_left) 
+                {
+                    player_action_left(c1);
+                } 
+                else if (player[c1].action_right) 
+                {
+                    player_action_right(c1);
+                } 
+                else if ((!player[c1].action_left) && (!player[c1].action_right)) 
+                {
+                    unsigned short below_left, below, below_right;
 
-//                 key &= 0x7fff;
-//                 addkey(key | 0x8000);
-//             }
-//         }
-//     }
-// }
+                    s1 = (player[c1].x >> 16);
+                    s2 = (player[c1].y >> 16);
+                    below_left = get_map_tile(s1, s2 + 16);
+                    below = get_map_tile(s1 + 8, s2 + 16);
+                    below_right = get_map_tile(s1 + 15, s2 + 16);
+                    if (below == BAN_SOLID || below == BAN_SPRING || (((below_left == BAN_SOLID || below_left == BAN_SPRING) && below_right != BAN_ICE) || (below_left != BAN_ICE && (below_right == BAN_SOLID || below_right == BAN_SPRING)))) 
+                    {
+                        if (player[c1].x_add < 0) 
+                        {
+                            player[c1].x_add += 16384;
+                            if (player[c1].x_add > 0)
+                                player[c1].x_add = 0;
+                        } 
+                        else 
+                        {
+                            player[c1].x_add -= 16384;
+                            if (player[c1].x_add < 0)
+                                player[c1].x_add = 0;
+                        }
+                        if (player[c1].x_add != 0 && get_map_tile((s1 + 8), (s2 + 16)) == BAN_SOLID)
+                            add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + get_zero_based_random(9), (player[c1].y >> 16) + 13 + get_zero_based_random(5), 0, -16384 - get_zero_based_random(8192), OBJ_ANIM_SMOKE, 0);
+                    }
+                    if (player[c1].anim == 1) 
+                    {
+                        player[c1].anim = 0;
+                        player[c1].frame = 0;
+                        player[c1].frame_tick = 0;
+                        player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
+                    }
+                }
+                if (jetpack == 0) 
+                {
+                    /* no jetpack */
+                    if (pogostick == 1 || (player[c1].jump_ready == 1 && player[c1].action_up)) 
+                    {
+                        s1 = (player[c1].x >> 16);
+                        s2 = (player[c1].y >> 16);
+                        if (s2 < -16)
+                            s2 = -16;
+                        /* jump */
+                        if (get_map_tile(s1, (s2 + 16)) == BAN_SOLID || get_map_tile(s1, (s2 + 16)) == BAN_ICE || get_map_tile((s1 + 15), (s2 + 16)) == BAN_SOLID || get_map_tile((s1 + 15), (s2 + 16)) == BAN_ICE) 
+                        {
+                            player[c1].y_add = -280000L;
+                            player[c1].anim = 2;
+                            player[c1].frame = 0;
+                            player[c1].frame_tick = 0;
+                            player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
+                            player[c1].jump_ready = 0;
+                            player[c1].jump_abort = 1;
+                            if (pogostick == 0)
+                                play_jump_sfx();
+                            else
+                                play_spring_sfx();
+                        }
+                        /* jump out of water */
+                        if (get_map_in_water(s1, s2)) 
+                        {
+                            player[c1].y_add = -196608L;
+                            player[c1].in_water = 0;
+                            player[c1].anim = 2;
+                            player[c1].frame = 0;
+                            player[c1].frame_tick = 0;
+                            player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
+                            player[c1].jump_ready = 0;
+                            player[c1].jump_abort = 1;
+                            if (pogostick == 0)
+                                play_jump_sfx();
+                            else
+                                play_spring_sfx();
+                        }
+                    }
+                    /* fall down by gravity */
+                    if (pogostick == 0 && (!player[c1].action_up)) 
+                    {
+                        player[c1].jump_ready = 1;
+                        if (player[c1].in_water == 0 && player[c1].y_add < 0 && player[c1].jump_abort == 1) 
+                        {
+                            if (bunnies_in_space == 0)
+                                /* normal gravity */
+                                player[c1].y_add += 32768;
+                            else
+                                /* light gravity */
+                                player[c1].y_add += 16384;
+                            if (player[c1].y_add > 0)
+                                player[c1].y_add = 0;
+                        }
+                    }
+                } 
+                else 
+                {
+                    /* with jetpack */
+                    if (player[c1].action_up) 
+                    {
+                        player[c1].y_add -= 16384;
+                        if (player[c1].y_add < -400000L)
+                            player[c1].y_add = -400000L;
+                        if (get_map_in_water(s1, s2))
+                            player[c1].in_water = 0;
+                        if (get_zero_based_random(100) < 50)
+                            add_object(OBJ_SMOKE, (player[c1].x >> 16) + 6 + get_zero_based_random(5), (player[c1].y >> 16) + 10 + get_zero_based_random(5), 0, 16384 + get_zero_based_random(8192), OBJ_ANIM_SMOKE, 0);
+                    }
+                }
 
-// static void steer_players(void)
-// {
-//     s16 s1 = 0, s2 = 0;
+                player[c1].x += player[c1].x_add;
+                if ((player[c1].x >> 16) < 0) 
+                {
+                    player[c1].x = 0;
+                    player[c1].x_add = 0;
+                }
+                if ((player[c1].x >> 16) + 15 > 351) 
+                {
+                    player[c1].x = 336L << 16;
+                    player[c1].x_add = 0;
+                }
+                {
+                    if (player[c1].y > 0) 
+                    {
+                        s2 = (player[c1].y >> 16);
+                    } 
+                    else 
+                    {
+                        /* check top line only */
+                        s2 = 0;
+                    }
 
-//     cpu_move();
-//     update_player_actions();
+                    s1 = (player[c1].x >> 16);
+                    if (get_map_tile(s1, s2) == BAN_SOLID || get_map_tile(s1, s2) == BAN_ICE || get_map_tile(s1, s2) == BAN_SPRING || get_map_tile(s1, (s2 + 15)) == BAN_SOLID || get_map_tile(s1, (s2 + 15)) == BAN_ICE || get_map_tile(s1, (s2 + 15)) == BAN_SPRING) 
+                    {
+                        player[c1].x = (((s1 + 16) & 0xfff0)) << 16;
+                        player[c1].x_add = 0;
+                    }
 
-//     for (u8 c1 = 0; c1 < JNB_MAX_PLAYERS; c1++) {
-//         if (player[c1].enabled == 1) {
-//             if (player[c1].dead_flag == 0) {
-//                 if (player[c1].action_left && player[c1].action_right) {
-//                     if (player[c1].direction == 0) {
-//                         if (player[c1].action_right) {
-//                             player_action_right(c1);
-//                         }
-//                     } else {
-//                         if (player[c1].action_left) {
-//                             player_action_left(c1);
-//                         }
-//                     }
-//                 } else if (player[c1].action_left) {
-//                     player_action_left(c1);
-//                 } else if (player[c1].action_right) {
-//                     player_action_right(c1);
-//                 } else if ((!player[c1].action_left) && (!player[c1].action_right)) {
-//                     u16 below_left, below, below_right;
+                    s1 = (player[c1].x >> 16);
+                    if (get_map_tile((s1 + 15), s2) == BAN_SOLID || get_map_tile((s1 + 15), s2) == BAN_ICE || get_map_tile((s1 + 15), s2) == BAN_SPRING || get_map_tile((s1 + 15), (s2 + 15)) == BAN_SOLID || get_map_tile((s1 + 15), (s2 + 15)) == BAN_ICE || get_map_tile((s1 + 15), (s2 + 15)) == BAN_SPRING) 
+                    {
+                        player[c1].x = (((s1 + 16) & 0xfff0) - 16) << 16;
+                        player[c1].x_add = 0;
+                    }
+                }
 
-//                     s1 = (player[c1].x >> 16);
-//                     s2 = (player[c1].y >> 16);
-//                     below_left = GET_BAN_MAP_XY(s1, s2 + 16);
-//                     below = GET_BAN_MAP_XY(s1 + 8, s2 + 16);
-//                     below_right = GET_BAN_MAP_XY(s1 + 15, s2 + 16);
-//                     if (below == BAN_SOLID || below == BAN_SPRING || (((below_left == BAN_SOLID || below_left == BAN_SPRING) && below_right != BAN_ICE) || (below_left != BAN_ICE && (below_right == BAN_SOLID || below_right == BAN_SPRING)))) {
-//                         if (player[c1].x_add < 0) {
-//                             player[c1].x_add += 16384;
-//                             if (player[c1].x_add > 0)
-//                                 player[c1].x_add = 0;
-//                         } else {
-//                             player[c1].x_add -= 16384;
-//                             if (player[c1].x_add < 0)
-//                                 player[c1].x_add = 0;
-//                         }
-//                         if (player[c1].x_add != 0 && GET_BAN_MAP_XY((s1 + 8), (s2 + 16)) == BAN_SOLID)
-//                             add_object(OBJ_SMOKE, (player[c1].x >> 16) + 2 + rnd(9), (player[c1].y >> 16) + 13 + rnd(5), 0, -16384 - rnd(8192), OBJ_ANIM_SMOKE, 0);
-//                     }
-//                     if (player[c1].anim == 1) {
-//                         player[c1].anim = 0;
-//                         player[c1].frame = 0;
-//                         player[c1].frame_tick = 0;
-//                         player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
-//                     }
-//                 }
-//                 if (jetpack == 0) {
-//                     /* no jetpack */
-//                     if (pogostick == 1 || (player[c1].jump_ready == 1 && player[c1].action_up)) {
-//                         s1 = (player[c1].x >> 16);
-//                         s2 = (player[c1].y >> 16);
-//                         if (s2 < -16)
-//                             s2 = -16;
-//                         /* jump */
-//                         if (GET_BAN_MAP_XY(s1, (s2 + 16)) == BAN_SOLID || GET_BAN_MAP_XY(s1, (s2 + 16)) == BAN_ICE || GET_BAN_MAP_XY((s1 + 15), (s2 + 16)) == BAN_SOLID || GET_BAN_MAP_XY((s1 + 15), (s2 + 16)) == BAN_ICE) {
-//                             player[c1].y_add = -280000L;
-//                             player[c1].anim = 2;
-//                             player[c1].frame = 0;
-//                             player[c1].frame_tick = 0;
-//                             player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
-//                             player[c1].jump_ready = 0;
-//                             player[c1].jump_abort = 1;
-//                             if (pogostick == 0)
-//                                 play_jump_sfx();
-//                             else
-//                                 playSpringSfx();
-//                         }
-//                         /* jump out of water */
-//                         if (GET_BAN_MAP_IN_WATER(s1, s2)) {
-//                             player[c1].y_add = -196608L;
-//                             player[c1].in_water = 0;
-//                             player[c1].anim = 2;
-//                             player[c1].frame = 0;
-//                             player[c1].frame_tick = 0;
-//                             player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
-//                             player[c1].jump_ready = 0;
-//                             player[c1].jump_abort = 1;
-//                             if (pogostick == 0)
-//                                 play_jump_sfx();
-//                             else
-//                                 playSpringSfx();
-//                         }
-//                     }
-//                     /* fall down by gravity */
-//                     if (pogostick == 0 && (!player[c1].action_up)) {
-//                         player[c1].jump_ready = 1;
-//                         if (player[c1].in_water == 0 && player[c1].y_add < 0 && player[c1].jump_abort == 1) {
-//                             if (bunnies_in_space == 0)
-//                                 /* normal gravity */
-//                                 player[c1].y_add += 32768;
-//                             else
-//                                 /* light gravity */
-//                                 player[c1].y_add += 16384;
-//                             if (player[c1].y_add > 0)
-//                                 player[c1].y_add = 0;
-//                         }
-//                     }
-//                 } else {
-//                     /* with jetpack */
-//                     if (player[c1].action_up) {
-//                         player[c1].y_add -= 16384;
-//                         if (player[c1].y_add < -400000L)
-//                             player[c1].y_add = -400000L;
-//                         if (GET_BAN_MAP_IN_WATER(s1, s2))
-//                             player[c1].in_water = 0;
-//                         if (rnd(100) < 50)
-//                             add_object(OBJ_SMOKE, (player[c1].x >> 16) + 6 + rnd(5), (player[c1].y >> 16) + 10 + rnd(5), 0, 16384 + rnd(8192), OBJ_ANIM_SMOKE, 0);
-//                     }
-//                 }
+                player[c1].y += player[c1].y_add;
 
-//                 player[c1].x += player[c1].x_add;
-//                 if ((player[c1].x >> 16) < 0) {
-//                     player[c1].x = 0;
-//                     player[c1].x_add = 0;
-//                 }
-//                 if ((player[c1].x >> 16) + 15 > 351) {
-//                     player[c1].x = 336L << 16;
-//                     player[c1].x_add = 0;
-//                 }
-//                 {
-//                     if (player[c1].y > 0) {
-//                         s2 = (player[c1].y >> 16);
-//                     } else {
-//                         /* check top line only */
-//                         s2 = 0;
-//                     }
+                s1 = (player[c1].x >> 16);
+                s2 = (player[c1].y >> 16);
+                if (s2 < 0)
+                    s2 = 0;
+                if (get_map_tile((s1 + 8), (s2 + 15)) == BAN_SPRING || ((get_map_tile(s1, (s2 + 15)) == BAN_SPRING && get_map_tile((s1 + 15), (s2 + 15)) != BAN_SOLID) || (get_map_tile(s1, (s2 + 15)) != BAN_SOLID && get_map_tile((s1 + 15), (s2 + 15)) == BAN_SPRING))) 
+                {
+                    player[c1].y = ((player[c1].y >> 16) & 0xfff0) << 16;
+                    player[c1].y_add = -400000L;
+                    player[c1].anim = 2;
+                    player[c1].frame = 0;
+                    player[c1].frame_tick = 0;
+                    player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
+                    player[c1].jump_ready = 0;
+                    player[c1].jump_abort = 0;
 
-//                     s1 = (player[c1].x >> 16);
-//                     if (GET_BAN_MAP_XY(s1, s2) == BAN_SOLID || GET_BAN_MAP_XY(s1, s2) == BAN_ICE || GET_BAN_MAP_XY(s1, s2) == BAN_SPRING || GET_BAN_MAP_XY(s1, (s2 + 15)) == BAN_SOLID || GET_BAN_MAP_XY(s1, (s2 + 15)) == BAN_ICE || GET_BAN_MAP_XY(s1, (s2 + 15)) == BAN_SPRING) {
-//                         player[c1].x = (((s1 + 16) & 0xfff0)) << 16;
-//                         player[c1].x_add = 0;
-//                     }
+                    object_t* current_spring = &springs[0];
+                    unsigned short current_spring_ind = springs_count;
 
-//                     s1 = (player[c1].x >> 16);
-//                     if (GET_BAN_MAP_XY((s1 + 15), s2) == BAN_SOLID || GET_BAN_MAP_XY((s1 + 15), s2) == BAN_ICE || GET_BAN_MAP_XY((s1 + 15), s2) == BAN_SPRING || GET_BAN_MAP_XY((s1 + 15), (s2 + 15)) == BAN_SOLID || GET_BAN_MAP_XY((s1 + 15), (s2 + 15)) == BAN_ICE || GET_BAN_MAP_XY((s1 + 15), (s2 + 15)) == BAN_SPRING) {
-//                         player[c1].x = (((s1 + 16) & 0xfff0) - 16) << 16;
-//                         player[c1].x_add = 0;
-//                     }
-//                 }
-
-//                 player[c1].y += player[c1].y_add;
-
-//                 s1 = (player[c1].x >> 16);
-//                 s2 = (player[c1].y >> 16);
-//                 if (s2 < 0)
-//                     s2 = 0;
-//                 if (GET_BAN_MAP_XY((s1 + 8), (s2 + 15)) == BAN_SPRING || ((GET_BAN_MAP_XY(s1, (s2 + 15)) == BAN_SPRING && GET_BAN_MAP_XY((s1 + 15), (s2 + 15)) != BAN_SOLID) || (GET_BAN_MAP_XY(s1, (s2 + 15)) != BAN_SOLID && GET_BAN_MAP_XY((s1 + 15), (s2 + 15)) == BAN_SPRING))) {
-//                     player[c1].y = ((player[c1].y >> 16) & 0xfff0) << 16;
-//                     player[c1].y_add = -400000L;
-//                     player[c1].anim = 2;
-//                     player[c1].frame = 0;
-//                     player[c1].frame_tick = 0;
-//                     player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
-//                     player[c1].jump_ready = 0;
-//                     player[c1].jump_abort = 0;
-
-//                     object_t* currentSpring = &springs[0];
-//                     u16 currentSpringInd = springs_count;
-
-//                     while (currentSpringInd--)
-//                     {
-//                         if (GET_BAN_MAP_XY((s1 + 8), (s2 + 15)) == BAN_SPRING) {
-//                             if ((currentSpring->x >> 20) == ((s1 + 8) >> 4) && (currentSpring->y >> 20) == ((s2 + 15) >> 4)) {
-//                                 currentSpring->frame = 0;
-//                                 currentSpring->ticks = object_anims[OBJ_ANIM_SPRING].frame[currentSpring->frame].ticks;
-//                                 currentSpring->image = object_anims[OBJ_ANIM_SPRING].frame[currentSpring->frame].image;
-//                                 break;
-//                             }
-//                         } else {
-//                             if (GET_BAN_MAP_XY(s1, (s2 + 15)) == BAN_SPRING) {
-//                                 if ((currentSpring->x >> 20) == (s1 >> 4) && (currentSpring->y >> 20) == ((s2 + 15) >> 4)) {
-//                                     currentSpring->frame = 0;
-//                                     currentSpring->ticks = object_anims[OBJ_ANIM_SPRING].frame[currentSpring->frame].ticks;
-//                                     currentSpring->image = object_anims[OBJ_ANIM_SPRING].frame[currentSpring->frame].image;
-//                                     break;
-//                                 }
-//                             } else if (GET_BAN_MAP_XY((s1 + 15), (s2 + 15)) == BAN_SPRING) {
-//                                 if ((currentSpring->x >> 20) == ((s1 + 15) >> 4) && (currentSpring->y >> 20) == ((s2 + 15) >> 4)) {
-//                                     currentSpring->frame = 0;
-//                                     currentSpring->ticks = object_anims[OBJ_ANIM_SPRING].frame[currentSpring->frame].ticks;
-//                                     currentSpring->image = object_anims[OBJ_ANIM_SPRING].frame[currentSpring->frame].image;
-//                                     break;
-//                                 }
-//                             }
-//                         }
+                    while (current_spring_ind--)
+                    {
+                        if (get_map_tile((s1 + 8), (s2 + 15)) == BAN_SPRING) 
+                        {
+                            if ((current_spring->x >> 20) == ((s1 + 8) >> 4) && (current_spring->y >> 20) == ((s2 + 15) >> 4)) 
+                            {
+                                current_spring->frame = 0;
+                                current_spring->ticks = object_anims[OBJ_ANIM_SPRING].frame[current_spring->frame].ticks;
+                                current_spring->image = object_anims[OBJ_ANIM_SPRING].frame[current_spring->frame].image;
+                                break;
+                            }
+                        } 
+                        else 
+                        {
+                            if (get_map_tile(s1, (s2 + 15)) == BAN_SPRING) 
+                            {
+                                if ((current_spring->x >> 20) == (s1 >> 4) && (current_spring->y >> 20) == ((s2 + 15) >> 4)) 
+                                {
+                                    current_spring->frame = 0;
+                                    current_spring->ticks = object_anims[OBJ_ANIM_SPRING].frame[current_spring->frame].ticks;
+                                    current_spring->image = object_anims[OBJ_ANIM_SPRING].frame[current_spring->frame].image;
+                                    break;
+                                }
+                            } 
+                            else if (get_map_tile((s1 + 15), (s2 + 15)) == BAN_SPRING) 
+                            {
+                                if ((current_spring->x >> 20) == ((s1 + 15) >> 4) && (current_spring->y >> 20) == ((s2 + 15) >> 4)) 
+                                {
+                                    current_spring->frame = 0;
+                                    current_spring->ticks = object_anims[OBJ_ANIM_SPRING].frame[current_spring->frame].ticks;
+                                    current_spring->image = object_anims[OBJ_ANIM_SPRING].frame[current_spring->frame].image;
+                                    break;
+                                }
+                            }
+                        }
                         
-//                         currentSpring++;
-//                     }
-//                     playSpringSfx();
-//                 }
-//                 s1 = (player[c1].x >> 16);
-//                 s2 = (player[c1].y >> 16);
-//                 if (s2 < 0)
-//                     s2 = 0;
-//                 if (GET_BAN_MAP_XY(s1, s2) == BAN_SOLID || GET_BAN_MAP_XY(s1, s2) == BAN_ICE || GET_BAN_MAP_XY(s1, s2) == BAN_SPRING || GET_BAN_MAP_XY((s1 + 15), s2) == BAN_SOLID || GET_BAN_MAP_XY((s1 + 15), s2) == BAN_ICE || GET_BAN_MAP_XY((s1 + 15), s2) == BAN_SPRING) {
-//                     player[c1].y = (((s2 + 16) & 0xfff0)) << 16;
-//                     player[c1].y_add = 0;
-//                     player[c1].anim = 0;
-//                     player[c1].frame = 0;
-//                     player[c1].frame_tick = 0;
-//                     player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
-//                 }
-//                 s1 = (player[c1].x >> 16);
-//                 s2 = (player[c1].y >> 16);
-//                 if (s2 < 0)
-//                     s2 = 0;
-//                 if (GET_BAN_MAP_XY((s1 + 8), (s2 + 8)) == BAN_WATER) {
-//                     if (player[c1].in_water == 0) {
-//                         /* falling into water */
-//                         player[c1].in_water = 1;
-//                         player[c1].anim = 4;
-//                         player[c1].frame = 0;
-//                         player[c1].frame_tick = 0;
-//                         player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
-//                         if (player[c1].y_add >= 32768) {
-//                             add_object(OBJ_SPLASH, (player[c1].x >> 16) + 8, ((player[c1].y >> 16) & 0xfff0) + 15, 0, 0, OBJ_ANIM_SPLASH, 0);
-//                             playSplashSfx();
-//                         }
-//                     }
-//                     /* slowly move up to water surface */
-//                     player[c1].y_add -= 1536;
-//                     if (player[c1].y_add < 0 && player[c1].anim != 5) {
-//                         player[c1].anim = 5;
-//                         player[c1].frame = 0;
-//                         player[c1].frame_tick = 0;
-//                         player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
-//                     }
-//                     if (player[c1].y_add < -65536L)
-//                         player[c1].y_add = -65536L;
-//                     if (player[c1].y_add > 65535L)
-//                         player[c1].y_add = 65535L;
-//                     if (GET_BAN_MAP_XY(s1, (s2 + 15)) == BAN_SOLID || GET_BAN_MAP_XY(s1, (s2 + 15)) == BAN_ICE || GET_BAN_MAP_XY((s1 + 15), (s2 + 15)) == BAN_SOLID || GET_BAN_MAP_XY((s1 + 15), (s2 + 15)) == BAN_ICE) {
-//                         player[c1].y = (((s2 + 16) & 0xfff0) - 16) << 16;
-//                         player[c1].y_add = 0;
-//                     }
-//                 } else if (GET_BAN_MAP_XY(s1, (s2 + 15)) == BAN_SOLID || GET_BAN_MAP_XY(s1, (s2 + 15)) == BAN_ICE || GET_BAN_MAP_XY(s1, (s2 + 15)) == BAN_SPRING || GET_BAN_MAP_XY((s1 + 15), (s2 + 15)) == BAN_SOLID || GET_BAN_MAP_XY((s1 + 15), (s2 + 15)) == BAN_ICE || GET_BAN_MAP_XY((s1 + 15), (s2 + 15)) == BAN_SPRING) {
-//                     player[c1].in_water = 0;
-//                     player[c1].y = (((s2 + 16) & 0xfff0) - 16) << 16;
-//                     player[c1].y_add = 0;
-//                     if (player[c1].anim != 0 && player[c1].anim != 1) {
-//                         player[c1].anim = 0;
-//                         player[c1].frame = 0;
-//                         player[c1].frame_tick = 0;
-//                         player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
-//                     }
-//                 } else {
-//                     if (player[c1].in_water == 0) {
-//                         if (bunnies_in_space == 0)
-//                             player[c1].y_add += 12288;
-//                         else
-//                             player[c1].y_add += 6144;
-//                         if (player[c1].y_add > 327680L)
-//                             player[c1].y_add = 327680L;
-//                     } else {
-//                         player[c1].y = (player[c1].y & 0xffff0000) + 0x10000;
-//                         player[c1].y_add = 0;
-//                     }
-//                     player[c1].in_water = 0;
-//                 }
-//                 if (player[c1].y_add > 36864 && player[c1].anim != 3 && player[c1].in_water == 0) {
-//                     player[c1].anim = 3;
-//                     player[c1].frame = 0;
-//                     player[c1].frame_tick = 0;
-//                     player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
-//                 }
+                        current_spring++;
+                    }
+                    play_spring_sfx();
+                }
+                s1 = (player[c1].x >> 16);
+                s2 = (player[c1].y >> 16);
+                if (s2 < 0)
+                    s2 = 0;
+                if (get_map_tile(s1, s2) == BAN_SOLID || get_map_tile(s1, s2) == BAN_ICE || get_map_tile(s1, s2) == BAN_SPRING || get_map_tile((s1 + 15), s2) == BAN_SOLID || get_map_tile((s1 + 15), s2) == BAN_ICE || get_map_tile((s1 + 15), s2) == BAN_SPRING) {
+                    player[c1].y = (((s2 + 16) & 0xfff0)) << 16;
+                    player[c1].y_add = 0;
+                    player[c1].anim = 0;
+                    player[c1].frame = 0;
+                    player[c1].frame_tick = 0;
+                    player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
+                }
+                s1 = (player[c1].x >> 16);
+                s2 = (player[c1].y >> 16);
+                if (s2 < 0)
+                    s2 = 0;
+                if (get_map_tile((s1 + 8), (s2 + 8)) == BAN_WATER) 
+                {
+                    if (player[c1].in_water == 0) 
+                    {
+                        /* falling into water */
+                        player[c1].in_water = 1;
+                        player[c1].anim = 4;
+                        player[c1].frame = 0;
+                        player[c1].frame_tick = 0;
+                        player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
+                        if (player[c1].y_add >= 32768) 
+                        {
+                            add_object(OBJ_SPLASH, (player[c1].x >> 16) + 8, ((player[c1].y >> 16) & 0xfff0) + 15, 0, 0, OBJ_ANIM_SPLASH, 0);
+                            play_splash_sfx();
+                        }
+                    }
+                    /* slowly move up to water surface */
+                    player[c1].y_add -= 1536;
+                    if (player[c1].y_add < 0 && player[c1].anim != 5) 
+                    {
+                        player[c1].anim = 5;
+                        player[c1].frame = 0;
+                        player[c1].frame_tick = 0;
+                        player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
+                    }
+                    if (player[c1].y_add < -65536L)
+                        player[c1].y_add = -65536L;
+                    if (player[c1].y_add > 65535L)
+                        player[c1].y_add = 65535L;
+                    if (get_map_tile(s1, (s2 + 15)) == BAN_SOLID || get_map_tile(s1, (s2 + 15)) == BAN_ICE || get_map_tile((s1 + 15), (s2 + 15)) == BAN_SOLID || get_map_tile((s1 + 15), (s2 + 15)) == BAN_ICE) 
+                    {
+                        player[c1].y = (((s2 + 16) & 0xfff0) - 16) << 16;
+                        player[c1].y_add = 0;
+                    }
+                } 
+                else if (get_map_tile(s1, (s2 + 15)) == BAN_SOLID || get_map_tile(s1, (s2 + 15)) == BAN_ICE || get_map_tile(s1, (s2 + 15)) == BAN_SPRING || get_map_tile((s1 + 15), (s2 + 15)) == BAN_SOLID || get_map_tile((s1 + 15), (s2 + 15)) == BAN_ICE || get_map_tile((s1 + 15), (s2 + 15)) == BAN_SPRING) 
+                {
+                    player[c1].in_water = 0;
+                    player[c1].y = (((s2 + 16) & 0xfff0) - 16) << 16;
+                    player[c1].y_add = 0;
+                    if (player[c1].anim != 0 && player[c1].anim != 1) 
+                    {
+                        player[c1].anim = 0;
+                        player[c1].frame = 0;
+                        player[c1].frame_tick = 0;
+                        player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
+                    }
+                } 
+                else 
+                {
+                    if (player[c1].in_water == 0) 
+                    {
+                        if (bunnies_in_space == 0)
+                            player[c1].y_add += 12288;
+                        else
+                            player[c1].y_add += 6144;
+                        if (player[c1].y_add > 327680L)
+                            player[c1].y_add = 327680L;
+                    } 
+                    else 
+                    {
+                        player[c1].y = (player[c1].y & 0xffff0000) + 0x10000;
+                        player[c1].y_add = 0;
+                    }
+                    player[c1].in_water = 0;
+                }
+                if (player[c1].y_add > 36864 && player[c1].anim != 3 && player[c1].in_water == 0) 
+                {
+                    player[c1].anim = 3;
+                    player[c1].frame = 0;
+                    player[c1].frame_tick = 0;
+                    player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
+                }
 
-//             }
+            }
 
-//             player[c1].frame_tick++;
-//             if (player[c1].frame_tick >= player_anims[player[c1].anim].frame[player[c1].frame].ticks) {
-//                 player[c1].frame++;
-//                 if (player[c1].frame >= player_anims[player[c1].anim].num_frames) {
-//                     if (player[c1].anim != 6)
-//                         player[c1].frame = player_anims[player[c1].anim].restart_frame;
-//                     else
-//                         position_player(c1);
-//                 }
-//                 player[c1].frame_tick = 0;
-//             }
-//             player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
+            player[c1].frame_tick++;
+            if (player[c1].frame_tick >= player_anims[player[c1].anim].frame[player[c1].frame].ticks) 
+            {
+                player[c1].frame++;
+                if (player[c1].frame >= player_anims[player[c1].anim].num_frames) 
+                {
+                    if (player[c1].anim != 6)
+                        player[c1].frame = player_anims[player[c1].anim].restart_frame;
+                    else
+                        position_player(c1);
+                }
+                player[c1].frame_tick = 0;
+            }
+            player[c1].image = player_anims[player[c1].anim].frame[player[c1].frame].image + player[c1].direction * 9;
 
-//         }
-//     }
-// }
+        }
+    }
+}
 
-// static void player_kill(u32 c1, u32 c2)
-// {
-// 	if (player[c1].y_add >= 0) {
-//         int x = player[c2].x;
-//         int y = player[c2].y;
+static void player_kill(unsigned int c1, unsigned int c2)
+{
+	if (player[c1].y_add >= 0) 
+    {
+        int x = player[c2].x;
+        int y = player[c2].y;
 
-//         player[c1].y_add = -player[c1].y_add;
-//         if (player[c1].y_add > -262144L)
-//             player[c1].y_add = -262144L;
-//         player[c1].jump_abort = 1;
-//         player[c2].dead_flag = 1;
-//         if (player[c2].anim != 6) {
-//             player[c2].anim = 6;
-//             player[c2].frame = 0;
-//             player[c2].frame_tick = 0;
-//             player[c2].image = player_anims[player[c2].anim].frame[player[c2].frame].image + player[c2].direction * 9;
+        player[c1].y_add = -player[c1].y_add;
+        if (player[c1].y_add > -262144L)
+            player[c1].y_add = -262144L;
+        player[c1].jump_abort = 1;
+        player[c2].dead_flag = 1;
+        if (player[c2].anim != 6) 
+        {
+            player[c2].anim = 6;
+            player[c2].frame = 0;
+            player[c2].frame_tick = 0;
+            player[c2].image = player_anims[player[c2].anim].frame[player[c2].frame].image + player[c2].direction * 9;
 
-//             u16 rndValuesInd = random() % EXPLOSION_RANDOM_VALUES_SIZE;
-//             u16 offset = (random() % 4) + 1;
+            unsigned short rndValuesInd = get_zero_based_random(EXPLOSION_RANDOM_VALUES_SIZE);
+            unsigned short offset = (get_zero_based_random(4)) + 1;
 
-//             s32* values = &explosions_values[rndValuesInd][0];
-//             add_object(OBJ_FUR, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, c2 * 8);
-//             rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
-//             values = &explosions_values[rndValuesInd][0];
-//             add_object(OBJ_FUR, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, c2 * 8);
-//             rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
-//             values = &explosions_values[rndValuesInd][0];
-//             add_object(OBJ_FUR, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, c2 * 8);
-//             rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
-//             values = &explosions_values[rndValuesInd][0];
-//             add_object(OBJ_FUR, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, c2 * 8);
-//             // rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
-//             // values = &explosions_values[rndValuesInd][0];
-//             // add_object(OBJ_FUR, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, c2 * 8);
-//             // rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
-//             // values = &explosions_values[rndValuesInd][0];
-//             // add_object(OBJ_FUR, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, c2 * 8);
+            int* values = &explosions_values[rndValuesInd][0];
+            add_object(OBJ_FUR, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, c2 * 8);
+            rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
+            values = &explosions_values[rndValuesInd][0];
+            add_object(OBJ_FUR, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, c2 * 8);
+            rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
+            values = &explosions_values[rndValuesInd][0];
+            add_object(OBJ_FUR, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, c2 * 8);
+            rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
+            values = &explosions_values[rndValuesInd][0];
+            add_object(OBJ_FUR, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, c2 * 8);
 
-//             rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
-//             values = &explosions_values[rndValuesInd][0];
-//             add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 0);
-//             rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
-//             values = &explosions_values[rndValuesInd][0];
-//             add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 0);
-//             rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
-//             values = &explosions_values[rndValuesInd][0];
-//             add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 0);
-//             rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
-//             values = &explosions_values[rndValuesInd][0];
-//             add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 0);
-//             // rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
-//             // values = &explosions_values[rndValuesInd][0];
-//             // add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 0);
-//             // rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
-//             // values = &explosions_values[rndValuesInd][0];
-//             // add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 0);
+            rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
+            values = &explosions_values[rndValuesInd][0];
+            add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 0);
+            rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
+            values = &explosions_values[rndValuesInd][0];
+            add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 0);
+            rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
+            values = &explosions_values[rndValuesInd][0];
+            add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 0);
+            rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
+            values = &explosions_values[rndValuesInd][0];
+            add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 0);
 
-//             rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
-//             values = &explosions_values[rndValuesInd][0];
-//             add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 1);
-//             rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
-//             values = &explosions_values[rndValuesInd][0];
-//             add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 1);
-//             rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
-//             values = &explosions_values[rndValuesInd][0];
-//             add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 1);
-//             rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
-//             values = &explosions_values[rndValuesInd][0];
-//             add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 1);
-//             // rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
-//             // values = &explosions_values[rndValuesInd][0];
-//             // add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 1);
-//             // rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
-//             // values = &explosions_values[rndValuesInd][0];
-//             // add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 1);
+            rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
+            values = &explosions_values[rndValuesInd][0];
+            add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 1);
+            rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
+            values = &explosions_values[rndValuesInd][0];
+            add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 1);
+            rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
+            values = &explosions_values[rndValuesInd][0];
+            add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 1);
+            rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
+            values = &explosions_values[rndValuesInd][0];
+            add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 1);
 
-//             rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
-//             values = &explosions_values[rndValuesInd][0];
-//             add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 2);
-//             rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
-//             values = &explosions_values[rndValuesInd][0];
-//             add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 2);
-//             rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
-//             values = &explosions_values[rndValuesInd][0];
-//             add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 2);
-//             rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
-//             values = &explosions_values[rndValuesInd][0];
-//             add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 2);
-//             rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
-//             values = &explosions_values[rndValuesInd][0];
-//             add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 2);
-//             // rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
-//             // values = &explosions_values[rndValuesInd][0];
-//             // add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 2);
-//             // rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
-//             // values = &explosions_values[rndValuesInd][0];
-//             // add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 2);
-//             // rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
-//             // values = &explosions_values[rndValuesInd][0];
-//             // add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 2);
+            rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
+            values = &explosions_values[rndValuesInd][0];
+            add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 2);
+            rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
+            values = &explosions_values[rndValuesInd][0];
+            add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 2);
+            rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
+            values = &explosions_values[rndValuesInd][0];
+            add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 2);
+            rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
+            values = &explosions_values[rndValuesInd][0];
+            add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 2);
+            rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
+            values = &explosions_values[rndValuesInd][0];
+            add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 2);
 
-//             rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
-//             values = &explosions_values[rndValuesInd][0];
-//             add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 3);
-//             rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
-//             values = &explosions_values[rndValuesInd][0];
-//             add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 3);
-//             rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
-//             values = &explosions_values[rndValuesInd][0];
-//             add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 3);
-//             rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
-//             values = &explosions_values[rndValuesInd][0];
-//             add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 3);
-//             rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
-//             values = &explosions_values[rndValuesInd][0];
-//             add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 3);
-//             rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
-//             values = &explosions_values[rndValuesInd][0];
-//             add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 3);
-//             // rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
-//             // values = &explosions_values[rndValuesInd][0];
-//             // add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 3);
-//             // rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
-//             // values = &explosions_values[rndValuesInd][0];
-//             // add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 3);
-//             // rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
-//             // values = &explosions_values[rndValuesInd][0];
-//             // add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 3);
-//             // rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
-//             // values = &explosions_values[rndValuesInd][0];
-//             // add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 3);
+            rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
+            values = &explosions_values[rndValuesInd][0];
+            add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 3);
+            rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
+            values = &explosions_values[rndValuesInd][0];
+            add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 3);
+            rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
+            values = &explosions_values[rndValuesInd][0];
+            add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 3);
+            rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
+            values = &explosions_values[rndValuesInd][0];
+            add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 3);
+            rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
+            values = &explosions_values[rndValuesInd][0];
+            add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 3);
+            rndValuesInd = (rndValuesInd + offset) % EXPLOSION_RANDOM_VALUES_SIZE;
+            values = &explosions_values[rndValuesInd][0];
+            add_object(OBJ_FLESH, (x >> 16) + 6 + values[0], (y >> 16) + 6 + values[1], values[2], values[3], 0, 3);
 
-//             playDeathSfx();
-//             player[c1].bumps++;
-//             if (player[c1].bumps >= JNB_END_SCORE) {
-//                 endscore_reached = 1;
-//             }
-//             player[c1].bumped[c2]++;
+            play_death_sfx();
+            player[c1].bumps++;
+            if (player[c1].bumps >= JNB_END_SCORE) 
+            {
+                endscore_reached = 1;
+            }
+            player[c1].bumped[c2]++;
 
-//             char buf[3];
-//             uintToStr(modu(player[c1].bumps, 100), buf, 2);
-//             VDP_drawText(buf, 36, 4 + c1 * 7);
-//         }
-// 	} else {
-// 		if (player[c2].y_add < 0)
-// 			player[c2].y_add = 0;
-// 	}
-// }
+            // draw bump count text
+            char value_string[5];
+            sprintf(value_string, "%02d", player[c1].bumps % 100);
+            jo_printf_with_color(36,4+c1*7,JO_COLOR_INDEX_White, value_string);
 
-// static void collision_check(void)
-// {
-//     u32 c1 = 0, c2 = 0;
-//     int l1;
+            //             char buf[3];
+            //             uintToStr(modu(player[c1].bumps, 100), buf, 2);
+            //             VDP_drawText(buf, 36, 4 + c1 * 7);
+        }
+	} 
+    else 
+    {
+		if (player[c2].y_add < 0)
+			player[c2].y_add = 0;
+	}
+}
 
-//     /* collision check */
-//     for (u32 c3 = 0; c3 < 6; c3++) {
-//         if (c3 == 0) {
-//             c1 = 0;
-//             c2 = 1;
-//         } else if (c3 == 1) {
-//             c1 = 0;
-//             c2 = 2;
-//         } else if (c3 == 2) {
-//             c1 = 0;
-//             c2 = 3;
-//         } else if (c3 == 3) {
-//             c1 = 1;
-//             c2 = 2;
-//         } else if (c3 == 4) {
-//             c1 = 1;
-//             c2 = 3;
-//         } else if (c3 == 5) {
-//             c1 = 2;
-//             c2 = 3;
-//         }
-//         if (player[c1].enabled == 1 && player[c2].enabled == 1) {
-//             if (abs(player[c1].x - player[c2].x) < (12L << 16) && abs(player[c1].y - player[c2].y) < (12L << 16)) {
-//                 if ((abs(player[c1].y - player[c2].y) >> 16) > 5) {
-//                     if (player[c1].y < player[c2].y) {
-//                         player_kill(c1,c2);
-//                     } else {
-//                         player_kill(c2,c1);
-//                     }
-//                 } else {
-//                     if (player[c1].x < player[c2].x) {
-//                         if (player[c1].x_add > 0)
-//                             player[c1].x = player[c2].x - (12L << 16);
-//                         else if (player[c2].x_add < 0)
-//                             player[c2].x = player[c1].x + (12L << 16);
-//                         else {
-//                             player[c1].x -= player[c1].x_add;
-//                             player[c2].x -= player[c2].x_add;
-//                         }
-//                         l1 = player[c2].x_add;
-//                         player[c2].x_add = player[c1].x_add;
-//                         player[c1].x_add = l1;
-//                         if (player[c1].x_add > 0)
-//                             player[c1].x_add = -player[c1].x_add;
-//                         if (player[c2].x_add < 0)
-//                             player[c2].x_add = -player[c2].x_add;
-//                     } else {
-//                         if (player[c1].x_add > 0)
-//                             player[c2].x = player[c1].x - (12L << 16);
-//                         else if (player[c2].x_add < 0)
-//                             player[c1].x = player[c2].x + (12L << 16);
-//                         else {
-//                             player[c1].x -= player[c1].x_add;
-//                             player[c2].x -= player[c2].x_add;
-//                         }
-//                         l1 = player[c2].x_add;
-//                         player[c2].x_add = player[c1].x_add;
-//                         player[c1].x_add = l1;
-//                         if (player[c1].x_add < 0)
-//                             player[c1].x_add = -player[c1].x_add;
-//                         if (player[c2].x_add > 0)
-//                             player[c2].x_add = -player[c2].x_add;
-//                     }
-//                 }
-//             }
-//         }
-//     }
-// }
+static void collision_check(void)
+{
+    unsigned int c1 = 0, c2 = 0;
+    int l1;
+
+    /* collision check */
+    for (unsigned int c3 = 0; c3 < 6; c3++) 
+    {
+        if (c3 == 0) 
+        {
+            c1 = 0;
+            c2 = 1;
+        } 
+        else if (c3 == 1) 
+        {
+            c1 = 0;
+            c2 = 2;
+        } 
+        else if (c3 == 2) 
+        {
+            c1 = 0;
+            c2 = 3;
+        } 
+        else if (c3 == 3) 
+        {
+            c1 = 1;
+            c2 = 2;
+        } 
+        else if (c3 == 4) 
+        {
+            c1 = 1;
+            c2 = 3;
+        } 
+        else if (c3 == 5) 
+        {
+            c1 = 2;
+            c2 = 3;
+        }
+        if (player[c1].enabled == 1 && player[c2].enabled == 1) 
+        {
+            if (JO_ABS(player[c1].x - player[c2].x) < (12L << 16) && JO_ABS(player[c1].y - player[c2].y) < (12L << 16)) 
+            {
+                if ((JO_ABS(player[c1].y - player[c2].y) >> 16) > 5) 
+                {
+                    if (player[c1].y < player[c2].y) 
+                    {
+                        player_kill(c1,c2);
+                    } 
+                    else 
+                    {
+                        player_kill(c2,c1);
+                    }
+                } 
+                else 
+                {
+                    if (player[c1].x < player[c2].x) 
+                    {
+                        if (player[c1].x_add > 0)
+                            player[c1].x = player[c2].x - (12L << 16);
+                        else if (player[c2].x_add < 0)
+                            player[c2].x = player[c1].x + (12L << 16);
+                        else 
+                        {
+                            player[c1].x -= player[c1].x_add;
+                            player[c2].x -= player[c2].x_add;
+                        }
+                        l1 = player[c2].x_add;
+                        player[c2].x_add = player[c1].x_add;
+                        player[c1].x_add = l1;
+                        if (player[c1].x_add > 0)
+                            player[c1].x_add = -player[c1].x_add;
+                        if (player[c2].x_add < 0)
+                            player[c2].x_add = -player[c2].x_add;
+                    } 
+                    else 
+                    {
+                        if (player[c1].x_add > 0)
+                            player[c2].x = player[c1].x - (12L << 16);
+                        else if (player[c2].x_add < 0)
+                            player[c1].x = player[c2].x + (12L << 16);
+                        else 
+                        {
+                            player[c1].x -= player[c1].x_add;
+                            player[c2].x -= player[c2].x_add;
+                        }
+                        l1 = player[c2].x_add;
+                        player[c2].x_add = player[c1].x_add;
+                        player[c1].x_add = l1;
+                        if (player[c1].x_add < 0)
+                            player[c1].x_add = -player[c1].x_add;
+                        if (player[c2].x_add > 0)
+                            player[c2].x_add = -player[c2].x_add;
+                    }
+                }
+            }
+        }
+    }
+}
 
 
-// u16 gameFrame() {
+unsigned short game_frame() 
+{
 
-//     steer_players();
-//     collision_check();
-//     update_rabbits_sprites(FALSE);
-//     update_objects();
+    steer_players();
+    collision_check();
+    update_rabbits_sprites(false);
+    update_objects();
 
-//     return endscore_reached;
-// }
+    return endscore_reached;
+}

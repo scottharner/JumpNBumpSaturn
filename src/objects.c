@@ -25,6 +25,25 @@ static jo_tile  smoke_tileset[] =
 
 #define SMOKE_TILE_COUNT JO_TILE_COUNT(smoke_tileset)
 
+static int spring1_sprite_id;
+static int spring2_sprite_id;
+static int spring3_sprite_id;
+static int spring4_sprite_id;
+static int spring5_sprite_id;
+static int spring6_sprite_id;
+
+static jo_tile  spring_tileset[] = 
+{
+    {0, 0, 16, 16},
+    {16, 0, 16, 16},
+    {32, 0, 16, 16},
+    {48, 0, 16, 16},
+    {64, 0, 16, 16},
+    {80, 0, 16, 16}
+};
+
+#define SPRING_TILE_COUNT JO_TILE_COUNT(spring_tileset)
+
 static Bank* objects_bank;
 static object_t* first_object = JO_NULL;
 
@@ -109,6 +128,20 @@ void load_objects_sprites()
     sprites_tile_ind[OBJ_SMOKE][3] = smoke4_sprite_id;
 	smoke5_sprite_id = smoke1_sprite_id + 4;
     sprites_tile_ind[OBJ_SMOKE][4] = smoke5_sprite_id;
+
+    // load Spring Sprites
+    spring1_sprite_id = jo_sprite_add_tga_tileset(JO_ROOT_DIR, "SPRING.TGA", JO_COLOR_RGB(255, 0, 255), spring_tileset, SPRING_TILE_COUNT);
+    sprites_tile_ind[OBJ_SPRING][0] = spring1_sprite_id;
+	spring2_sprite_id = spring1_sprite_id + 1;
+    sprites_tile_ind[OBJ_SPRING][1] = spring2_sprite_id;
+	spring3_sprite_id = spring1_sprite_id + 2;
+    sprites_tile_ind[OBJ_SPRING][2] = spring3_sprite_id;
+	spring4_sprite_id = spring1_sprite_id + 3;
+    sprites_tile_ind[OBJ_SPRING][3] = spring4_sprite_id;
+	spring5_sprite_id = spring1_sprite_id + 4;
+    sprites_tile_ind[OBJ_SPRING][4] = spring5_sprite_id;
+	spring6_sprite_id = spring1_sprite_id + 5;
+    sprites_tile_ind[OBJ_SPRING][5] = spring6_sprite_id;
     
     // load objects palette
     // memcpy(&palette[16], sprite_pallette.data, 16 * 2);
@@ -178,7 +211,8 @@ void load_objects_sprites()
     // }
 }
 
-// static bool update_splash(void* this, const bool _unused) {
+static bool update_splash(void* this, const bool _unused) 
+{
 //     object_t* current_object = (object_t*) this;
 
 //     current_object->ticks--;
@@ -204,8 +238,8 @@ void load_objects_sprites()
 //     vdpSprite->attribut = TILE_ATTR_FULL(PAL1, FALSE, FALSE, FALSE, sprites_tile_ind[OBJ_SPLASH][image_ind]);
 //     vdpSprite++;
 
-//     return FALSE;
-// }
+    return false;
+}
 
 static bool update_smoke(void* this, const bool _unused) 
 {
@@ -235,7 +269,7 @@ static bool update_smoke(void* this, const bool _unused)
     short x = ((current_object->x >> 16) * JO_TV_WIDTH / JNB_WIDTH) - objects_frame_hs[OBJ_SMOKE][image_ind].x;
     short y = ((current_object->y >> 16) * JO_TV_HEIGHT / JNB_HEIGHT) - objects_frame_hs[OBJ_SMOKE][image_ind].y;
 
-    jo_sprite_draw3D2(sprites_tile_ind[OBJ_SMOKE][image_ind], x, y, SMOKE_ZINDEX);
+    jo_sprite_draw3D2(sprites_tile_ind[OBJ_SMOKE][image_ind], x, y, OBJECT_ZINDEX);
 
     // vdpSprite->y = py[current_object->y >> 16] - objects_frame_hs[OBJ_SMOKE][image_ind].y;
     // vdpSprite->x = px[current_object->x >> 16] - objects_frame_hs[OBJ_SMOKE][image_ind].x;
@@ -247,7 +281,8 @@ static bool update_smoke(void* this, const bool _unused)
     return false;
 }
 
-// static bool update_butfly(void* this, const bool _unused) {
+static bool update_butfly(void* this, const bool _unused) 
+{
 //     object_t* current_object = (object_t*) this;
 
 //     current_object->x_acc += (random() % 128) - 64;
@@ -353,10 +388,11 @@ static bool update_smoke(void* this, const bool _unused)
 //     vdpSprite->attribut = TILE_ATTR_FULL(PAL1, FALSE, FALSE, FALSE, sprites_tile_ind[current_object->type][image_ind]);
 //     vdpSprite++;
 
-//     return FALSE;
-// }
+    return false;
+}
 
-// static bool update_fur(void* this, const bool partial_update) {
+static bool update_fur(void* this, const bool partial_update) 
+{
 //     object_t* current_object = (object_t*) this;
 
 //     if (partial_update) {
@@ -467,10 +503,11 @@ static bool update_smoke(void* this, const bool _unused)
 //     vdpSprite->attribut = TILE_ATTR_FULL(PAL1, FALSE, FALSE, FALSE, sprites_tile_ind[OBJ_FUR][image_ind]);
 //     vdpSprite++;
 
-//     return FALSE;
-// }
+    return false;
+}
 
-// static bool update_flesh(void* this, const bool partial_update) {
+static bool update_flesh(void* this, const bool partial_update) 
+{
 //     object_t* current_object = (object_t*) this;
 
 //     if (partial_update == TRUE) {
@@ -591,10 +628,11 @@ static bool update_smoke(void* this, const bool _unused)
 //     vdpSprite->attribut = TILE_ATTR_FULL(PAL1, FALSE, FALSE, FALSE, sprites_tile_ind[OBJ_FLESH][image_ind]);
 //     vdpSprite++;
 
-//     return FALSE;
-// }
+    return false;
+}
 
-// static bool update_flesh_trace(void* this, const bool _unused) {
+static bool update_flesh_trace(void* this, const bool _unused) 
+{
 //     object_t* current_object = (object_t*) this;
 
 //     current_object->ticks--;
@@ -617,14 +655,14 @@ static bool update_smoke(void* this, const bool _unused)
 //     vdpSprite->attribut = TILE_ATTR_FULL(PAL1, FALSE, FALSE, FALSE, sprites_tile_ind[OBJ_FLESH_TRACE][image_ind]);
 //     vdpSprite++;
 
-//     return FALSE;
-// }
+    return false;
+}
 
 static bool (*update_fns[8])(void*, const bool) = {
     // NULL, &update_splash, &update_smoke, &update_butfly, &update_butfly,
     // &update_fur, &update_flesh, &update_flesh_trace
-    JO_NULL, JO_NULL, &update_smoke, JO_NULL, JO_NULL,
-    JO_NULL, JO_NULL, JO_NULL
+    JO_NULL, &update_splash, &update_smoke, &update_butfly, &update_butfly,
+    &update_fur, &update_flesh, &update_flesh_trace
 };
 
 void add_object(int type, int x, int y, int x_add, int y_add, int anim, int frame)
@@ -663,27 +701,32 @@ void add_spring(int x, int y, int x_add, int y_add, int frame)
 
 void update_objects(void)
 {
-    // object_t* current_spring = &springs[0];
-    // unsigned short current_spring_ind = springs_count;
+    object_t* current_spring = &springs[0];
+    unsigned short current_spring_ind = springs_count;
 
     random_spawner_ind = get_zero_based_random(RANDOM_SPAWNER_SIZE);
     random_spawner_offset = (get_zero_based_random(4)) + 1; 
 
-    // while (current_spring_ind--)
-    // {
-    //     current_spring->ticks--;
-    //     if (current_spring->ticks <= 0) {
-    //         current_spring->frame++;
-    //         if (current_spring->frame >= object_anims[OBJ_ANIM_SPRING].num_frames) {
-    //             current_spring->frame--;
-    //             current_spring->ticks = object_anims[OBJ_ANIM_SPRING].frame[current_spring->frame].ticks;
-    //         } else {
-    //             current_spring->ticks = object_anims[OBJ_ANIM_SPRING].frame[current_spring->frame].ticks;
-    //             current_spring->image = object_anims[OBJ_ANIM_SPRING].frame[current_spring->frame].image;
-    //         }
-    //     }
+    while (current_spring_ind--)
+    {
+        current_spring->ticks--;
+        if (current_spring->ticks <= 0) {
+            current_spring->frame++;
+            if (current_spring->frame >= object_anims[OBJ_ANIM_SPRING].num_frames) {
+                current_spring->frame--;
+                current_spring->ticks = object_anims[OBJ_ANIM_SPRING].frame[current_spring->frame].ticks;
+            } else {
+                current_spring->ticks = object_anims[OBJ_ANIM_SPRING].frame[current_spring->frame].ticks;
+                current_spring->image = object_anims[OBJ_ANIM_SPRING].frame[current_spring->frame].image;
+            }
+        }
 
-    //     unsigned short image_ind = current_spring->image;
+        unsigned short image_ind = current_spring->image;
+        short x = ((current_spring->x >> 16) * JO_TV_WIDTH / JNB_WIDTH) - objects_frame_hs[OBJ_SPRING][image_ind].x;
+        short y = ((current_spring->y >> 16) * JO_TV_HEIGHT / JNB_HEIGHT) - objects_frame_hs[OBJ_SPRING][image_ind].y;
+
+        jo_sprite_draw3D2(sprites_tile_ind[OBJ_SPRING][image_ind], x, y, OBJECT_ZINDEX);
+
     //     // vdpSprite->y = py[current_spring->y >> 16] - objects_frame_hs[OBJ_SPRING][image_ind].y;
     //     // vdpSprite->x = px[current_spring->x >> 16] - objects_frame_hs[OBJ_SPRING][image_ind].x;
     //     // vdpSprite->size = SPRITE_SIZE(2, 2);
@@ -691,13 +734,13 @@ void update_objects(void)
     //     // vdpSprite->attribut = TILE_ATTR_FULL(PAL1, FALSE, FALSE, FALSE, sprites_tile_ind[OBJ_SPRING][image_ind]);
     //     // vdpSprite++;
 
-    //     current_spring++;
-    // }
+        current_spring++;
+    }
 
     object_t *current, *next, *new_first;
     bool stop;
     short i;
-
+    
     for(i = FULL_UPDATE_BUDGET, stop = false, new_first = current = first_object, next = current ? (object_t *)BANK_getNext(objects_bank, current) : (object_t *)BANK_getFirst(objects_bank);
         !stop;
         current = next, next = current ? (object_t *)BANK_getNext(objects_bank, current) : (object_t *)BANK_getFirst(objects_bank))
