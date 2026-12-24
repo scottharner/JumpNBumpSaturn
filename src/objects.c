@@ -44,6 +44,31 @@ static jo_tile  spring_tileset[] =
 
 #define SPRING_TILE_COUNT JO_TILE_COUNT(spring_tileset)
 
+static int splash1_sprite_id;
+static int splash2_sprite_id;
+static int splash3_sprite_id;
+static int splash4_sprite_id;
+static int splash5_sprite_id;
+static int splash6_sprite_id;
+static int splash7_sprite_id;
+static int splash8_sprite_id;
+static int splash9_sprite_id;
+
+static jo_tile  splash_tileset[] = 
+{
+    {0, 0, 24, 16},
+    {24, 0, 24, 16},
+    {48, 0, 24, 16},
+    {48, 0, 24, 16},
+    {72, 0, 24, 16},
+    {96, 0, 24, 16},
+    {120, 0, 24, 16},
+    {144, 0, 24, 16},
+    {168, 0, 24, 16}
+};
+
+#define SPLASH_TILE_COUNT JO_TILE_COUNT(splash_tileset)
+
 static Bank* objects_bank;
 static object_t* first_object = JO_NULL;
 
@@ -143,6 +168,26 @@ void load_objects_sprites()
 	spring6_sprite_id = spring1_sprite_id + 5;
     sprites_tile_ind[OBJ_SPRING][5] = spring6_sprite_id;
     
+    // load Splash Sprites
+    splash1_sprite_id = jo_sprite_add_tga_tileset(JO_ROOT_DIR, "SPLASH.TGA", JO_COLOR_RGB(255, 0, 255), splash_tileset, SPLASH_TILE_COUNT);
+    sprites_tile_ind[OBJ_SPLASH][0] = splash1_sprite_id;
+	splash2_sprite_id = splash1_sprite_id + 1;
+    sprites_tile_ind[OBJ_SPLASH][1] = splash2_sprite_id;
+	splash3_sprite_id = splash1_sprite_id + 2;
+    sprites_tile_ind[OBJ_SPLASH][2] = splash3_sprite_id;
+	splash4_sprite_id = splash1_sprite_id + 3;
+    sprites_tile_ind[OBJ_SPLASH][3] = splash4_sprite_id;
+	splash5_sprite_id = splash1_sprite_id + 4;
+    sprites_tile_ind[OBJ_SPLASH][4] = splash5_sprite_id;
+	splash6_sprite_id = splash1_sprite_id + 5;
+    sprites_tile_ind[OBJ_SPLASH][5] = splash6_sprite_id;
+	splash7_sprite_id = splash1_sprite_id + 6;
+    sprites_tile_ind[OBJ_SPLASH][6] = splash6_sprite_id;
+	splash8_sprite_id = splash1_sprite_id + 7;
+    sprites_tile_ind[OBJ_SPLASH][7] = splash6_sprite_id;
+	splash9_sprite_id = splash1_sprite_id + 8;
+    sprites_tile_ind[OBJ_SPLASH][8] = splash6_sprite_id;
+    
     // load objects palette
     // memcpy(&palette[16], sprite_pallette.data, 16 * 2);
 
@@ -213,24 +258,25 @@ void load_objects_sprites()
 
 static bool update_splash(void* this, const bool _unused) 
 {
-//     object_t* current_object = (object_t*) this;
+    object_t* current_object = (object_t*) this;
 
-//     current_object->ticks--;
-//     if (current_object->ticks <= 0) {
-//         current_object->frame++;
-//         if (current_object->frame >= object_anims[OBJ_ANIM_SPLASH].num_frames) {
-//             BANK_free(objects_bank, (void*)current_object);
-//             return TRUE;
-//         } else {
-//             current_object->ticks = object_anims[OBJ_ANIM_SPLASH].frame[current_object->frame].ticks;
-//             current_object->image = object_anims[OBJ_ANIM_SPLASH].frame[current_object->frame].image;
-//         }
-//     }
+    current_object->ticks--;
+    if (current_object->ticks <= 0) {
+        current_object->frame++;
+        if (current_object->frame >= object_anims[OBJ_ANIM_SPLASH].num_frames) {
+            BANK_free(objects_bank, (void*)current_object);
+            return true;
+        } else {
+            current_object->ticks = object_anims[OBJ_ANIM_SPLASH].frame[current_object->frame].ticks;
+            current_object->image = object_anims[OBJ_ANIM_SPLASH].frame[current_object->frame].image;
+        }
+    }
 
-//     u16 image_ind = current_object->image;
-//     s16 x = divu(mulu((current_object->x >> 16), 320), JNB_WIDTH) - objects_frame_hs[OBJ_SPLASH][image_ind].x;
-//     s16 y = (mulu((current_object->y >> 16), 224) / JNB_HEIGHT) - objects_frame_hs[OBJ_SPLASH][image_ind].y;
+    unsigned short image_ind = current_object->image;
+    short x = (((current_object->x >> 16) * JO_TV_WIDTH) / JNB_WIDTH) - objects_frame_hs[OBJ_SPLASH][image_ind].x;
+    short y = (((current_object->y >> 16) * JO_TV_HEIGHT) / JNB_HEIGHT) - objects_frame_hs[OBJ_SPLASH][image_ind].y;
 
+    jo_sprite_draw3D2(sprites_tile_ind[OBJ_SPLASH][image_ind], x, y, OBJECT_ZINDEX);
 //     vdpSprite->y = y + 0x80;
 //     vdpSprite->x = x + 0x80;
 //     vdpSprite->size = SPRITE_SIZE(3, 2);
