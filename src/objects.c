@@ -69,6 +69,21 @@ static jo_tile  splash_tileset[] =
 
 #define SPLASH_TILE_COUNT JO_TILE_COUNT(splash_tileset)
 
+static int flesh1_sprite_id;
+static int flesh2_sprite_id;
+static int flesh3_sprite_id;
+static int flesh4_sprite_id;
+
+static jo_tile  flesh_tileset[] = 
+{
+    {0, 0, 8, 8},
+    {8, 0, 8, 8},
+    {16, 0, 8, 8},
+    {24, 0, 8, 8}
+};
+
+#define FLESH_TILE_COUNT JO_TILE_COUNT(flesh_tileset)
+
 static Bank* objects_bank;
 static object_t* first_object = JO_NULL;
 
@@ -188,6 +203,20 @@ void load_objects_sprites()
 	splash9_sprite_id = splash1_sprite_id + 8;
     sprites_tile_ind[OBJ_SPLASH][8] = splash6_sprite_id;
     
+    // load Flesh Sprites
+    flesh1_sprite_id = jo_sprite_add_tga_tileset(JO_ROOT_DIR, "FLESH.TGA", JO_COLOR_RGB(255, 0, 255), flesh_tileset, FLESH_TILE_COUNT);
+    sprites_tile_ind[OBJ_FLESH][0] = flesh1_sprite_id;
+    sprites_tile_ind[OBJ_FLESH_TRACE][0] = flesh1_sprite_id;
+	flesh2_sprite_id = flesh1_sprite_id + 1;
+    sprites_tile_ind[OBJ_FLESH][1] = flesh2_sprite_id;
+    sprites_tile_ind[OBJ_FLESH_TRACE][1] = flesh2_sprite_id;
+	flesh3_sprite_id = flesh1_sprite_id + 2;
+    sprites_tile_ind[OBJ_FLESH][2] = flesh3_sprite_id;
+    sprites_tile_ind[OBJ_FLESH_TRACE][2] = flesh3_sprite_id;
+	flesh4_sprite_id = flesh1_sprite_id + 3;
+    sprites_tile_ind[OBJ_FLESH][3] = flesh4_sprite_id;
+    sprites_tile_ind[OBJ_FLESH_TRACE][3] = flesh4_sprite_id;
+	
     // load objects palette
     // memcpy(&palette[16], sprite_pallette.data, 16 * 2);
 
@@ -679,21 +708,28 @@ static bool update_flesh(void* this, const bool partial_update)
 
 static bool update_flesh_trace(void* this, const bool _unused) 
 {
-//     object_t* current_object = (object_t*) this;
+    object_t* current_object = (object_t*) this;
 
-//     current_object->ticks--;
-//     if (current_object->ticks <= 0) {
-//         current_object->frame++;
-//         if (current_object->frame >= object_anims[OBJ_ANIM_FLESH_TRACE].num_frames) {
-//             BANK_free(objects_bank, (void*)current_object);
-//             return TRUE;
-//         } else {
-//             current_object->ticks = object_anims[OBJ_ANIM_FLESH_TRACE].frame[current_object->frame].ticks;
-//             current_object->image = object_anims[OBJ_ANIM_FLESH_TRACE].frame[current_object->frame].image;
-//         }
-//     }
+    current_object->ticks--;
+    if (current_object->ticks <= 0) 
+    {
+        current_object->frame++;
+        if (current_object->frame >= object_anims[OBJ_ANIM_FLESH_TRACE].num_frames) 
+        {
+            BANK_free(objects_bank, (void*)current_object);
+            return true;
+        } else {
+            current_object->ticks = object_anims[OBJ_ANIM_FLESH_TRACE].frame[current_object->frame].ticks;
+            current_object->image = object_anims[OBJ_ANIM_FLESH_TRACE].frame[current_object->frame].image;
+        }
+    }
 
-//     u16 image_ind = current_object->image;
+    unsigned short image_ind = current_object->image;
+    short x = ((current_object->x >> 16) * JO_TV_WIDTH / JNB_WIDTH) - objects_frame_hs[OBJ_FLESH_TRACE][image_ind].x;
+    short y = ((current_object->y >> 16) * JO_TV_HEIGHT / JNB_HEIGHT) - objects_frame_hs[OBJ_FLESH_TRACE][image_ind].y;
+
+    jo_sprite_draw3D2(sprites_tile_ind[OBJ_FLESH_TRACE][image_ind], x, y, OBJECT_ZINDEX);
+    
 //     vdpSprite->y = py[current_object->y >> 16];
 //     vdpSprite->x = px[current_object->x >> 16];
 //     vdpSprite->size = SPRITE_SIZE(1, 1);
