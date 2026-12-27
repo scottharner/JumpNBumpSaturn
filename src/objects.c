@@ -84,6 +84,77 @@ static jo_tile  flesh_tileset[] =
 
 #define FLESH_TILE_COUNT JO_TILE_COUNT(flesh_tileset)
 
+static int fur1_sprite_id;
+static int fur2_sprite_id;
+static int fur3_sprite_id;
+static int fur4_sprite_id;
+static int fur5_sprite_id;
+static int fur6_sprite_id;
+static int fur7_sprite_id;
+static int fur8_sprite_id;
+static int fur9_sprite_id;
+static int fur10_sprite_id;
+static int fur11_sprite_id;
+static int fur12_sprite_id;
+static int fur13_sprite_id;
+static int fur14_sprite_id;
+static int fur15_sprite_id;
+static int fur16_sprite_id;
+static int fur17_sprite_id;
+static int fur18_sprite_id;
+static int fur19_sprite_id;
+static int fur20_sprite_id;
+static int fur21_sprite_id;
+static int fur22_sprite_id;
+static int fur23_sprite_id;
+static int fur24_sprite_id;
+static int fur25_sprite_id;
+static int fur26_sprite_id;
+static int fur27_sprite_id;
+static int fur28_sprite_id;
+static int fur29_sprite_id;
+static int fur30_sprite_id;
+static int fur31_sprite_id;
+static int fur32_sprite_id;
+
+static jo_tile  fur_tileset[] = 
+{
+    {0, 0, 8, 8},
+    {8, 0, 8, 8},
+    {16, 0, 8, 8},
+    {24, 0, 8, 8},
+    {32, 0, 8, 8},
+    {40, 0, 8, 8},
+    {48, 0, 8, 8},
+    {56, 0, 8, 8},
+    {64, 0, 8, 8},
+    {72, 0, 8, 8},
+    {80, 0, 8, 8},
+    {88, 0, 8, 8},
+    {96, 0, 8, 8},
+    {104, 0, 8, 8},
+    {112, 0, 8, 8},
+    {120, 0, 8, 8},
+    {128, 0, 8, 8},
+    {136, 0, 8, 8},
+    {144, 0, 8, 8},
+    {152, 0, 8, 8},
+    {160, 0, 8, 8},
+    {168, 0, 8, 8},
+    {176, 0, 8, 8},
+    {184, 0, 8, 8},
+    {192, 0, 8, 8},
+    {200, 0, 8, 8},
+    {208, 0, 8, 8},
+    {216, 0, 8, 8},
+    {224, 0, 8, 8},
+    {232, 0, 8, 8},
+    {240, 0, 8, 8},
+    {248, 0, 8, 8}
+};
+
+#define FUR_TILE_COUNT JO_TILE_COUNT(fur_tileset)
+
 static Bank* objects_bank;
 static object_t* first_object = JO_NULL;
 
@@ -197,11 +268,11 @@ void load_objects_sprites()
 	splash6_sprite_id = splash1_sprite_id + 5;
     sprites_tile_ind[OBJ_SPLASH][5] = splash6_sprite_id;
 	splash7_sprite_id = splash1_sprite_id + 6;
-    sprites_tile_ind[OBJ_SPLASH][6] = splash6_sprite_id;
+    sprites_tile_ind[OBJ_SPLASH][6] = splash7_sprite_id;
 	splash8_sprite_id = splash1_sprite_id + 7;
-    sprites_tile_ind[OBJ_SPLASH][7] = splash6_sprite_id;
+    sprites_tile_ind[OBJ_SPLASH][7] = splash8_sprite_id;
 	splash9_sprite_id = splash1_sprite_id + 8;
-    sprites_tile_ind[OBJ_SPLASH][8] = splash6_sprite_id;
+    sprites_tile_ind[OBJ_SPLASH][8] = splash9_sprite_id;
     
     // load Flesh Sprites
     flesh1_sprite_id = jo_sprite_add_tga_tileset(JO_ROOT_DIR, "FLESH.TGA", JO_COLOR_RGB(255, 0, 255), flesh_tileset, FLESH_TILE_COUNT);
@@ -217,6 +288,72 @@ void load_objects_sprites()
     sprites_tile_ind[OBJ_FLESH][3] = flesh4_sprite_id;
     sprites_tile_ind[OBJ_FLESH_TRACE][3] = flesh4_sprite_id;
 	
+    // load Fur Sprites
+    fur1_sprite_id = jo_sprite_add_tga_tileset(JO_ROOT_DIR, "FUR.TGA", JO_COLOR_RGB(255, 0, 255), fur_tileset, FUR_TILE_COUNT);
+    sprites_tile_ind[OBJ_FUR][0] = fur1_sprite_id;
+	fur2_sprite_id = fur1_sprite_id + 1;
+    sprites_tile_ind[OBJ_FUR][1] = fur2_sprite_id;
+	fur3_sprite_id = fur1_sprite_id + 2;
+    sprites_tile_ind[OBJ_FUR][2] = fur3_sprite_id;
+	fur4_sprite_id = fur1_sprite_id + 3;
+    sprites_tile_ind[OBJ_FUR][3] = fur4_sprite_id;
+	fur5_sprite_id = fur1_sprite_id + 4;
+    sprites_tile_ind[OBJ_FUR][4] = fur5_sprite_id;
+	fur6_sprite_id = fur1_sprite_id + 5;
+    sprites_tile_ind[OBJ_FUR][5] = fur6_sprite_id;
+	fur7_sprite_id = fur1_sprite_id + 6;
+    sprites_tile_ind[OBJ_FUR][6] = fur7_sprite_id;
+	fur8_sprite_id = fur1_sprite_id + 7;
+    sprites_tile_ind[OBJ_FUR][7] = fur8_sprite_id;
+	fur9_sprite_id = fur1_sprite_id + 8;
+    sprites_tile_ind[OBJ_FUR][8] = fur9_sprite_id;
+	fur10_sprite_id = fur1_sprite_id + 9;
+    sprites_tile_ind[OBJ_FUR][9] = fur10_sprite_id;
+	fur11_sprite_id = fur1_sprite_id + 10;
+    sprites_tile_ind[OBJ_FUR][10] = fur11_sprite_id;
+	fur12_sprite_id = fur1_sprite_id + 11;
+    sprites_tile_ind[OBJ_FUR][11] = fur12_sprite_id;
+	fur13_sprite_id = fur1_sprite_id + 12;
+    sprites_tile_ind[OBJ_FUR][12] = fur13_sprite_id;
+	fur14_sprite_id = fur1_sprite_id + 13;
+    sprites_tile_ind[OBJ_FUR][13] = fur14_sprite_id;
+	fur15_sprite_id = fur1_sprite_id + 14;
+    sprites_tile_ind[OBJ_FUR][14] = fur15_sprite_id;
+	fur16_sprite_id = fur1_sprite_id + 15;
+    sprites_tile_ind[OBJ_FUR][15] = fur16_sprite_id;
+	fur17_sprite_id = fur1_sprite_id + 16;
+    sprites_tile_ind[OBJ_FUR][16] = fur17_sprite_id;
+	fur18_sprite_id = fur1_sprite_id + 17;
+    sprites_tile_ind[OBJ_FUR][17] = fur18_sprite_id;
+	fur19_sprite_id = fur1_sprite_id + 18;
+    sprites_tile_ind[OBJ_FUR][18] = fur19_sprite_id;
+	fur20_sprite_id = fur1_sprite_id + 19;
+    sprites_tile_ind[OBJ_FUR][19] = fur20_sprite_id;
+	fur21_sprite_id = fur1_sprite_id + 20;
+    sprites_tile_ind[OBJ_FUR][20] = fur21_sprite_id;
+	fur22_sprite_id = fur1_sprite_id + 21;
+    sprites_tile_ind[OBJ_FUR][21] = fur22_sprite_id;
+	fur23_sprite_id = fur1_sprite_id + 22;
+    sprites_tile_ind[OBJ_FUR][22] = fur23_sprite_id;
+	fur24_sprite_id = fur1_sprite_id + 23;
+    sprites_tile_ind[OBJ_FUR][23] = fur24_sprite_id;
+	fur25_sprite_id = fur1_sprite_id + 24;
+    sprites_tile_ind[OBJ_FUR][24] = fur25_sprite_id;
+	fur26_sprite_id = fur1_sprite_id + 25;
+    sprites_tile_ind[OBJ_FUR][25] = fur26_sprite_id;
+	fur27_sprite_id = fur1_sprite_id + 26;
+    sprites_tile_ind[OBJ_FUR][26] = fur27_sprite_id;
+	fur28_sprite_id = fur1_sprite_id + 27;
+    sprites_tile_ind[OBJ_FUR][27] = fur28_sprite_id;
+	fur29_sprite_id = fur1_sprite_id + 28;
+    sprites_tile_ind[OBJ_FUR][28] = fur29_sprite_id;
+	fur30_sprite_id = fur1_sprite_id + 29;
+    sprites_tile_ind[OBJ_FUR][29] = fur30_sprite_id;
+	fur31_sprite_id = fur1_sprite_id + 30;
+    sprites_tile_ind[OBJ_FUR][30] = fur31_sprite_id;
+	fur32_sprite_id = fur1_sprite_id + 31;
+    sprites_tile_ind[OBJ_FUR][31] = fur32_sprite_id;
+    
     // load objects palette
     // memcpy(&palette[16], sprite_pallette.data, 16 * 2);
 
@@ -468,109 +605,141 @@ static bool update_butfly(void* this, const bool _unused)
 
 static bool update_fur(void* this, const bool partial_update) 
 {
-//     object_t* current_object = (object_t*) this;
+    object_t* current_object = (object_t*) this;
 
-//     if (partial_update) {
-//         current_object->x += current_object->x_add;
-//         current_object->y += current_object->y_add;
+    if (partial_update) 
+    {
+        current_object->x += current_object->x_add;
+        current_object->y += current_object->y_add;
 
-//         u16 image_ind = current_object->frame + ((current_object->x >> 16) % 8);
-//         vdpSprite->y = py[current_object->y >> 16];
-//         vdpSprite->x = px[current_object->x >> 16];
-//         vdpSprite->size = SPRITE_SIZE(1, 1);
-//         vdpSprite->link = vdpSpriteInd++;
-//         vdpSprite->attribut = TILE_ATTR_FULL(PAL1, FALSE, FALSE, FALSE, sprites_tile_ind[OBJ_FUR][image_ind]);
-//         vdpSprite++;
+        unsigned short image_ind = current_object->frame + ((current_object->x >> 16) % 8);
+        short x = ((current_object->x >> 16) * JO_TV_WIDTH / JNB_WIDTH);
+        short y = ((current_object->y >> 16) * JO_TV_HEIGHT / JNB_HEIGHT);
 
-//         return FALSE;
-//     }
+        jo_sprite_draw3D2(sprites_tile_ind[OBJ_FUR][image_ind], x, y, OBJECT_ZINDEX);
+        // vdpSprite->y = py[current_object->y >> 16];
+        // vdpSprite->x = px[current_object->x >> 16];
+        // vdpSprite->size = SPRITE_SIZE(1, 1);
+        // vdpSprite->link = vdpSpriteInd++;
+        // vdpSprite->attribut = TILE_ATTR_FULL(PAL1, FALSE, FALSE, FALSE, sprites_tile_ind[OBJ_FUR][image_ind]);
+        // vdpSprite++;
 
-//     u16 tile = ban_map[current_object->y >> 20][current_object->x >> 20];
-//     if (tile == BAN_VOID) {
-//         current_object->y_add += 3072;
-//         if (current_object->y_add > 196608L)
-//             current_object->y_add = 196608L;
-//     } else if (tile == BAN_WATER) {
-//         if (current_object->x_add < 0) {
-//             if (current_object->x_add < -65536L)
-//                 current_object->x_add = -65536L;
-//             current_object->x_add += 1024;
-//             if (current_object->x_add > 0)
-//                 current_object->x_add = 0;
-//         } else {
-//             if (current_object->x_add > 65536L)
-//                 current_object->x_add = 65536L;
-//             current_object->x_add -= 1024;
-//             if (current_object->x_add < 0)
-//                 current_object->x_add = 0;
-//         }
-//         current_object->y_add += 1024;
-//         if (current_object->y_add < -65536L)
-//             current_object->y_add = -65536L;
-//         if (current_object->y_add > 65536L)
-//             current_object->y_add = 65536L;
-//     }
-//     current_object->x += current_object->x_add;
+        return false;
+    }
 
-//     if ((current_object->y >> 16) > 0) {
-//         tile = ban_map[current_object->y >> 20][current_object->x >> 20];
-//         if (tile == BAN_SOLID || tile == BAN_ICE) {
-//             if (current_object->x_add < 0) {
-//                 current_object->x = (((current_object->x >> 16) + 16) & 0xfff0) << 16;
-//                 current_object->x_add = -current_object->x_add >> 2;
-//             } else {
-//                 current_object->x = ((((current_object->x >> 16) - 16) & 0xfff0) + 15) << 16;
-//                 current_object->x_add = -current_object->x_add >> 2;
-//             }
-//         }
-//     }
-//     current_object->y += current_object->y_add;
+    unsigned short tile = get_map_tile(current_object->x >> 16, current_object->y >> 16);
+    if (tile == BAN_VOID) 
+    {
+        current_object->y_add += 3072;
+        if (current_object->y_add > 196608L)
+            current_object->y_add = 196608L;
+    } 
+    else if (tile == BAN_WATER) 
+    {
+        if (current_object->x_add < 0) 
+        {
+            if (current_object->x_add < -65536L)
+                current_object->x_add = -65536L;
+            current_object->x_add += 1024;
+            if (current_object->x_add > 0)
+                current_object->x_add = 0;
+        } 
+        else 
+        {
+            if (current_object->x_add > 65536L)
+                current_object->x_add = 65536L;
+            current_object->x_add -= 1024;
+            if (current_object->x_add < 0)
+                current_object->x_add = 0;
+        }
+        current_object->y_add += 1024;
+        if (current_object->y_add < -65536L)
+            current_object->y_add = -65536L;
+        if (current_object->y_add > 65536L)
+            current_object->y_add = 65536L;
+    }
+    current_object->x += current_object->x_add;
 
-//     if ((current_object->x >> 16) < -5 || (current_object->x >> 16) > 405 || (current_object->y >> 16) > 260) {
-//         BANK_free(objects_bank, (void*)current_object);
-//         return TRUE;
-//     }
+    if ((current_object->y >> 16) > 0) 
+    {
+        tile = get_map_tile(current_object->x >> 16, current_object->y >> 16);
+        if (tile == BAN_SOLID || tile == BAN_ICE) 
+        {
+            if (current_object->x_add < 0) 
+            {
+                current_object->x = (((current_object->x >> 16) + 16) & 0xfff0) << 16;
+                current_object->x_add = -current_object->x_add >> 2;
+            } 
+            else 
+            {
+                current_object->x = ((((current_object->x >> 16) - 16) & 0xfff0) + 15) << 16;
+                current_object->x_add = -current_object->x_add >> 2;
+            }
+        }
+    }
+    current_object->y += current_object->y_add;
 
-//     if (spawner[random_spawner_ind])
-//         add_object(OBJ_FLESH_TRACE, current_object->x >> 16, current_object->y >> 16, 0, 0, OBJ_ANIM_FLESH_TRACE, 0);
-//     random_spawner_ind = (random_spawner_ind + random_spawner_offset) % RANDOM_SPAWNER_SIZE;
+    if ((current_object->x >> 16) < -5 || (current_object->x >> 16) > 405 || (current_object->y >> 16) > 260) 
+    {
+        BANK_free(objects_bank, (void*)current_object);
+        return true;
+    }
+
+    if (spawner[random_spawner_ind])
+        add_object(OBJ_FLESH_TRACE, current_object->x >> 16, current_object->y >> 16, 0, 0, OBJ_ANIM_FLESH_TRACE, 0);
+    random_spawner_ind = (random_spawner_ind + random_spawner_offset) % RANDOM_SPAWNER_SIZE;
     
-//     if ((current_object->y >> 16) > 0) {
-//         tile = ban_map[current_object->y >> 20][current_object->x >> 20];
-//         if (tile != BAN_VOID) {
-//             if (current_object->y_add < 0) {
-//                 if (tile != BAN_WATER) {
-//                     current_object->y = (((current_object->y >> 16) + 16) & 0xfff0) << 16;
-//                     current_object->x_add >>= 2;
-//                     current_object->y_add = -current_object->y_add >> 2;
-//                 }
-//             } else {
-//                 if (tile == BAN_SOLID) {
-//                     if (current_object->y_add > 131072L) {
-//                         current_object->y = ((((current_object->y >> 16) - 16) & 0xfff0) + 15) << 16;
-//                         current_object->x_add >>= 2;
-//                         current_object->y_add = -current_object->y_add >> 2;
-//                     } else {
-//                         BANK_free(objects_bank, (void*)current_object);
-//                         return TRUE;
-//                     }
-//                 } else if (tile == BAN_ICE) {
-//                     current_object->y = ((((current_object->y >> 16) - 16) & 0xfff0) + 15) << 16;
-//                     if (current_object->y_add > 131072L)
-//                         current_object->y_add = -current_object->y_add >> 2;
-//                     else
-//                         current_object->y_add = 0;
-//                 }
-//             }
-//         }
-//     }
+    if ((current_object->y >> 16) > 0) 
+    {
+        tile = get_map_tile(current_object->x >> 16, current_object->y >> 16);
+        if (tile != BAN_VOID) {
+            if (current_object->y_add < 0) 
+            {
+                if (tile != BAN_WATER) 
+                {
+                    current_object->y = (((current_object->y >> 16) + 16) & 0xfff0) << 16;
+                    current_object->x_add >>= 2;
+                    current_object->y_add = -current_object->y_add >> 2;
+                }
+            } 
+            else 
+            {
+                if (tile == BAN_SOLID) 
+                {
+                    if (current_object->y_add > 131072L) 
+                    {
+                        current_object->y = ((((current_object->y >> 16) - 16) & 0xfff0) + 15) << 16;
+                        current_object->x_add >>= 2;
+                        current_object->y_add = -current_object->y_add >> 2;
+                    } 
+                    else 
+                    {
+                        BANK_free(objects_bank, (void*)current_object);
+                        return true;
+                    }
+                } 
+                else if (tile == BAN_ICE) 
+                {
+                    current_object->y = ((((current_object->y >> 16) - 16) & 0xfff0) + 15) << 16;
+                    if (current_object->y_add > 131072L)
+                        current_object->y_add = -current_object->y_add >> 2;
+                    else
+                        current_object->y_add = 0;
+                }
+            }
+        }
+    }
 
-//     if (current_object->x_add < 0 && current_object->x_add > -16384)
-//         current_object->x_add = -16384;
-//     if (current_object->x_add > 0 && current_object->x_add < 16384)
-//         current_object->x_add = 16384;
+    if (current_object->x_add < 0 && current_object->x_add > -16384)
+        current_object->x_add = -16384;
+    if (current_object->x_add > 0 && current_object->x_add < 16384)
+        current_object->x_add = 16384;
 
-//     u16 image_ind = current_object->frame + ((current_object->x >> 16) % 8);
+    unsigned short image_ind = current_object->frame + ((current_object->x >> 16) % 8);
+    short x = ((current_object->x >> 16) * JO_TV_WIDTH / JNB_WIDTH);
+    short y = ((current_object->y >> 16) * JO_TV_HEIGHT / JNB_HEIGHT);
+
+    jo_sprite_draw3D2(sprites_tile_ind[OBJ_FUR][image_ind], x, y, OBJECT_ZINDEX);
 //     vdpSprite->y = py[current_object->y >> 16];
 //     vdpSprite->x = px[current_object->x >> 16];
 //     vdpSprite->size = SPRITE_SIZE(1, 1);
