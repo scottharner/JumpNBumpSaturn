@@ -583,13 +583,18 @@ static bool update_fur(void* this, const bool partial_update)
 
 static bool update_flesh(void* this, const bool partial_update) 
 {
-//     object_t* current_object = (object_t*) this;
+    object_t* current_object = (object_t*) this;
 
-//     if (partial_update == TRUE) {
-//         current_object->x += current_object->x_add;
-//         current_object->y += current_object->y_add;
+    if (partial_update == true) 
+    {
+        current_object->x += current_object->x_add;
+        current_object->y += current_object->y_add;
 
-//         u16 image_ind = current_object->frame;
+        unsigned short image_ind = current_object->frame;
+        short x = ((current_object->x >> 16) * JO_TV_WIDTH / JNB_WIDTH);
+        short y = ((current_object->y >> 16) * JO_TV_HEIGHT / JNB_HEIGHT);
+
+        jo_sprite_draw3D2(sprites_tile_ind[OBJ_FLESH][image_ind], x, y, OBJECT_ZINDEX);
 //         vdpSprite->y = py[current_object->y >> 16];
 //         vdpSprite->x = px[current_object->x >> 16];
 //         vdpSprite->size = SPRITE_SIZE(1, 1);
@@ -597,105 +602,131 @@ static bool update_flesh(void* this, const bool partial_update)
 //         vdpSprite->attribut = TILE_ATTR_FULL(PAL1, FALSE, FALSE, FALSE, sprites_tile_ind[OBJ_FLESH][image_ind]);
 //         vdpSprite++;
 
-//         return FALSE;
-//     }
+        return false;
+    }
 
-//     u16 tile = ban_map[current_object->y >> 20][current_object->x >> 20];
-//     if (tile == BAN_VOID) {
-//         current_object->y_add += 3072;
-//         if (current_object->y_add > 196608L)
-//             current_object->y_add = 196608L;
-//     } else if (tile == BAN_WATER) {
-//         if (current_object->x_add < 0) {
-//             if (current_object->x_add < -65536L)
-//                 current_object->x_add = -65536L;
-//             current_object->x_add += 1024;
-//             if (current_object->x_add > 0)
-//                 current_object->x_add = 0;
-//         } else {
-//             if (current_object->x_add > 65536L)
-//                 current_object->x_add = 65536L;
-//             current_object->x_add -= 1024;
-//             if (current_object->x_add < 0)
-//                 current_object->x_add = 0;
-//         }
-//         current_object->y_add += 1024;
-//         if (current_object->y_add < -65536L)
-//             current_object->y_add = -65536L;
-//         if (current_object->y_add > 65536L)
-//             current_object->y_add = 65536L;
-//     }
-//     current_object->x += current_object->x_add;
+    unsigned short tile = get_map_tile(current_object->x >> 16, current_object->y >> 16);
+    if (tile == BAN_VOID) {
+        current_object->y_add += 3072;
+        if (current_object->y_add > 196608L)
+            current_object->y_add = 196608L;
+    } 
+    else if (tile == BAN_WATER) 
+    {
+        if (current_object->x_add < 0) {
+            if (current_object->x_add < -65536L)
+                current_object->x_add = -65536L;
+            current_object->x_add += 1024;
+            if (current_object->x_add > 0)
+                current_object->x_add = 0;
+        } 
+        else 
+        {
+            if (current_object->x_add > 65536L)
+                current_object->x_add = 65536L;
+            current_object->x_add -= 1024;
+            if (current_object->x_add < 0)
+                current_object->x_add = 0;
+        }
+        current_object->y_add += 1024;
+        if (current_object->y_add < -65536L)
+            current_object->y_add = -65536L;
+        if (current_object->y_add > 65536L)
+            current_object->y_add = 65536L;
+    }
+    current_object->x += current_object->x_add;
 
-//     if ((current_object->y >> 16) > 0) {
-//         tile = ban_map[current_object->y >> 20][current_object->x >> 20];
-//         if (tile == BAN_SOLID || tile == BAN_ICE) {
-//             if (current_object->x_add < 0) {
-//                 current_object->x = (((current_object->x >> 16) + 16) & 0xfff0) << 16;
-//                 current_object->x_add = -current_object->x_add >> 2;
-//             } else {
-//                 current_object->x = ((((current_object->x >> 16) - 16) & 0xfff0) + 15) << 16;
-//                 current_object->x_add = -current_object->x_add >> 2;
-//             }
-//         }
-//     }
-//     current_object->y += current_object->y_add;
-//     if ((current_object->x >> 16) < -5 || (current_object->x >> 16) > 405 || (current_object->y >> 16) > 260) {
-//         BANK_free(objects_bank, (void*)current_object);
-//         return TRUE;
-//     }
+    if ((current_object->y >> 16) > 0) 
+    {
+        tile = get_map_tile(current_object->x >> 16, current_object->y >> 16);
+        if (tile == BAN_SOLID || tile == BAN_ICE) 
+        {
+            if (current_object->x_add < 0) {
+                current_object->x = (((current_object->x >> 16) + 16) & 0xfff0) << 16;
+                current_object->x_add = -current_object->x_add >> 2;
+            } 
+            else 
+            {
+                current_object->x = ((((current_object->x >> 16) - 16) & 0xfff0) + 15) << 16;
+                current_object->x_add = -current_object->x_add >> 2;
+            }
+        }
+    }
+    current_object->y += current_object->y_add;
+    if ((current_object->x >> 16) < -5 || (current_object->x >> 16) > 405 || (current_object->y >> 16) > 260) 
+    {
+        BANK_free(objects_bank, (void*)current_object);
+        return true;
+    }
 
-//     if (spawner[random_spawner_ind]) {
-//         if (current_object->frame == 0)
-//             add_object(OBJ_FLESH_TRACE, current_object->x >> 16, current_object->y >> 16, 0, 0, OBJ_ANIM_FLESH_TRACE, 1);
-//         else if (current_object->frame == 1)
-//             add_object(OBJ_FLESH_TRACE, current_object->x >> 16, current_object->y >> 16, 0, 0, OBJ_ANIM_FLESH_TRACE, 2);
-//         else if (current_object->frame == 2)
-//             add_object(OBJ_FLESH_TRACE, current_object->x >> 16, current_object->y >> 16, 0, 0, OBJ_ANIM_FLESH_TRACE, 3);
-//     }
-//     random_spawner_ind = (random_spawner_ind + random_spawner_offset) % RANDOM_SPAWNER_SIZE;
+    if (spawner[random_spawner_ind]) 
+    {
+        if (current_object->frame == 0)
+            add_object(OBJ_FLESH_TRACE, current_object->x >> 16, current_object->y >> 16, 0, 0, OBJ_ANIM_FLESH_TRACE, 1);
+        else if (current_object->frame == 1)
+            add_object(OBJ_FLESH_TRACE, current_object->x >> 16, current_object->y >> 16, 0, 0, OBJ_ANIM_FLESH_TRACE, 2);
+        else if (current_object->frame == 2)
+            add_object(OBJ_FLESH_TRACE, current_object->x >> 16, current_object->y >> 16, 0, 0, OBJ_ANIM_FLESH_TRACE, 3);
+    }
+    random_spawner_ind = (random_spawner_ind + random_spawner_offset) % RANDOM_SPAWNER_SIZE;
 
-//     if ((current_object->y >> 16) > 0) {
-//         tile = ban_map[current_object->y >> 20][current_object->x >> 20];
-//         if (tile != BAN_VOID) {
-//             if (current_object->y_add < 0) {
-//                 if (tile != BAN_WATER) {
-//                     current_object->y = (((current_object->y >> 16) + 16) & 0xfff0) << 16;
-//                     current_object->x_add >>= 2;
-//                     current_object->y_add = -current_object->y_add >> 2;
-//                 }
-//             } else {
-//                 if (tile == BAN_SOLID) {
-//                     if (current_object->y_add > 131072L) {
-//                         current_object->y = ((((current_object->y >> 16) - 16) & 0xfff0) + 15) << 16;
-//                         current_object->x_add >>= 2;
-//                         current_object->y_add = -current_object->y_add >> 2;
-//                     } else {
-//                         // if (rnd(100) < 10) {
-//                         // 	s1 = rnd(4) - 2;
-//                         // 	add_leftovers(0, current_object->x >> 16, (current_object->y >> 16) + s1, current_object->frame, &object_gobs);
-//                         // 	add_leftovers(1, current_object->x >> 16, (current_object->y >> 16) + s1, current_object->frame, &object_gobs);
-//                         // }
-//                         BANK_free(objects_bank, (void*)current_object);
-//                         return TRUE;
-//                     }
-//                 } else if (tile == BAN_ICE) {
-//                     current_object->y = ((((current_object->y >> 16) - 16) & 0xfff0) + 15) << 16;
-//                     if (current_object->y_add > 131072L)
-//                         current_object->y_add = -current_object->y_add >> 2;
-//                     else
-//                         current_object->y_add = 0;
-//                 }
-//             }
-//         }
-//     }
+    if ((current_object->y >> 16) > 0) 
+    {
+        tile = get_map_tile(current_object->x >> 16,current_object->y >> 16);
+        if (tile != BAN_VOID) 
+        {
+            if (current_object->y_add < 0) 
+            {
+                if (tile != BAN_WATER) 
+                {
+                    current_object->y = (((current_object->y >> 16) + 16) & 0xfff0) << 16;
+                    current_object->x_add >>= 2;
+                    current_object->y_add = -current_object->y_add >> 2;
+                }
+            } 
+            else 
+            {
+                if (tile == BAN_SOLID) 
+                {
+                    if (current_object->y_add > 131072L) 
+                    {
+                        current_object->y = ((((current_object->y >> 16) - 16) & 0xfff0) + 15) << 16;
+                        current_object->x_add >>= 2;
+                        current_object->y_add = -current_object->y_add >> 2;
+                    } 
+                    else 
+                    {
+                        // if (rnd(100) < 10) {
+                        // 	s1 = rnd(4) - 2;
+                        // 	add_leftovers(0, current_object->x >> 16, (current_object->y >> 16) + s1, current_object->frame, &object_gobs);
+                        // 	add_leftovers(1, current_object->x >> 16, (current_object->y >> 16) + s1, current_object->frame, &object_gobs);
+                        // }
+                        BANK_free(objects_bank, (void*)current_object);
+                        return true;
+                    }
+                } 
+                else if (tile == BAN_ICE) 
+                {
+                    current_object->y = ((((current_object->y >> 16) - 16) & 0xfff0) + 15) << 16;
+                    if (current_object->y_add > 131072L)
+                        current_object->y_add = -current_object->y_add >> 2;
+                    else
+                        current_object->y_add = 0;
+                }
+            }
+        }
+    }
 
-//     if (current_object->x_add < 0 && current_object->x_add > -16384)
-//         current_object->x_add = -16384;
-//     if (current_object->x_add > 0 && current_object->x_add < 16384)
-//         current_object->x_add = 16384;
+    if (current_object->x_add < 0 && current_object->x_add > -16384)
+        current_object->x_add = -16384;
+    if (current_object->x_add > 0 && current_object->x_add < 16384)
+        current_object->x_add = 16384;
 
-//     u16 image_ind = current_object->frame;
+    unsigned short image_ind = current_object->frame;
+    short x = ((current_object->x >> 16) * JO_TV_WIDTH / JNB_WIDTH);
+    short y = ((current_object->y >> 16) * JO_TV_HEIGHT / JNB_HEIGHT);
+
+    jo_sprite_draw3D2(sprites_tile_ind[OBJ_FLESH][image_ind], x, y, OBJECT_ZINDEX);
 //     vdpSprite->y = py[current_object->y >> 16];
 //     vdpSprite->x = px[current_object->x >> 16];
 //     vdpSprite->size = SPRITE_SIZE(1, 1);
@@ -725,8 +756,8 @@ static bool update_flesh_trace(void* this, const bool _unused)
     }
 
     unsigned short image_ind = current_object->image;
-    short x = ((current_object->x >> 16) * JO_TV_WIDTH / JNB_WIDTH) - objects_frame_hs[OBJ_FLESH_TRACE][image_ind].x;
-    short y = ((current_object->y >> 16) * JO_TV_HEIGHT / JNB_HEIGHT) - objects_frame_hs[OBJ_FLESH_TRACE][image_ind].y;
+    short x = ((current_object->x >> 16) * JO_TV_WIDTH / JNB_WIDTH);
+    short y = ((current_object->y >> 16) * JO_TV_HEIGHT / JNB_HEIGHT);
 
     jo_sprite_draw3D2(sprites_tile_ind[OBJ_FLESH_TRACE][image_ind], x, y, OBJECT_ZINDEX);
     

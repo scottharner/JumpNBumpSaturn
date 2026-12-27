@@ -104,13 +104,18 @@ extern bool ai[];
 
 // u16 rnd(u16 max);
 
-// /* interrpt.c */
+/* interrpt.c */
 
 // void initKeyb();
 int key_pressed(int key);
 void addkey(unsigned int key);
 
-// /* input.c */
+/* input.c */
 
 void update_player_actions();
 void assign_input_ports();
+
+/* game.c */
+
+int get_map_tile(int x, int y);
+bool get_map_in_water(int x, int y);

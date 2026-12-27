@@ -47,7 +47,7 @@ static const unsigned short level_map[17][22] = {
 #define EXPLOSION_RANDOM_VALUES_SIZE 128
 static int explosions_values[EXPLOSION_RANDOM_VALUES_SIZE][4];
 
-static int get_map_tile(int x, int y)
+int get_map_tile(int x, int y)
 {
     // convert pixel coordinates to tile indexes
     int tile_x = x >> 4;
@@ -60,7 +60,7 @@ static int get_map_tile(int x, int y)
     return level_map[tile_y][tile_x];
 }
 
-static bool get_map_in_water(int x, int y)
+bool get_map_in_water(int x, int y)
 {
     return get_map_tile(x+8, y+8) == BAN_WATER;
 }
