@@ -155,6 +155,37 @@ static jo_tile  fur_tileset[] =
 
 #define FUR_TILE_COUNT JO_TILE_COUNT(fur_tileset)
 
+static int butterfly1_sprite_id;
+static int butterfly2_sprite_id;
+static int butterfly3_sprite_id;
+static int butterfly4_sprite_id;
+static int butterfly5_sprite_id;
+static int butterfly6_sprite_id;
+static int butterfly7_sprite_id;
+static int butterfly8_sprite_id;
+static int butterfly9_sprite_id;
+static int butterfly10_sprite_id;
+static int butterfly11_sprite_id;
+static int butterfly12_sprite_id;
+
+static jo_tile  butterfly_tileset[] = 
+{
+    {0, 0, 8, 8},
+    {8, 0, 8, 8},
+    {16, 0, 8, 8},
+    {24, 0, 8, 8},
+    {32, 0, 8, 8},
+    {40, 0, 8, 8},
+    {48, 0, 8, 8},
+    {56, 0, 8, 8},
+    {64, 0, 8, 8},
+    {72, 0, 8, 8},
+    {80, 0, 8, 8},
+    {88, 0, 8, 8}
+};
+
+#define BUTTERFLY_TILE_COUNT JO_TILE_COUNT(butterfly_tileset)
+
 static Bank* objects_bank;
 static object_t* first_object = JO_NULL;
 
@@ -354,6 +385,32 @@ void load_objects_sprites()
 	fur32_sprite_id = fur1_sprite_id + 31;
     sprites_tile_ind[OBJ_FUR][31] = fur32_sprite_id;
     
+    // load Butterfly Sprites
+    butterfly1_sprite_id = jo_sprite_add_tga_tileset(JO_ROOT_DIR, "PNKBTFL.TGA", JO_COLOR_RGB(255, 0, 255), butterfly_tileset, BUTTERFLY_TILE_COUNT);
+    sprites_tile_ind[OBJ_YEL_BUTFLY][0] = butterfly1_sprite_id;
+	butterfly2_sprite_id = butterfly1_sprite_id + 1;
+    sprites_tile_ind[OBJ_YEL_BUTFLY][1] = butterfly2_sprite_id;
+	butterfly3_sprite_id = butterfly1_sprite_id + 2;
+    sprites_tile_ind[OBJ_YEL_BUTFLY][2] = butterfly3_sprite_id;
+	butterfly4_sprite_id = butterfly1_sprite_id + 3;
+    sprites_tile_ind[OBJ_YEL_BUTFLY][3] = butterfly4_sprite_id;
+	butterfly5_sprite_id = butterfly1_sprite_id + 4;
+    sprites_tile_ind[OBJ_YEL_BUTFLY][4] = butterfly5_sprite_id;
+	butterfly6_sprite_id = butterfly1_sprite_id + 5;
+    sprites_tile_ind[OBJ_YEL_BUTFLY][5] = butterfly6_sprite_id;
+	butterfly7_sprite_id = butterfly1_sprite_id + 6;
+    sprites_tile_ind[OBJ_YEL_BUTFLY][6] = butterfly7_sprite_id;
+	butterfly8_sprite_id = butterfly1_sprite_id + 7;
+    sprites_tile_ind[OBJ_YEL_BUTFLY][7] = butterfly8_sprite_id;
+	butterfly9_sprite_id = butterfly1_sprite_id + 8;
+    sprites_tile_ind[OBJ_YEL_BUTFLY][8] = butterfly9_sprite_id;
+	butterfly10_sprite_id = butterfly1_sprite_id + 9;
+    sprites_tile_ind[OBJ_YEL_BUTFLY][9] = butterfly10_sprite_id;
+	butterfly11_sprite_id = butterfly1_sprite_id + 10;
+    sprites_tile_ind[OBJ_YEL_BUTFLY][10] = butterfly11_sprite_id;
+	butterfly12_sprite_id = butterfly1_sprite_id + 11;
+    sprites_tile_ind[OBJ_YEL_BUTFLY][11] = butterfly12_sprite_id;
+    
     // load objects palette
     // memcpy(&palette[16], sprite_pallette.data, 16 * 2);
 
@@ -495,104 +552,134 @@ static bool update_smoke(void* this, const bool _unused)
 
 static bool update_butfly(void* this, const bool _unused) 
 {
-//     object_t* current_object = (object_t*) this;
+    object_t* current_object = (object_t*) this;
 
-//     current_object->x_acc += (random() % 128) - 64;
-//     if (current_object->x_acc < -1024)
-//         current_object->x_acc = -1024;
-//     if (current_object->x_acc > 1024)
-//         current_object->x_acc = 1024;
-//     current_object->x_add += current_object->x_acc;
-//     if (current_object->x_add < -32768)
-//         current_object->x_add = -32768;
-//     if (current_object->x_add > 32768)
-//         current_object->x_add = 32768;
-//     current_object->x += current_object->x_add;
-//     if ((current_object->x >> 16) < 16) {
-//         current_object->x = 16 << 16;
-//         current_object->x_add = -current_object->x_add >> 2;
-//         current_object->x_acc = 0;
-//     } else if ((current_object->x >> 16) > 350) {
-//         current_object->x = 350 << 16;
-//         current_object->x_add = -current_object->x_add >> 2;
-//         current_object->x_acc = 0;
-//     }
-//     if (ban_map[current_object->y >> 20][current_object->x >> 20] != BAN_VOID) {
-//         if (current_object->x_add < 0) {
-//             current_object->x = (((current_object->x >> 16) + 16) & 0xfff0) << 16;
-//         } else {
-//             current_object->x = ((((current_object->x >> 16) - 16) & 0xfff0) + 15) << 16;
-//         }
-//         current_object->x_add = -current_object->x_add >> 2;
-//         current_object->x_acc = 0;
-//     }
-//     current_object->y_acc += (random() % 64) - 32;
-//     if (current_object->y_acc < -1024)
-//         current_object->y_acc = -1024;
-//     if (current_object->y_acc > 1024)
-//         current_object->y_acc = 1024;
-//     current_object->y_add += current_object->y_acc;
-//     if (current_object->y_add < -32768)
-//         current_object->y_add = -32768;
-//     if (current_object->y_add > 32768)
-//         current_object->y_add = 32768;
-//     current_object->y += current_object->y_add;
-//     if ((current_object->y >> 16) < 0) {
-//         current_object->y = 0;
-//         current_object->y_add = -current_object->y_add >> 2;
-//         current_object->y_acc = 0;
-//     } else if ((current_object->y >> 16) > 255) {
-//         current_object->y = 255 << 16;
-//         current_object->y_add = -current_object->y_add >> 2;
-//         current_object->y_acc = 0;
-//     }
-//     if (ban_map[current_object->y >> 20][current_object->x >> 20] != BAN_VOID) {
-//         if (current_object->y_add < 0) {
-//             current_object->y = (((current_object->y >> 16) + 16) & 0xfff0) << 16;
-//         } else {
-//             current_object->y = ((((current_object->y >> 16) - 16) & 0xfff0) + 15) << 16;
-//         }
-//         current_object->y_add = -current_object->y_add >> 2;
-//         current_object->y_acc = 0;
-//     }
-//     if (current_object->type == OBJ_YEL_BUTFLY) {
-//         if (current_object->x_add < 0 && current_object->anim != OBJ_ANIM_YEL_BUTFLY_LEFT) {
-//             current_object->anim = OBJ_ANIM_YEL_BUTFLY_LEFT;
-//             current_object->frame = 0;
-//             current_object->ticks = object_anims[current_object->anim].frame[current_object->frame].ticks;
-//             current_object->image = object_anims[current_object->anim].frame[current_object->frame].image;
-//         } else if (current_object->x_add > 0 && current_object->anim != OBJ_ANIM_YEL_BUTFLY_RIGHT) {
-//             current_object->anim = OBJ_ANIM_YEL_BUTFLY_RIGHT;
-//             current_object->frame = 0;
-//             current_object->ticks = object_anims[current_object->anim].frame[current_object->frame].ticks;
-//             current_object->image = object_anims[current_object->anim].frame[current_object->frame].image;
-//         }
-//     } else {
-//         if (current_object->x_add < 0 && current_object->anim != OBJ_ANIM_PINK_BUTFLY_LEFT) {
-//             current_object->anim = OBJ_ANIM_PINK_BUTFLY_LEFT;
-//             current_object->frame = 0;
-//             current_object->ticks = object_anims[current_object->anim].frame[current_object->frame].ticks;
-//             current_object->image = object_anims[current_object->anim].frame[current_object->frame].image;
-//         } else if (current_object->x_add > 0 && current_object->anim != OBJ_ANIM_PINK_BUTFLY_RIGHT) {
-//             current_object->anim = OBJ_ANIM_PINK_BUTFLY_RIGHT;
-//             current_object->frame = 0;
-//             current_object->ticks = object_anims[current_object->anim].frame[current_object->frame].ticks;
-//             current_object->image = object_anims[current_object->anim].frame[current_object->frame].image;
-//         }
-//     }
+    current_object->x_acc += (random() % 128) - 64;
+    if (current_object->x_acc < -1024)
+        current_object->x_acc = -1024;
+    if (current_object->x_acc > 1024)
+        current_object->x_acc = 1024;
+    current_object->x_add += current_object->x_acc;
+    if (current_object->x_add < -32768)
+        current_object->x_add = -32768;
+    if (current_object->x_add > 32768)
+        current_object->x_add = 32768;
+    current_object->x += current_object->x_add;
+    if ((current_object->x >> 16) < 16) 
+    {
+        current_object->x = 16 << 16;
+        current_object->x_add = -current_object->x_add >> 2;
+        current_object->x_acc = 0;
+    } 
+    else if ((current_object->x >> 16) > 350) 
+    {
+        current_object->x = 350 << 16;
+        current_object->x_add = -current_object->x_add >> 2;
+        current_object->x_acc = 0;
+    }
+    if (get_map_tile(current_object->x >> 16,current_object->y >> 16) != BAN_VOID) 
+    {
+        if (current_object->x_add < 0) 
+        {
+            current_object->x = (((current_object->x >> 16) + 16) & 0xfff0) << 16;
+        } 
+        else 
+        {
+            current_object->x = ((((current_object->x >> 16) - 16) & 0xfff0) + 15) << 16;
+        }
+        current_object->x_add = -current_object->x_add >> 2;
+        current_object->x_acc = 0;
+    }
+    current_object->y_acc += (get_zero_based_random(64)) - 32;
+    if (current_object->y_acc < -1024)
+        current_object->y_acc = -1024;
+    if (current_object->y_acc > 1024)
+        current_object->y_acc = 1024;
+    current_object->y_add += current_object->y_acc;
+    if (current_object->y_add < -32768)
+        current_object->y_add = -32768;
+    if (current_object->y_add > 32768)
+        current_object->y_add = 32768;
+    current_object->y += current_object->y_add;
+    if ((current_object->y >> 16) < 0) 
+    {
+        current_object->y = 0;
+        current_object->y_add = -current_object->y_add >> 2;
+        current_object->y_acc = 0;
+    } 
+    else if ((current_object->y >> 16) > 255) 
+    {
+        current_object->y = 255 << 16;
+        current_object->y_add = -current_object->y_add >> 2;
+        current_object->y_acc = 0;
+    }
+    if (get_map_tile(current_object->x >> 16,current_object->y >> 16) != BAN_VOID) 
+    {
+        if (current_object->y_add < 0) 
+        {
+            current_object->y = (((current_object->y >> 16) + 16) & 0xfff0) << 16;
+        } 
+        else 
+        {
+            current_object->y = ((((current_object->y >> 16) - 16) & 0xfff0) + 15) << 16;
+        }
+        current_object->y_add = -current_object->y_add >> 2;
+        current_object->y_acc = 0;
+    }
+    if (current_object->type == OBJ_YEL_BUTFLY) 
+    {
+        if (current_object->x_add < 0 && current_object->anim != OBJ_ANIM_YEL_BUTFLY_LEFT) 
+        {
+            current_object->anim = OBJ_ANIM_YEL_BUTFLY_LEFT;
+            current_object->frame = 0;
+            current_object->ticks = object_anims[current_object->anim].frame[current_object->frame].ticks;
+            current_object->image = object_anims[current_object->anim].frame[current_object->frame].image;
+        } 
+        else if (current_object->x_add > 0 && current_object->anim != OBJ_ANIM_YEL_BUTFLY_RIGHT) 
+        {
+            current_object->anim = OBJ_ANIM_YEL_BUTFLY_RIGHT;
+            current_object->frame = 0;
+            current_object->ticks = object_anims[current_object->anim].frame[current_object->frame].ticks;
+            current_object->image = object_anims[current_object->anim].frame[current_object->frame].image;
+        }
+    } 
+    else 
+    {
+        if (current_object->x_add < 0 && current_object->anim != OBJ_ANIM_PINK_BUTFLY_LEFT) 
+        {
+            current_object->anim = OBJ_ANIM_PINK_BUTFLY_LEFT;
+            current_object->frame = 0;
+            current_object->ticks = object_anims[current_object->anim].frame[current_object->frame].ticks;
+            current_object->image = object_anims[current_object->anim].frame[current_object->frame].image;
+        } 
+        else if (current_object->x_add > 0 && current_object->anim != OBJ_ANIM_PINK_BUTFLY_RIGHT) 
+        {
+            current_object->anim = OBJ_ANIM_PINK_BUTFLY_RIGHT;
+            current_object->frame = 0;
+            current_object->ticks = object_anims[current_object->anim].frame[current_object->frame].ticks;
+            current_object->image = object_anims[current_object->anim].frame[current_object->frame].image;
+        }
+    }
     
-//     current_object->ticks--;
-//     if (current_object->ticks <= 0) {
-//         current_object->frame++;
-//         if (current_object->frame >= object_anims[current_object->anim].num_frames)
-//             current_object->frame = object_anims[current_object->anim].restart_frame;
-//         else {
-//             current_object->ticks = object_anims[current_object->anim].frame[current_object->frame].ticks;
-//             current_object->image = object_anims[current_object->anim].frame[current_object->frame].image;
-//         }
-//     }
+    current_object->ticks--;
+    if (current_object->ticks <= 0) 
+    {
+        current_object->frame++;
+        if (current_object->frame >= object_anims[current_object->anim].num_frames)
+            current_object->frame = object_anims[current_object->anim].restart_frame;
+        else 
+        {
+            current_object->ticks = object_anims[current_object->anim].frame[current_object->frame].ticks;
+            current_object->image = object_anims[current_object->anim].frame[current_object->frame].image;
+        }
+    }
 
-//     u16 image_ind = current_object->image;
+    unsigned short image_ind = current_object->image;
+    // todo - draw sprite
+    short x = ((current_object->x >> 16) * JO_TV_WIDTH / JNB_WIDTH) - objects_frame_hs[OBJ_YEL_BUTFLY][image_ind].x;
+    short y = ((current_object->y >> 16) * JO_TV_HEIGHT / JNB_HEIGHT) - objects_frame_hs[OBJ_YEL_BUTFLY][image_ind].y;
+
+    jo_sprite_draw3D2(sprites_tile_ind[OBJ_YEL_BUTFLY][image_ind], x, y, OBJECT_ZINDEX);
 //     vdpSprite->y = py[current_object->y >> 16] - objects_frame_hs[OBJ_YEL_BUTFLY][image_ind].y;
 //     vdpSprite->x = px[current_object->x >> 16] - objects_frame_hs[OBJ_YEL_BUTFLY][image_ind].x;
 //     vdpSprite->size = SPRITE_SIZE(1, 1);
