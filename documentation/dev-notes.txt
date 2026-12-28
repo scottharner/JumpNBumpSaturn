@@ -29,3 +29,6 @@ todo
 - test 2 player
 - ground alignment
 - jump responsiveness
+- fade in/out
+- clean up old commented code
+- community edition update
