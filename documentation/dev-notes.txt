@@ -28,7 +28,9 @@ todo
 - fix ai not working
 - test 2 player
 - ground alignment
-- jump responsiveness
+- water jump responsiveness
 - fade in/out
 - clean up old commented code
 - community edition update
+- research font usage
+- loading screens

@@ -124,10 +124,8 @@ void init()
 	init_objects();
 
 	// load sprites
-	load_title_sprites();
 	load_rabbits();
 	load_objects_sprites();
-	load_game_assets();
 	reset_game();
 }
 
@@ -310,23 +308,27 @@ void title()
 	if (action_counter <= 1)
 	{
 		jo_clear_screen();
+		load_title_sprites();
 		init_menu();
 //             PAL_fadeInAll(palette, 30, TRUE);
 		jo_audio_stop_cd();
 		jo_audio_play_cd_track(TITLE_TRACKID, TITLE_TRACKID, true);
 	}
-
-	load_menu();
-    unsigned short result = menu_frame();
-	if (result) 
+	else
 	{
-		action_counter = 0;
-		current_game_mode = MODE_GAME;
+		load_menu();
+		unsigned short result = menu_frame();
+		if (result) 
+		{
+			action_counter = 0;
+			current_game_mode = MODE_GAME;
 
-                menu_frame();
-//                 PAL_fadeOutAll(30, FALSE);
-//                 unloadMenu();
-//                 XGM_stopPlay();
+			menu_frame();
+			unload_title_sprites();
+	//                 PAL_fadeOutAll(30, FALSE);
+	//                 unloadMenu();
+	//                 XGM_stopPlay();
+		}
 	}
 }
 
@@ -334,17 +336,22 @@ void play()
 {
 	if (action_counter <= 1)
 	{
+		// clear screen first before anything is drawn
 		jo_clear_screen();
-
 		jo_audio_stop_cd();
-		jo_audio_play_cd_track(GAME_TRACKID, GAME_TRACKID, true);
-
-		init_level();
-//                 PAL_fadeInAll(palette, 30, TRUE);
 	}
-
-	load_level();
-	unsigned short ret = game_frame();
+	else if (action_counter == 2)
+	{
+		// allow time for backgrounds to load
+		load_game_assets();
+		jo_audio_play_cd_track(GAME_TRACKID, GAME_TRACKID, true);
+//                 PAL_fadeInAll(palette, 30, TRUE);
+		init_level();
+	}
+	else
+	{
+		load_level();
+		unsigned short ret = game_frame();
 
             // if (ret == 1) 
 			// {
@@ -365,6 +372,7 @@ void play()
 
 //                 game_state = GAME_STATE_END;
 //             }
+	}
 }
 
 void update_game()

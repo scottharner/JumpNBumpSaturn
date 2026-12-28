@@ -160,6 +160,12 @@ void load_title_sprites()
 	title_overlay_sprite_id = jo_sprite_add_tga(JO_NULL, "TTLOVL.TGA", JO_COLOR_Black);
 }
 
+void unload_title_sprites()
+{
+    // we have to unload these sprites so we have enough vram for level sprites
+    jo_sprite_free_from(title_sprite_id);
+}
+
 void load_menu() 
 {
     jo_sprite_draw3D2(title_sprite_id, 0, 0, BACKGROUND_ZINDEX);
