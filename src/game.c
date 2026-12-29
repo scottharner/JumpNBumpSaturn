@@ -374,7 +374,7 @@ static void cpu_move(void)
             else if(tar_posx - cur_posx < 4+8 && tar_posx - cur_posx > -4)
             {      // makes the bunnies less "nervous"
                 lm=0;
-                lm=0;
+                rm=0;
             }
 
             /* Y-axis movement */
@@ -426,7 +426,7 @@ static void cpu_move(void)
                     key = KEY_PL4_LEFT;
 
                 key &= 0x7fff;
-                addkey(key);
+                add_key(key);
             }
             else
             {
@@ -441,7 +441,7 @@ static void cpu_move(void)
                     key = KEY_PL4_LEFT;
 
                 key &= 0x7fff;
-                addkey(key | 0x8000);
+                add_key(key | 0x8000);
             }
 
             if(rm)
@@ -457,7 +457,7 @@ static void cpu_move(void)
                     key = KEY_PL4_RIGHT;
 
                 key &= 0x7fff;
-                addkey(key);
+                add_key(key);
             }
             else
             {
@@ -472,7 +472,7 @@ static void cpu_move(void)
                     key = KEY_PL4_RIGHT;
 
                 key &= 0x7fff;
-                addkey(key | 0x8000);
+                add_key(key | 0x8000);
             }
 
             if(jm)
@@ -488,7 +488,7 @@ static void cpu_move(void)
                     key = KEY_PL4_JUMP;
 
                 key &= 0x7fff;
-                addkey(key);
+                add_key(key);
             }
             else
             {
@@ -503,7 +503,7 @@ static void cpu_move(void)
                     key = KEY_PL4_JUMP;
 
                 key &= 0x7fff;
-                addkey(key | 0x8000);
+                add_key(key | 0x8000);
             }
         }
     }
@@ -1084,7 +1084,6 @@ static void collision_check(void)
 
 unsigned short game_frame() 
 {
-
     steer_players();
     collision_check();
     update_rabbits_sprites(false);

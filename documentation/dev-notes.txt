@@ -25,8 +25,10 @@ saturn
 
 todo
 ----
-- fix ai not working
-- test 2 player
+- improve ai
+  - dont always jump?
+  - move toward player when they are not moving?
+- test 3 & 4 player
 - water jump responsiveness
 - fade in/out
 - clean up old commented code

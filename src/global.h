@@ -107,9 +107,9 @@ extern bool ai[];
 
 /* interrpt.c */
 
-// void initKeyb();
+// void init_keyb();
 int key_pressed(int key);
-void addkey(unsigned int key);
+void add_key(unsigned int key);
 
 /* input.c */
 

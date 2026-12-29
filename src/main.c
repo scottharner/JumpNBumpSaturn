@@ -121,7 +121,9 @@ void init()
 	
 	// load sound effects
 	SFX_init();
+	
 	init_objects();
+	init_keyb();
 
 	// load sprites
 	load_rabbits();
@@ -133,7 +135,7 @@ void init()
 
 
 //     init_objects();
-//     initKeyb();
+//     init_keyb();
 // }
 
 // static void handleInput();

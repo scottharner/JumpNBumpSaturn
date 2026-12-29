@@ -3,12 +3,12 @@
 
 char keyb[256];
 
-void initKeyb()
+void init_keyb()
 {
     jo_memset(&keyb[0], 0, sizeof(keyb));
 }
 
-void addkey(unsigned int key)
+void add_key(unsigned int key)
 {
     if (!(key & 0x8000)) {
         keyb[key & 0x7fff] = 1;
