@@ -27,10 +27,10 @@ todo
 ----
 - fix ai not working
 - test 2 player
-- ground alignment
 - water jump responsiveness
 - fade in/out
 - clean up old commented code
+- replace genesis background with 320x240 version?
 - community edition update
 - research font usage
 - loading screens

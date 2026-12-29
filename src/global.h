@@ -6,6 +6,7 @@
 
 #define JNB_WIDTH 400
 #define JNB_HEIGHT 256
+#define TARGET_HEIGHT 224
 
 #define JNB_MAX_PLAYERS 4
 
