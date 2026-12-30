@@ -57,7 +57,7 @@
 #define NUM_OBJECTS 70
 
 #define RABBIT_ZINDEX 350
-#define TEXT_ZINDEX 400
+#define TEXT_ZINDEX 250
 #define OBJECT_ZINDEX 400
 #define BACKGROUND_ZINDEX 500
 #define OVERLAY_ZINDEX 300
@@ -107,7 +107,7 @@ extern bool ai[];
 
 /* interrpt.c */
 
-// void init_keyb();
+void init_keyb();
 int key_pressed(int key);
 void add_key(unsigned int key);
 

@@ -355,25 +355,18 @@ void play()
 		load_level();
 		unsigned short ret = game_frame();
 
-            // if (ret == 1) 
-			// {
-//                 u16 c1;
+		if (ret == 1) 
+		{
+			unsigned short c1;
 
-//                 for(c1 = 0; c1 < JNB_MAX_PLAYERS; c1++)
-//                     if (player[c1].bumps >= JNB_END_SCORE)
-//                         break;
+			for(c1 = 0; c1 < JNB_MAX_PLAYERS; c1++)
+				if (player[c1].bumps >= JNB_END_SCORE)
+					break;
                 
-//                 VDP_clearTileMapRect(BG_A, 5, 10, 25, 6);
-//                 VDP_clearTileMapRect(BG_B, 5, 10, 25, 6);
-                
-//                 VDP_drawText("GAME OVER", 13, 11);
-//                 char buf[20];
-//                 sprintf(buf, "Player %d WIN!", c1 +1);
-//                 VDP_drawText(buf, 11, 12);
-//                 VDP_drawText("Press START to continue", 6, 14);
+			draw_game_over_prompt(c1);
 
 //                 game_state = GAME_STATE_END;
-//             }
+            }
 	}
 }
 

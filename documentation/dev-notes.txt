@@ -36,3 +36,6 @@ todo
 - community edition update
 - research font usage
 - loading screens
+- game over condition
+  - respond to start
+- configure win total

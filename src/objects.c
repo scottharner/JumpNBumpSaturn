@@ -554,7 +554,7 @@ static bool update_butfly(void* this, const bool _unused)
 {
     object_t* current_object = (object_t*) this;
 
-    current_object->x_acc += (random() % 128) - 64;
+    current_object->x_acc += (get_zero_based_random(128)) - 64;
     if (current_object->x_acc < -1024)
         current_object->x_acc = -1024;
     if (current_object->x_acc > 1024)

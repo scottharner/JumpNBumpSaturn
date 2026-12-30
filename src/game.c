@@ -124,8 +124,8 @@ void load_game_assets()
     // MEM_pack();
     
     // todo - check if we actually need font
-    // level_font = jo_font_load(JO_NULL, "LVLFONT.TGA", JO_COLOR_RGB(255,0,255),LEVEL_FONT_WIDTH, LEVEL_FONT_HEIGHT, 0, LEVEL_FONT_MAPPING);
-	// level_font->z_index = TEXT_ZINDEX;
+    level_font = jo_font_load(JO_NULL, "LVLFONT.TGA", JO_COLOR_RGB(255,0,255),LEVEL_FONT_WIDTH, LEVEL_FONT_HEIGHT, 0, LEVEL_FONT_MAPPING);
+	level_font->z_index = TEXT_ZINDEX;
 }
 
 void load_level() 
@@ -162,8 +162,8 @@ void init_level()
             for (unsigned int c2 = 0; c2 < JNB_MAX_PLAYERS; c2++)
                 player[c1].bumped[c2] = 0;
             position_player(c1);
-            jo_printf_with_color(36,4+c1*7,JO_COLOR_INDEX_White, "00");
-            //             VDP_drawText("00", 36, 4 + c1 * 7);
+            jo_font_printf(level_font, 288,(4+c1*7)*8, 1.0f, "00");
+
         }
     }
 
@@ -228,6 +228,16 @@ void init_level()
 
     endscore_reached = 0;
     lord_of_the_flies = bunnies_in_space = jetpack = pogostick = blood_is_thicker_than_water = 0;
+}
+
+void draw_game_over_prompt(unsigned short c1)
+{
+    jo_sprite_draw_rectangle(40, 80, 200, 48, JO_COLOR_Black, OVERLAY_ZINDEX);
+    jo_font_printf(level_font, 104, 88, 1.0f, "GAME OVER");
+    char buf[20];
+    sprintf(buf, "Player %d WIN!", c1 +1);
+    jo_font_printf(level_font, 88, 96, 1.0f, buf);
+    jo_font_printf(level_font, 48, 112, 1.0f, "Press START to continue");
 }
 
 static void player_action_left(int c1)
@@ -964,15 +974,6 @@ static void player_kill(unsigned int c1, unsigned int c2)
                 endscore_reached = 1;
             }
             player[c1].bumped[c2]++;
-
-            // draw bump count text
-            char value_string[5];
-            sprintf(value_string, "%02d", player[c1].bumps % 100);
-            jo_printf_with_color(36,4+c1*7,JO_COLOR_INDEX_White, value_string);
-
-            //             char buf[3];
-            //             uintToStr(modu(player[c1].bumps, 100), buf, 2);
-            //             VDP_drawText(buf, 36, 4 + c1 * 7);
         }
 	} 
     else 
@@ -1081,13 +1082,33 @@ static void collision_check(void)
     }
 }
 
+static void draw_scores()
+{
+    for (unsigned int c1 = 0; c1 < JNB_MAX_PLAYERS; c1++)
+    {
+        if (player[c1].enabled)
+        {
+            char value_string[5];
+            sprintf(value_string, "%02d", player[c1].bumps % 100);
+
+            jo_font_printf(level_font, 288,(4+c1*7)*8, 1.0f, value_string);
+        }
+        else
+            jo_font_printf(level_font, 288,(4+c1*7)*8, 1.0f, "00");
+    }
+}
 
 unsigned short game_frame() 
 {
-    steer_players();
-    collision_check();
-    update_rabbits_sprites(false);
-    update_objects();
+    if (!endscore_reached)
+    {
+        steer_players();
+        collision_check();
+        update_rabbits_sprites(false);
+        update_objects();
+    }
+
+    draw_scores();
 
     return endscore_reached;
 }
