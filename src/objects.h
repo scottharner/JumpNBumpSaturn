@@ -30,6 +30,7 @@ extern object_t springs[];
 
 void init_objects();
 void clear_objects();
+void clear_springs();
 void load_objects_sprites();
 void add_object(int type, int x, int y, int x_add, int y_add, int anim, int frame);
 void update_objects();

@@ -40,6 +40,7 @@
 #include "rabbits.h"
 #include "objects.h"
 #include "sfx.h"
+#include "input.h"
 
 // #define GAME_STATE_BOOT 0
 // #define GAME_STATE_MENU 1
@@ -334,6 +335,20 @@ void title()
 	}
 }
 
+void cooldown() 
+{
+	if (action_counter <= 1)
+	{
+		jo_clear_screen();
+		jo_audio_stop_cd();
+	}
+	else if (action_counter == 10)
+	{
+		action_counter = 0;
+		current_game_mode = MODE_TITLE;
+	}
+}
+
 void play()
 {
 	if (action_counter <= 1)
@@ -358,15 +373,25 @@ void play()
 		if (ret == 1) 
 		{
 			unsigned short c1;
-
+			unsigned short winner;
+			bool is_start_pressed = false;
 			for(c1 = 0; c1 < JNB_MAX_PLAYERS; c1++)
+			{
 				if (player[c1].bumps >= JNB_END_SCORE)
-					break;
-                
-			draw_game_over_prompt(c1);
+					winner = c1;
 
-//                 game_state = GAME_STATE_END;
-            }
+				if (!is_start_pressed && player[c1].enabled && !ai[c1])
+					is_start_pressed = is_pad_key_pressed(player[c1].input_port, JO_KEY_START);
+			}
+                
+			draw_game_over_prompt(winner);
+			if (is_start_pressed)
+			{
+				action_counter = 0;
+				current_game_mode = MODE_COOLDOWN;
+				unload_game_assets();
+			}
+		}
 	}
 }
 
@@ -407,6 +432,10 @@ void update_game()
 		// case MODE_HOF:
 		// 	hof();
 		// 	break;
+
+		case MODE_COOLDOWN:
+			cooldown();
+			break;
 
 		case MODE_GAME:
 			play();

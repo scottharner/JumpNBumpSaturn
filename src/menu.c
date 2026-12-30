@@ -144,6 +144,7 @@ void init_menu()
 //     addkey((KEY_PL4_JUMP & 0x7fff) | 0x8000);
 
     clear_objects();
+    clear_springs();
 
     new_game_flag = 0;
     cur_message = 0;

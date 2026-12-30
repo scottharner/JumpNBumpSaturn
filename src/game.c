@@ -128,6 +128,12 @@ void load_game_assets()
 	level_font->z_index = TEXT_ZINDEX;
 }
 
+void unload_game_assets()
+{
+    // we have to unload these sprites so we have enough vram for title sprites
+    jo_sprite_free_from(level_sprite_id);
+}
+
 void load_level() 
 {
     // memcpy(&palette[0], image_level.palette->data, 16 * 2);
@@ -168,6 +174,7 @@ void init_level()
     }
 
     clear_objects();
+    clear_springs();
 
     for(unsigned int c1 = 0; c1 < EXPLOSION_RANDOM_VALUES_SIZE; c1++) 
     {

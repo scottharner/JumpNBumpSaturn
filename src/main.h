@@ -11,7 +11,8 @@ typedef enum
 {
 	MODE_NONE = 0, 
 	MODE_GAME,
-	MODE_TITLE
+	MODE_TITLE,
+	MODE_COOLDOWN
 }mode;
 
 #endif

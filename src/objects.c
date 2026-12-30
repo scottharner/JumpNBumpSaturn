@@ -257,6 +257,12 @@ void clear_objects()
     first_object = JO_NULL;
 }
 
+void clear_springs()
+{
+    jo_memset(springs, 0, sizeof(springs));
+    springs_count = 0;
+}
+
 void load_objects_sprites() 
 {
     // load Smoke Sprites
