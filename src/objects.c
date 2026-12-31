@@ -503,7 +503,7 @@ static bool update_splash(void* this, const bool _unused)
 
     unsigned short image_ind = current_object->image;
     short x = (((current_object->x >> 16) * JO_TV_WIDTH) / JNB_WIDTH) - objects_frame_hs[OBJ_SPLASH][image_ind].x;
-    short y = (((current_object->y >> 16) * TARGET_HEIGHT) / JNB_HEIGHT) - objects_frame_hs[OBJ_SPLASH][image_ind].y;
+    short y = (((current_object->y >> 16) * JO_TV_HEIGHT) / JNB_HEIGHT) - objects_frame_hs[OBJ_SPLASH][image_ind].y;
 
     jo_sprite_draw3D2(sprites_tile_ind[OBJ_SPLASH][image_ind], x, y, OBJECT_ZINDEX);
 //     vdpSprite->y = y + 0x80;
@@ -542,7 +542,7 @@ static bool update_smoke(void* this, const bool _unused)
     
     unsigned short image_ind = current_object->image;
     short x = ((current_object->x >> 16) * JO_TV_WIDTH / JNB_WIDTH) - objects_frame_hs[OBJ_SMOKE][image_ind].x;
-    short y = ((current_object->y >> 16) * TARGET_HEIGHT / JNB_HEIGHT) - objects_frame_hs[OBJ_SMOKE][image_ind].y;
+    short y = ((current_object->y >> 16) * JO_TV_HEIGHT / JNB_HEIGHT) - objects_frame_hs[OBJ_SMOKE][image_ind].y;
 
     jo_sprite_draw3D2(sprites_tile_ind[OBJ_SMOKE][image_ind], x, y, OBJECT_ZINDEX);
 
@@ -683,7 +683,7 @@ static bool update_butfly(void* this, const bool _unused)
     unsigned short image_ind = current_object->image;
     // todo - draw sprite
     short x = ((current_object->x >> 16) * JO_TV_WIDTH / JNB_WIDTH) - objects_frame_hs[OBJ_YEL_BUTFLY][image_ind].x;
-    short y = ((current_object->y >> 16) * TARGET_HEIGHT / JNB_HEIGHT) - objects_frame_hs[OBJ_YEL_BUTFLY][image_ind].y;
+    short y = ((current_object->y >> 16) * JO_TV_HEIGHT / JNB_HEIGHT) - objects_frame_hs[OBJ_YEL_BUTFLY][image_ind].y;
 
     jo_sprite_draw3D2(sprites_tile_ind[OBJ_YEL_BUTFLY][image_ind], x, y, OBJECT_ZINDEX);
 //     vdpSprite->y = py[current_object->y >> 16] - objects_frame_hs[OBJ_YEL_BUTFLY][image_ind].y;
@@ -707,7 +707,7 @@ static bool update_fur(void* this, const bool partial_update)
 
         unsigned short image_ind = current_object->frame + ((current_object->x >> 16) % 8);
         short x = ((current_object->x >> 16) * JO_TV_WIDTH / JNB_WIDTH);
-        short y = ((current_object->y >> 16) * TARGET_HEIGHT / JNB_HEIGHT);
+        short y = ((current_object->y >> 16) * JO_TV_HEIGHT / JNB_HEIGHT);
 
         jo_sprite_draw3D2(sprites_tile_ind[OBJ_FUR][image_ind], x, y, OBJECT_ZINDEX);
         // vdpSprite->y = py[current_object->y >> 16];
@@ -830,7 +830,7 @@ static bool update_fur(void* this, const bool partial_update)
 
     unsigned short image_ind = current_object->frame + ((current_object->x >> 16) % 8);
     short x = ((current_object->x >> 16) * JO_TV_WIDTH / JNB_WIDTH);
-    short y = ((current_object->y >> 16) * TARGET_HEIGHT / JNB_HEIGHT);
+    short y = ((current_object->y >> 16) * JO_TV_HEIGHT / JNB_HEIGHT);
 
     jo_sprite_draw3D2(sprites_tile_ind[OBJ_FUR][image_ind], x, y, OBJECT_ZINDEX);
 //     vdpSprite->y = py[current_object->y >> 16];
@@ -854,7 +854,7 @@ static bool update_flesh(void* this, const bool partial_update)
 
         unsigned short image_ind = current_object->frame;
         short x = ((current_object->x >> 16) * JO_TV_WIDTH / JNB_WIDTH);
-        short y = ((current_object->y >> 16) * TARGET_HEIGHT / JNB_HEIGHT);
+        short y = ((current_object->y >> 16) * JO_TV_HEIGHT / JNB_HEIGHT);
 
         jo_sprite_draw3D2(sprites_tile_ind[OBJ_FLESH][image_ind], x, y, OBJECT_ZINDEX);
 //         vdpSprite->y = py[current_object->y >> 16];
@@ -986,7 +986,7 @@ static bool update_flesh(void* this, const bool partial_update)
 
     unsigned short image_ind = current_object->frame;
     short x = ((current_object->x >> 16) * JO_TV_WIDTH / JNB_WIDTH);
-    short y = ((current_object->y >> 16) * TARGET_HEIGHT / JNB_HEIGHT);
+    short y = ((current_object->y >> 16) * JO_TV_HEIGHT / JNB_HEIGHT);
 
     jo_sprite_draw3D2(sprites_tile_ind[OBJ_FLESH][image_ind], x, y, OBJECT_ZINDEX);
 //     vdpSprite->y = py[current_object->y >> 16];
@@ -1019,7 +1019,7 @@ static bool update_flesh_trace(void* this, const bool _unused)
 
     unsigned short image_ind = current_object->image;
     short x = ((current_object->x >> 16) * JO_TV_WIDTH / JNB_WIDTH);
-    short y = ((current_object->y >> 16) * TARGET_HEIGHT / JNB_HEIGHT);
+    short y = ((current_object->y >> 16) * JO_TV_HEIGHT / JNB_HEIGHT);
 
     jo_sprite_draw3D2(sprites_tile_ind[OBJ_FLESH_TRACE][image_ind], x, y, OBJECT_ZINDEX);
     
@@ -1098,7 +1098,7 @@ void update_objects(void)
 
         unsigned short image_ind = current_spring->image;
         short x = ((current_spring->x >> 16) * JO_TV_WIDTH / JNB_WIDTH) - objects_frame_hs[OBJ_SPRING][image_ind].x;
-        short y = ((current_spring->y >> 16) * TARGET_HEIGHT / JNB_HEIGHT) - objects_frame_hs[OBJ_SPRING][image_ind].y;
+        short y = ((current_spring->y >> 16) * JO_TV_HEIGHT / JNB_HEIGHT) - objects_frame_hs[OBJ_SPRING][image_ind].y;
 
         jo_sprite_draw3D2(sprites_tile_ind[OBJ_SPRING][image_ind], x, y, OBJECT_ZINDEX);
 

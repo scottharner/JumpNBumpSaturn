@@ -319,7 +319,7 @@ void update_rabbits_sprites(bool force_all) {
 
             unsigned short image_ind = player[c1].image;
             short x = ((player[c1].x >> 16) * JO_TV_WIDTH / JNB_WIDTH) - rabbit_hs[image_ind].x;
-            short y = ((player[c1].y >> 16) * TARGET_HEIGHT / JNB_HEIGHT) - rabbit_hs[image_ind].y;
+            short y = ((player[c1].y >> 16) * JO_TV_HEIGHT / JNB_HEIGHT) - rabbit_hs[image_ind].y;
 
             jo_sprite_draw3D2(rabbits_tile_ind[c1][image_ind], x, y, RABBIT_ZINDEX);
         //     vdpSprite->y = y + 0x80 ;

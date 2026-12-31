@@ -33,6 +33,7 @@ todo
 - fade in/out
 - clean up old commented code
 - replace genesis background with 320x240 version?
+  - fix score placement
 - community edition update
 - loading screens
 - configure win total

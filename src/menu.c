@@ -170,7 +170,7 @@ void unload_title_sprites()
 void load_menu() 
 {
     jo_sprite_draw3D2(title_sprite_id, 0, 0, BACKGROUND_ZINDEX);
-    jo_sprite_draw3D2(title_overlay_sprite_id, 0, 128, OVERLAY_ZINDEX);
+    jo_sprite_draw3D2(title_overlay_sprite_id, 0, 0, OVERLAY_ZINDEX);
 }
 
 void process_text_fade()
@@ -195,7 +195,6 @@ void process_text_fade()
 
 unsigned short menu_frame() 
 {
-
     update_player_actions();
 
     for (int c1 = 0; c1 < JNB_MAX_PLAYERS; c1++) 
