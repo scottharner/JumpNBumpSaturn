@@ -35,4 +35,4 @@ todo
 - community edition update
 - loading screens
 - configure win total
-- both color butterfly support
+- pause menu with quit and resume

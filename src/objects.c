@@ -155,20 +155,20 @@ static jo_tile  fur_tileset[] =
 
 #define FUR_TILE_COUNT JO_TILE_COUNT(fur_tileset)
 
-static int butterfly1_sprite_id;
-static int butterfly2_sprite_id;
-static int butterfly3_sprite_id;
-static int butterfly4_sprite_id;
-static int butterfly5_sprite_id;
-static int butterfly6_sprite_id;
-static int butterfly7_sprite_id;
-static int butterfly8_sprite_id;
-static int butterfly9_sprite_id;
-static int butterfly10_sprite_id;
-static int butterfly11_sprite_id;
-static int butterfly12_sprite_id;
+static int ybutterfly1_sprite_id;
+static int ybutterfly2_sprite_id;
+static int ybutterfly3_sprite_id;
+static int ybutterfly4_sprite_id;
+static int ybutterfly5_sprite_id;
+static int ybutterfly6_sprite_id;
+static int ybutterfly7_sprite_id;
+static int ybutterfly8_sprite_id;
+static int ybutterfly9_sprite_id;
+static int ybutterfly10_sprite_id;
+static int ybutterfly11_sprite_id;
+static int ybutterfly12_sprite_id;
 
-static jo_tile  butterfly_tileset[] = 
+static jo_tile  ybutterfly_tileset[] = 
 {
     {0, 0, 8, 8},
     {8, 0, 8, 8},
@@ -184,7 +184,38 @@ static jo_tile  butterfly_tileset[] =
     {88, 0, 8, 8}
 };
 
-#define BUTTERFLY_TILE_COUNT JO_TILE_COUNT(butterfly_tileset)
+#define YBUTTERFLY_TILE_COUNT JO_TILE_COUNT(ybutterfly_tileset)
+
+static int pbutterfly1_sprite_id;
+static int pbutterfly2_sprite_id;
+static int pbutterfly3_sprite_id;
+static int pbutterfly4_sprite_id;
+static int pbutterfly5_sprite_id;
+static int pbutterfly6_sprite_id;
+static int pbutterfly7_sprite_id;
+static int pbutterfly8_sprite_id;
+static int pbutterfly9_sprite_id;
+static int pbutterfly10_sprite_id;
+static int pbutterfly11_sprite_id;
+static int pbutterfly12_sprite_id;
+
+static jo_tile  pbutterfly_tileset[] = 
+{
+    {0, 0, 8, 8},
+    {8, 0, 8, 8},
+    {16, 0, 8, 8},
+    {24, 0, 8, 8},
+    {32, 0, 8, 8},
+    {40, 0, 8, 8},
+    {48, 0, 8, 8},
+    {56, 0, 8, 8},
+    {64, 0, 8, 8},
+    {72, 0, 8, 8},
+    {80, 0, 8, 8},
+    {88, 0, 8, 8}
+};
+
+#define PBUTTERFLY_TILE_COUNT JO_TILE_COUNT(pbutterfly_tileset)
 
 static Bank* objects_bank;
 static object_t* first_object = JO_NULL;
@@ -391,31 +422,57 @@ void load_objects_sprites()
 	fur32_sprite_id = fur1_sprite_id + 31;
     sprites_tile_ind[OBJ_FUR][31] = fur32_sprite_id;
     
-    // load Butterfly Sprites
-    butterfly1_sprite_id = jo_sprite_add_tga_tileset(JO_ROOT_DIR, "PNKBTFL.TGA", JO_COLOR_RGB(255, 0, 255), butterfly_tileset, BUTTERFLY_TILE_COUNT);
-    sprites_tile_ind[OBJ_YEL_BUTFLY][0] = butterfly1_sprite_id;
-	butterfly2_sprite_id = butterfly1_sprite_id + 1;
-    sprites_tile_ind[OBJ_YEL_BUTFLY][1] = butterfly2_sprite_id;
-	butterfly3_sprite_id = butterfly1_sprite_id + 2;
-    sprites_tile_ind[OBJ_YEL_BUTFLY][2] = butterfly3_sprite_id;
-	butterfly4_sprite_id = butterfly1_sprite_id + 3;
-    sprites_tile_ind[OBJ_YEL_BUTFLY][3] = butterfly4_sprite_id;
-	butterfly5_sprite_id = butterfly1_sprite_id + 4;
-    sprites_tile_ind[OBJ_YEL_BUTFLY][4] = butterfly5_sprite_id;
-	butterfly6_sprite_id = butterfly1_sprite_id + 5;
-    sprites_tile_ind[OBJ_YEL_BUTFLY][5] = butterfly6_sprite_id;
-	butterfly7_sprite_id = butterfly1_sprite_id + 6;
-    sprites_tile_ind[OBJ_YEL_BUTFLY][6] = butterfly7_sprite_id;
-	butterfly8_sprite_id = butterfly1_sprite_id + 7;
-    sprites_tile_ind[OBJ_YEL_BUTFLY][7] = butterfly8_sprite_id;
-	butterfly9_sprite_id = butterfly1_sprite_id + 8;
-    sprites_tile_ind[OBJ_YEL_BUTFLY][8] = butterfly9_sprite_id;
-	butterfly10_sprite_id = butterfly1_sprite_id + 9;
-    sprites_tile_ind[OBJ_YEL_BUTFLY][9] = butterfly10_sprite_id;
-	butterfly11_sprite_id = butterfly1_sprite_id + 10;
-    sprites_tile_ind[OBJ_YEL_BUTFLY][10] = butterfly11_sprite_id;
-	butterfly12_sprite_id = butterfly1_sprite_id + 11;
-    sprites_tile_ind[OBJ_YEL_BUTFLY][11] = butterfly12_sprite_id;
+    // load Yellow Butterfly Sprites
+    ybutterfly1_sprite_id = jo_sprite_add_tga_tileset(JO_ROOT_DIR, "YLWBTFL.TGA", JO_COLOR_RGB(255, 0, 255), ybutterfly_tileset, YBUTTERFLY_TILE_COUNT);
+    sprites_tile_ind[OBJ_YEL_BUTFLY][0] = ybutterfly1_sprite_id;
+	ybutterfly2_sprite_id = ybutterfly1_sprite_id + 1;
+    sprites_tile_ind[OBJ_YEL_BUTFLY][1] = ybutterfly2_sprite_id;
+	ybutterfly3_sprite_id = ybutterfly1_sprite_id + 2;
+    sprites_tile_ind[OBJ_YEL_BUTFLY][2] = ybutterfly3_sprite_id;
+	ybutterfly4_sprite_id = ybutterfly1_sprite_id + 3;
+    sprites_tile_ind[OBJ_YEL_BUTFLY][3] = ybutterfly4_sprite_id;
+	ybutterfly5_sprite_id = ybutterfly1_sprite_id + 4;
+    sprites_tile_ind[OBJ_YEL_BUTFLY][4] = ybutterfly5_sprite_id;
+	ybutterfly6_sprite_id = ybutterfly1_sprite_id + 5;
+    sprites_tile_ind[OBJ_YEL_BUTFLY][5] = ybutterfly6_sprite_id;
+	ybutterfly7_sprite_id = ybutterfly1_sprite_id + 6;
+    sprites_tile_ind[OBJ_YEL_BUTFLY][6] = ybutterfly7_sprite_id;
+	ybutterfly8_sprite_id = ybutterfly1_sprite_id + 7;
+    sprites_tile_ind[OBJ_YEL_BUTFLY][7] = ybutterfly8_sprite_id;
+	ybutterfly9_sprite_id = ybutterfly1_sprite_id + 8;
+    sprites_tile_ind[OBJ_YEL_BUTFLY][8] = ybutterfly9_sprite_id;
+	ybutterfly10_sprite_id = ybutterfly1_sprite_id + 9;
+    sprites_tile_ind[OBJ_YEL_BUTFLY][9] = ybutterfly10_sprite_id;
+	ybutterfly11_sprite_id = ybutterfly1_sprite_id + 10;
+    sprites_tile_ind[OBJ_YEL_BUTFLY][10] = ybutterfly11_sprite_id;
+	ybutterfly12_sprite_id = ybutterfly1_sprite_id + 11;
+    sprites_tile_ind[OBJ_YEL_BUTFLY][11] = ybutterfly12_sprite_id;
+    
+    // load Pink Butterfly Sprites
+    pbutterfly1_sprite_id = jo_sprite_add_tga_tileset(JO_ROOT_DIR, "PNKBTFL.TGA", JO_COLOR_RGB(255, 0, 255), pbutterfly_tileset, PBUTTERFLY_TILE_COUNT);
+    sprites_tile_ind[OBJ_PINK_BUTFLY][0] = pbutterfly1_sprite_id;
+	pbutterfly2_sprite_id = pbutterfly1_sprite_id + 1;
+    sprites_tile_ind[OBJ_PINK_BUTFLY][1] = pbutterfly2_sprite_id;
+	pbutterfly3_sprite_id = pbutterfly1_sprite_id + 2;
+    sprites_tile_ind[OBJ_PINK_BUTFLY][2] = pbutterfly3_sprite_id;
+	pbutterfly4_sprite_id = pbutterfly1_sprite_id + 3;
+    sprites_tile_ind[OBJ_PINK_BUTFLY][3] = pbutterfly4_sprite_id;
+	pbutterfly5_sprite_id = pbutterfly1_sprite_id + 4;
+    sprites_tile_ind[OBJ_PINK_BUTFLY][4] = pbutterfly5_sprite_id;
+	pbutterfly6_sprite_id = pbutterfly1_sprite_id + 5;
+    sprites_tile_ind[OBJ_PINK_BUTFLY][5] = pbutterfly6_sprite_id;
+	pbutterfly7_sprite_id = pbutterfly1_sprite_id + 6;
+    sprites_tile_ind[OBJ_PINK_BUTFLY][6] = pbutterfly7_sprite_id;
+	pbutterfly8_sprite_id = pbutterfly1_sprite_id + 7;
+    sprites_tile_ind[OBJ_PINK_BUTFLY][7] = pbutterfly8_sprite_id;
+	pbutterfly9_sprite_id = pbutterfly1_sprite_id + 8;
+    sprites_tile_ind[OBJ_PINK_BUTFLY][8] = pbutterfly9_sprite_id;
+	pbutterfly10_sprite_id = pbutterfly1_sprite_id + 9;
+    sprites_tile_ind[OBJ_PINK_BUTFLY][9] = pbutterfly10_sprite_id;
+	pbutterfly11_sprite_id = pbutterfly1_sprite_id + 10;
+    sprites_tile_ind[OBJ_PINK_BUTFLY][10] = pbutterfly11_sprite_id;
+	pbutterfly12_sprite_id = pbutterfly1_sprite_id + 11;
+    sprites_tile_ind[OBJ_PINK_BUTFLY][11] = pbutterfly12_sprite_id;
     
     // load objects palette
     // memcpy(&palette[16], sprite_pallette.data, 16 * 2);
@@ -681,11 +738,21 @@ static bool update_butfly(void* this, const bool _unused)
     }
 
     unsigned short image_ind = current_object->image;
-    // todo - draw sprite
-    short x = ((current_object->x >> 16) * JO_TV_WIDTH / JNB_WIDTH) - objects_frame_hs[OBJ_YEL_BUTFLY][image_ind].x;
-    short y = ((current_object->y >> 16) * JO_TV_HEIGHT / JNB_HEIGHT) - objects_frame_hs[OBJ_YEL_BUTFLY][image_ind].y;
+    if (current_object->type == OBJ_YEL_BUTFLY) 
+    {
+        short x = ((current_object->x >> 16) * JO_TV_WIDTH / JNB_WIDTH) - objects_frame_hs[OBJ_YEL_BUTFLY][image_ind].x;
+        short y = ((current_object->y >> 16) * JO_TV_HEIGHT / JNB_HEIGHT) - objects_frame_hs[OBJ_YEL_BUTFLY][image_ind].y;
 
-    jo_sprite_draw3D2(sprites_tile_ind[OBJ_YEL_BUTFLY][image_ind], x, y, OBJECT_ZINDEX);
+        jo_sprite_draw3D2(sprites_tile_ind[OBJ_YEL_BUTFLY][image_ind], x, y, OBJECT_ZINDEX);
+    }
+    else if (current_object->type == OBJ_PINK_BUTFLY)
+    {
+        short x = ((current_object->x >> 16) * JO_TV_WIDTH / JNB_WIDTH) - objects_frame_hs[OBJ_PINK_BUTFLY][image_ind].x;
+        short y = ((current_object->y >> 16) * JO_TV_HEIGHT / JNB_HEIGHT) - objects_frame_hs[OBJ_PINK_BUTFLY][image_ind].y;
+
+        jo_sprite_draw3D2(sprites_tile_ind[OBJ_PINK_BUTFLY][image_ind], x, y, OBJECT_ZINDEX);
+    }
+
 //     vdpSprite->y = py[current_object->y >> 16] - objects_frame_hs[OBJ_YEL_BUTFLY][image_ind].y;
 //     vdpSprite->x = px[current_object->x >> 16] - objects_frame_hs[OBJ_YEL_BUTFLY][image_ind].x;
 //     vdpSprite->size = SPRITE_SIZE(1, 1);
