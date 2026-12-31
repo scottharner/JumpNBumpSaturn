@@ -168,7 +168,7 @@ void init_level()
             for (unsigned int c2 = 0; c2 < JNB_MAX_PLAYERS; c2++)
                 player[c1].bumped[c2] = 0;
             position_player(c1);
-            jo_font_printf(level_font, 288,(4+c1*7)*8, 1.0f, "00");
+            jo_font_printf(level_font, 320,(4+c1*7)*8, 1.0f, "00");
 
         }
     }
@@ -1098,10 +1098,10 @@ static void draw_scores()
             char value_string[5];
             sprintf(value_string, "%02d", player[c1].bumps % 100);
 
-            jo_font_printf(level_font, 288,(4+c1*7)*8, 1.0f, value_string);
+            jo_font_printf(level_font, 320,(4+c1*7)*8, 1.0f, value_string);
         }
         else
-            jo_font_printf(level_font, 288,(4+c1*7)*8, 1.0f, "00");
+            jo_font_printf(level_font, 320,(4+c1*7)*8, 1.0f, "00");
     }
 }
 
