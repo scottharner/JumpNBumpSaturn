@@ -5,6 +5,7 @@
 
 #include "utils.h"
 #include <jo/jo.h>
+#include <string.h>
 
 // generates a random number from 1 to max
 int get_random(int max)
@@ -37,4 +38,17 @@ void draw_tile(int x, int y, int sprite_id, int z, int angle)
 jo_fixed get_radian_angle(jo_fixed binary_angle)
 {
     return binary_angle * ((2 * JO_PI) / 256);
+}
+
+void print_centered_text(int y, const char *string, int color)
+{
+    int length = strlen(string);
+    int x = (JO_SCREEN_WIDTH/8/2) - (length / 2);
+
+    if (x < 0)
+    {
+        x = 0;
+    }
+
+    jo_printf_with_color(x, y, color, string);
 }

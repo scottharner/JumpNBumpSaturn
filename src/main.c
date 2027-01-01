@@ -41,6 +41,7 @@
 #include "objects.h"
 #include "sfx.h"
 #include "input.h"
+#include "utils.h"
 
 // #define GAME_STATE_BOOT 0
 // #define GAME_STATE_MENU 1
@@ -306,16 +307,29 @@ void init()
 // #endif
 // }
 
+void draw_load()
+{
+	print_centered_text(JO_SCREEN_HEIGHT/2/8, "LOADING...", JO_COLOR_INDEX_White);
+}
+
 void title() 
 {
 	if (action_counter <= 1)
 	{
 		jo_clear_screen();
+		jo_audio_stop_cd();
+	}
+	else if (action_counter <= 3)
+	{
+		draw_load();
+	}
+	else if (action_counter == 4)
+	{
 		load_title_sprites();
 		init_menu();
 //             PAL_fadeInAll(palette, 30, TRUE);
-		jo_audio_stop_cd();
 		jo_audio_play_cd_track(TITLE_TRACKID, TITLE_TRACKID, true);
+		jo_clear_screen();
 	}
 	else
 	{
@@ -328,6 +342,7 @@ void title()
 
 			menu_frame();
 			unload_title_sprites();
+			unload_menu();
 	//                 PAL_fadeOutAll(30, FALSE);
 	//                 unloadMenu();
 	//                 XGM_stopPlay();
@@ -357,13 +372,18 @@ void play()
 		jo_clear_screen();
 		jo_audio_stop_cd();
 	}
-	else if (action_counter == 2)
+	else if (action_counter <= 3)
+	{
+		draw_load();
+	}
+	else if (action_counter == 4)
 	{
 		// allow time for backgrounds to load
 		load_game_assets();
 		jo_audio_play_cd_track(GAME_TRACKID, GAME_TRACKID, true);
 //                 PAL_fadeInAll(palette, 30, TRUE);
 		init_level();
+		jo_clear_screen();
 	}
 	else
 	{
@@ -373,7 +393,7 @@ void play()
 		if (ret == 1) 
 		{
 			unsigned short c1;
-			unsigned short winner;
+			unsigned short winner = 0;
 			bool is_start_pressed = false;
 			for(c1 = 0; c1 < JNB_MAX_PLAYERS; c1++)
 			{

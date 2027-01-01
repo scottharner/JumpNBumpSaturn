@@ -20,6 +20,7 @@ static unsigned short text_fade_timeout;
 static unsigned short text_display_timeout;
 static unsigned short text_blank_timeout;
 static bool is_text_fading;
+static jo_color original_text_color;
 
 // static unsigned short fade_text_palette[64];
 static const char * const message_blank = "                                                                  ";
@@ -153,6 +154,7 @@ void init_menu()
     is_text_fading = false;
     text_display_timeout = 0;
     text_blank_timeout = 0;
+    original_text_color = ((jo_color *)JO_VDP2_CRAM)[1];
 }
 
 void load_title_sprites()
@@ -171,6 +173,11 @@ void load_menu()
 {
     jo_sprite_draw3D2(title_sprite_id, 0, 0, BACKGROUND_ZINDEX);
     jo_sprite_draw3D2(title_overlay_sprite_id, 0, 0, OVERLAY_ZINDEX);
+}
+
+void unload_menu()
+{
+    ((jo_color *)JO_VDP2_CRAM)[1] = original_text_color;
 }
 
 void process_text_fade()

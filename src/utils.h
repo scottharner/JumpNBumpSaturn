@@ -12,5 +12,6 @@ int get_random(int max);
 int get_zero_based_random(int max);
 void draw_tile(int x, int y, int sprite_id, int z, int angle);
 jo_fixed get_radian_angle(jo_fixed binary_angle);
+void print_centered_text(int y, const char *string, int color);
 
 #endif

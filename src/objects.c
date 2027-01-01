@@ -747,8 +747,8 @@ static bool update_butfly(void* this, const bool _unused)
     }
     else if (current_object->type == OBJ_PINK_BUTFLY)
     {
-        short x = ((current_object->x >> 16) * JO_TV_WIDTH / JNB_WIDTH) - objects_frame_hs[OBJ_PINK_BUTFLY][image_ind].x;
-        short y = ((current_object->y >> 16) * JO_TV_HEIGHT / JNB_HEIGHT) - objects_frame_hs[OBJ_PINK_BUTFLY][image_ind].y;
+        short x = ((current_object->x >> 16) * JO_TV_WIDTH / JNB_WIDTH) - objects_frame_hs[OBJ_YEL_BUTFLY][image_ind].x; // pink shares yellow hs
+        short y = ((current_object->y >> 16) * JO_TV_HEIGHT / JNB_HEIGHT) - objects_frame_hs[OBJ_YEL_BUTFLY][image_ind].y; // pink shares yellow hs
 
         jo_sprite_draw3D2(sprites_tile_ind[OBJ_PINK_BUTFLY][image_ind], x, y, OBJECT_ZINDEX);
     }

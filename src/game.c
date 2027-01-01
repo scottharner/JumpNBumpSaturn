@@ -239,12 +239,12 @@ void init_level()
 
 void draw_game_over_prompt(unsigned short c1)
 {
-    jo_sprite_draw_rectangle(40, 80, 200, 48, JO_COLOR_Black, OVERLAY_ZINDEX);
-    jo_font_printf(level_font, 104, 88, 1.0f, "GAME OVER");
+    jo_sprite_draw_rectangle(55, 80, 200, 48, JO_COLOR_Black, OVERLAY_ZINDEX);
+    jo_font_printf(level_font, 119, 88, 1.0f, "GAME OVER");
     char buf[20];
     sprintf(buf, "Player %d WIN!", c1 +1);
-    jo_font_printf(level_font, 88, 96, 1.0f, buf);
-    jo_font_printf(level_font, 48, 112, 1.0f, "Press START to continue");
+    jo_font_printf(level_font, 103, 96, 1.0f, buf);
+    jo_font_printf(level_font, 63, 112, 1.0f, "Press START to continue");
 }
 
 static void player_action_left(int c1)
