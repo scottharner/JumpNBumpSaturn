@@ -123,7 +123,6 @@ void load_game_assets()
     // // re-pack memory as VDP_lontFont allocate memory to unpack font
     // MEM_pack();
     
-    // todo - check if we actually need font
     level_font = jo_font_load(JO_NULL, "LVLFONT.TGA", JO_COLOR_RGB(255,0,255),LEVEL_FONT_WIDTH, LEVEL_FONT_HEIGHT, 0, LEVEL_FONT_MAPPING);
 	level_font->z_index = TEXT_ZINDEX;
 }

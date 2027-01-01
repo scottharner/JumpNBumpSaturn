@@ -25,14 +25,14 @@ saturn
 
 todo
 ----
-- improve ai
-  - dont always jump?
-  - move toward player when they are not moving?
-- test 3 & 4 player
-- water jump responsiveness
-- fade in/out
-- clean up old commented code
-- community edition update
-- loading screens
-- configure win total
-- pause menu with quit and resume
+- finalize port
+  - water jump responsiveness
+  - fade in/out
+  - clean up old commented code
+  - remove unused source files
+- enhancements
+  - improve ai
+    - move toward player when they are not moving?
+  - community edition update
+  - configure win total
+  - pause menu with quit and resume
